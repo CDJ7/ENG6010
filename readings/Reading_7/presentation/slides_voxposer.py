@@ -1,7 +1,7 @@
 """
 slides_voxposer.py - Article 2 (VoxPoser): a rotatable 3D value surface built
-line by line, a planner lab (greedy vs A*, weights, the trap), and results as
-a dot matrix + a waffle chart of 300 scenes.
+line by line, a planner lab (greedy vs A*, weights, the trap), linked to the
+planner my Go2 already uses.
 """
 
 import math
@@ -344,6 +344,9 @@ class VoxLabSlide(Slide):
             msg = (f"The other planner's path (dashed) is {o_len:.0f} cm. Raising the avoidance weight buys "
                    "clearance at the cost of a longer path. Drag any object: maps and plans recompute live.")
         para(s, msg, 102, 512, 528, 14, TEXT)
+        para(s, "My Go2 already does the planner half: A* on a 5 cm grid (radius 0.24 m) + pure pursuit, and "
+                "Q3 penalises stepping in stains. VoxPoser adds the LLM writing the maps from the instruction.",
+             102, 584, 528, 13, TEAL)
         # ---------------- right: the map
         if self.img is None:
             m = self.maps[self.VIEWS[self.view]]
@@ -393,88 +396,3 @@ class VoxLabSlide(Slide):
         gp = self.to_map(self.scene["gripper"])
         draw.circle(s, TEXT, gp, 11, 2)
         text(s, "start", (gp[0], gp[1] - 26), 12, TEXT, anchor="midtop")
-
-
-# ============================================================ 9. results: dot matrix + waffle
-class VoxResultsSlide(Slide):
-    kicker, title = "Article 2 · VoxPoser · results", "Every dot is a trial: the paper's robot and my 300 scenes"
-    kicker_color = C2
-    hints = "1-4 or click: switch the condition in the waffle   ·   each square = one random scene"
-    PAPER = [("Move & Avoid", 0, 0, 9, 8), ("Set Up Table", 7, 0, 9, 7), ("Close Drawer", 0, 0, 10, 7),
-             ("Open Bottle", 5, 0, 7, 5), ("Sweep Trash", 0, 0, 9, 8)]
-    CONDS = [("aff_only", "affordance only"), ("aff_avoid", "+ avoidance"),
-             ("open_loop_dist", "moved, plan once"), ("mpc_dist", "moved, MPC replans")]
-    OUT_COL = [GREEN, CORAL, GRAY]
-
-    def enter(self):
-        super().enter()
-        self.ci, self.t_c = 1, 0.0
-
-    def key(self, k):
-        if pygame.K_1 <= k <= pygame.K_4:
-            self.ci, self.t_c = k - pygame.K_1, self.t
-            return True
-        return False
-
-    def click(self, pos, button):
-        for i, r in enumerate(getattr(self, "chips", [])):
-            if inside(pos, r):
-                self.ci, self.t_c = i, self.t
-                return True
-        return False
-
-    def draw(self, s):
-        # ---- paper dot matrix
-        rrect(s, CARD, (60, 140, 560, 516), 18)
-        text(s, "REAL ROBOT · successes out of 10 (paper Table 1)", (82, 156), 13, C2, True)
-        heads = [("LLM + primitives", GRAY), ("VoxPoser", C2)]
-        for c, (h, col) in enumerate(heads):
-            text(s, h, (250 + c * 180, 186), 14, col, True)
-            text(s, "static", (250 + c * 180, 206), 11, FAINT)
-            text(s, "disturbed", (340 + c * 180, 206), 11, FAINT)
-        for i, row in enumerate(self.PAPER):
-            y = 234 + i * 70
-            text(s, row[0], (82, y + 12), 15, TEXT)
-            for c, val in enumerate(row[1:]):
-                x0 = 250 + (c // 2) * 180 + (c % 2) * 90
-                col = GRAY if c < 2 else C2
-                for d in range(10):
-                    dx, dy = x0 + (d % 5) * 15, y + (d // 5) * 15 + 4
-                    on = d < val and self.t > 0.2 + i * 0.12 + d * 0.03
-                    circle(s, col if on else GRID, (dx + 5, dy + 5), 5)
-        para(s, "Totals: primitives 24% static / 0% disturbed · VoxPoser 88% / 70%. "
-                "The maps generalise to new instructions with zero training.", 82, 590, 516, 14, MUTED)
-        # ---- my waffle
-        S = self.app.context["summary"]["voxposer"]
-        x0 = 650
-        rrect(s, CARD, (x0, 140, 570, 516), 18)
-        text(s, f"MY 2-D DEMO · {S['n_scenes']} random scenes", (x0 + 22, 156), 13, C2, True)
-        self.chips = []
-        cx = x0 + 22
-        for i, (_, lab) in enumerate(self.CONDS):          # two rows of two chips
-            if i == 2:
-                cx = x0 + 22
-            r = chip(s, cx, 180 + (i // 2) * 36, f"{i + 1} {lab}", C2, i == self.ci, 12)
-            self.chips.append(r)
-            cx += r[2] + 6
-        key, lab = self.CONDS[self.ci]
-        outs = S[key].get("outcomes", [])
-        cols, cell = 25, 18
-        gx, gy = x0 + 30, 266
-        for i, o in enumerate(outs):
-            r, c = divmod(i, cols)
-            g = ease((self.t - self.t_c - i * 0.003) / 0.25)
-            col = mix(GRID, self.OUT_COL[o], g)
-            rrect(s, col, (gx + c * (cell + 2), gy + r * (cell + 2), cell, cell), 3)
-        counts = [outs.count(k) for k in range(3)]
-        y = gy + 12 * (cell + 2) + 14
-        for k, lab2 in enumerate(["arrived cleanly", "hit an object", "never arrived"]):
-            rrect(s, self.OUT_COL[k], (x0 + 30 + k * 180, y + 2, 14, 14), 3)
-            text(s, f"{lab2}: {counts[k]}", (x0 + 52 + k * 180, y), 14, TEXT)
-        notes = {"aff_only": "Without the avoidance map the path runs straight through the vase in over half "
-                             "the scenes.",
-                 "aff_avoid": "Adding the LLM's avoidance map (weight 1) keeps the gripper clear in most scenes.",
-                 "open_loop_dist": "The handle moves mid-way. Following the first plan blindly almost never "
-                                   "arrives.",
-                 "mpc_dist": "Replanning every step (MPC, like the paper's 5 Hz loop) recovers from the move."}
-        para(s, notes[key], x0 + 30, y + 30, 510, 14, MUTED)

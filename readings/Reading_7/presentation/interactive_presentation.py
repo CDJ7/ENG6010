@@ -8,11 +8,11 @@ interactive_presentation.py - Reading 7 as a live, interactive Python slideshow.
 Keys: Right / Space / PageDown next · Left / PageUp back · F fullscreen · Esc quit.
 Each slide lists its own interactive keys in the bar at the bottom.
 
-The demos on the slides run the code in demos/ live:
-    Article 1  Gorilla              BM25 word heatmap, API builder + AST trees, docs update
-    Article 2  VoxPoser             3D value surface, planner lab (greedy vs A*, weights, the trap)
-    Article 3  Language to Rewards  template filling, reward landscape + 256 sampled futures, corrections
-    Article 4  Kine2Go              data factory, IK playground, reward kernels, rollout coverage
+Eight slides (a 5-minute talk), each tied to my Go2 crime-scene dog project:
+    Article 1  Gorilla              an AST-style checker for LLM-written Go2 SportClient calls
+    Article 2  VoxPoser             3D value surface + planner lab (greedy vs A*, weights, the trap)
+    Article 3  Language to Rewards  my Q3 search reward written L2R-style, edited by language
+    Article 4  Kine2Go              data factory + the imitation reward kernels
 Numbers about my demos come from results/summary.json (python evaluate.py);
 numbers from the papers are labelled as such on the slides.
 """
@@ -27,20 +27,20 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, ROOT)
 
 from engine import run_cli  # noqa: E402
-from slides_closing import ConnectionsSlide, QuizSlide, TakeawaySlide  # noqa: E402
-from slides_gorilla import (GorillaASTSlide, GorillaIdeaSlide, GorillaResultsSlide,  # noqa: E402
-                            GorillaRetrieverSlide)
-from slides_kine2go import KineDatasetSlide, KineIdeaSlide, KineIKSlide, KineRewardSlide  # noqa: E402
-from slides_l2r import L2RIdeaSlide, L2RLabSlide, L2RResultsSlide  # noqa: E402
-from slides_overview import SubwaySlide, TitleSlide  # noqa: E402
-from slides_voxposer import VoxIdeaSlide, VoxLabSlide, VoxResultsSlide  # noqa: E402
+from slides_closing import Go2StackSlide  # noqa: E402
+from slides_gorilla import GorillaGo2Slide  # noqa: E402
+from slides_kine2go import KineIdeaSlide, KineRewardSlide  # noqa: E402
+from slides_l2r import L2RGo2Slide  # noqa: E402
+from slides_overview import TitleSlide  # noqa: E402
+from slides_voxposer import VoxIdeaSlide, VoxLabSlide  # noqa: E402
 
-SLIDES = [TitleSlide, SubwaySlide,
-          GorillaIdeaSlide, GorillaRetrieverSlide, GorillaASTSlide, GorillaResultsSlide,
-          VoxIdeaSlide, VoxLabSlide, VoxResultsSlide,
-          L2RIdeaSlide, L2RLabSlide, L2RResultsSlide,
-          KineIdeaSlide, KineIKSlide, KineRewardSlide, KineDatasetSlide,
-          ConnectionsSlide, QuizSlide, TakeawaySlide]
+# 8 slides for a talk of 5 minutes or less (about 35 s each)
+SLIDES = [TitleSlide,
+          GorillaGo2Slide,
+          VoxIdeaSlide, VoxLabSlide,
+          L2RGo2Slide,
+          KineIdeaSlide, KineRewardSlide,
+          Go2StackSlide]
 
 
 def main():

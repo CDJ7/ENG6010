@@ -34,32 +34,25 @@ python presentation/interactive_presentation.py --fullscreen
 
 Each slide lists its own keys along the bottom of the screen. It renders at your screen's native resolution, so it stays sharp at any size.
 
-| # | Slide | What it looks like · what you can do |
+The deck is **8 slides for a talk of 5 minutes or less** (about 35 s each). Every article is tied back to my
+Go2 crime-scene dog project ([Unitree-Dog-Claude-Dog-](https://github.com/CDJ7/Unitree-Dog-Claude-Dog-)).
+
+| # | Slide | What you can do · link to my Go2 |
 |---|---|---|
-| 1 | From Words to Motors | Letters of an instruction fall through four layers and turn into a motor waveform · click a layer |
-| 2 | The key link | A subway line with five stations (language → API call → value map → reward → motor data) · click a station / 1-5 to see what travels there |
-| 3 | Gorilla: the idea | A chat app replays the paper's Figure 1 (GPT-4 / Claude / Gorilla) with verdict stamps; machines on a belt build Gorilla (1,645 docs → 16,450 pairs → LLaMA-7B) |
-| 4 | **Gorilla: the retriever** | **BM25 heatmap**: every query word × every API doc · Q: next prompt · **T: type your own** · click a row |
-| 5 | **Gorilla: AST lab** | **Build a call** from three slots (1/2/3), see **your call's tree vs the reference tree**, verdict stamp + tally · Q: task · U: update the docs |
-| 6 | Gorilla results | Accuracy-vs-hallucination **scatter** (paper Table 1); dots glide when you switch retriever (R) or hub (H) |
-| 7 | VoxPoser: the idea | Code lines light up and reshape a **rotatable 3D value surface** (drag / A, D) · R: replay |
-| 8 | **VoxPoser planner lab** | **Greedy vs A\*** (G), **weight sliders**, drag objects, **4: the cup-shaped trap** that catches greedy descent · M: map view |
-| 9 | VoxPoser results | Paper's real-robot trials as a dot matrix + a **waffle of my 300 scenes** per condition (1-4) |
-| 10 | Language to Rewards: the idea | The **Motion Descriptor template fills its slots**, the Reward Coder types code, a pendulum starts moving · 1-5: instruction |
-| 11 | **Language to Rewards: reward lab** | **Phase-plane reward landscape + the optimiser's 256 sampled futures** · 1-5: **say a correction** (code diff shown) · click the plane to drop the pole · P: primitives |
-| 12 | Language to Rewards results | Rings (paper 90% vs 50%), my task matrix, horizon curve, the impossible request, moonwalk chat (N) |
-| 13 | Kine2Go: the idea | A **factory belt**: 40 clips → retarget → RL gym → 20 rollouts each → 800 trajectories · click a station · +/- speed |
-| 14 | **Kine2Go IK playground** | **Drag the foot**; the workspace ring and the law-of-cosines solution update · S: source · G: gait · N: naive copy |
-| 15 | **Kine2Go reward kernels** | **Six sliders**, six exp(−k·e²) curves, stacked total reward, robot that ends the episode past 1 m / 90° |
-| 16 | Kine2Go dataset | Rollout field + **heading rose** + logged-frame inspector · click to add a rollout · M: motion |
-| 17 | Connections | 5 questions × 4 papers board · click or hover a cell for the evidence |
-| 18 | Quiz | "Which bridge would you build?" · 1-4: answer · N: next |
-| 19 | Takeaway | |
+| 1 | From Words to Motors | Four bridges (API call, value map, reward, motion data) and where each fits my Go2 · click a band |
+| 2 | **Gorilla** | The paper in four points + **a Gorilla-style checker for LLM-written Go2 `SportClient` calls** · Q: request · 1-3: candidate (correct / wrong API / hallucination / blocked by my speed caps and allow-list) |
+| 3 | VoxPoser: the idea | Code lines light up and reshape a **rotatable 3D value surface** (drag / A, D) · R: replay |
+| 4 | **VoxPoser planner lab** | **Greedy vs A\*** (G), weight sliders, drag objects, **4: the trap** · my Go2 already plans with A\* + pure pursuit and avoids stains |
+| 5 | **Language to Rewards** | The paper's pipeline + **my Test 2 Q3 search reward written L2R-style** · 1-4: say a correction, one reward line changes |
+| 6 | Kine2Go: the idea | Data factory (40 clips → 800 trajectories) next to my Go2's learned walking policy and Q2 dataset · click a station |
+| 7 | **Kine2Go imitation reward** | Six error sliders, six exp(−k·e²) curves, total reward, episode ends past 1 m / 90° |
+| 8 | Takeaway | **My Go2 as a stack**: which layers are built and which layer each paper would add · click a layer |
 
 ![Gorilla demo](presentation/screenshots/gorilla_demo.png)
 ![VoxPoser demo](presentation/screenshots/voxposer_demo.png)
 ![Language to Rewards demo](presentation/screenshots/l2r_demo.png)
-![Kine2Go retargeting demo](presentation/screenshots/kine2go_retarget.png)
+![Kine2Go demo](presentation/screenshots/kine2go_demo.png)
+![Takeaway: my Go2 as a stack](presentation/screenshots/go2_stack.png)
 
 ---
 
@@ -103,7 +96,7 @@ Reading_7/
 │   ├── l2r_demo.py            Article 3
 │   └── kine2go_demo.py        Article 4
 ├── presentation/
-│   ├── interactive_presentation.py   entry point (19 slides)
+│   ├── interactive_presentation.py   entry point (8 slides, ~5 min)
 │   ├── engine.py              native-resolution rendering engine (from Readings 6)
 │   ├── slides_overview.py · slides_gorilla.py · slides_voxposer.py
 │   ├── slides_l2r.py · slides_kine2go.py · slides_closing.py
