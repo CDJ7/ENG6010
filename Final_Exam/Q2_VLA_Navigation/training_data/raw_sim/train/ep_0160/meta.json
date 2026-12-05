@@ -1,0 +1,61 @@
+{
+ "scene": "csi_apartment",
+ "seed": 160,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 3.6750000000000007,
+   "y": 2.175,
+   "yaw": -0.7846102569087958,
+   "size": 0.9229595630904982
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 7.875000000000001,
+   "y": 5.325,
+   "yaw": 0.6478681862926816,
+   "size": 1.0823517081864231
+  },
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 8.575,
+   "y": 1.9750000000000003,
+   "yaw": 3.0728223192477495,
+   "size": 1.0271931848888278
+  }
+ ],
+ "target": 0,
+ "start": [
+  2.175,
+  3.9250000000000007,
+  -1.133027522653789
+ ],
+ "instruction": "find the yellow box",
+ "split": "train",
+ "behind": false,
+ "index": 160,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.625,
+  "nearest_object": "yellow box",
+  "nearest_edge_m": 0.625,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 91,
+  "stop_point": [
+   3.201,
+   2.852
+  ]
+ },
+ "frames": 91,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 14.1
+}

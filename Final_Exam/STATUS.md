@@ -1,6 +1,6 @@
 # Status (updated as work progresses)
 
-Last update: 5 Dec 2026, 05:50 UTC. Compute: cloud container, 4 CPU cores, no GPU.
+Last update: 5 Dec 2026, 06:20 UTC. Everything below runs unattended (job scripts chain each step when its inputs exist). Compute: cloud container, 4 CPU cores, no GPU.
 
 ## Q1: DreamerV3
 | Item | State |
@@ -19,8 +19,8 @@ Last update: 5 Dec 2026, 05:50 UTC. Compute: cloud container, 4 CPU cores, no GP
 | Object scenes, Phase 2 expert, recorder, splits (train / val / test_place / test_phrase / test_scene) | done |
 | Sim demos: 300 train + 4 × 30 test/val | **collecting** (~1.5 min per episode while Q1 trains) |
 | LeRobot v3 converter, SmolVLA train wrapper, closed-loop evaluator, deploy, record_demos, tests (12 pass) | done (smoke-tested end to end) |
-| SmolVLA CPU fine-tune | after Q1 frees the CPUs (timing measured then: `results/train/timing_cpu.json`) |
-| Evaluation (expert, VLA, blank / shuffled instruction, sim-only vs sim+real) | after training |
+| SmolVLA CPU fine-tune | queued: starts when the 300 train demos exist (~10:00); length chosen from the measured step time for a ~3.5 h run at batch 8 |
+| Evaluation (expert, VLA, blank / shuffled instruction) | queued after the test demos: 20 episodes per condition on test_scene / test_place / test_phrase (+ train split as a memorisation check); sim+real needs the lab |
 | README, report docx | after evaluation |
 | Real dog: LAB_CHECKLIST, demos | **lab session needed**; a GPU is needed for responsive real-time control |
 
