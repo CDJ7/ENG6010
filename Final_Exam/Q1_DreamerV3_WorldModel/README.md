@@ -105,7 +105,10 @@ The full MuJoCo Go2 (legged locomotion policy, simulated L1 LiDAR point cloud) d
 path as the real dog** (`RealGo2Session(SimLink(sim))`, from the Phase 2 repo). Three buildings never used in
 training (`csi_office`, `csi_apartment`, `csi_warehouse`), with 2–6 random boxes / cylinders added per episode
 (`episode_world`, seeded), start and goal 2–6 m apart (geodesic) with ≥ 0.75 m clearance. A collision is any
-MuJoCo contact between the robot and the scene.
+MuJoCo contact between the robot and the scene. The policy acts with its mode action, but DreamerV3 samples the
+posterior latent z at every step, so each episode's random stream is seeded from (seed, building, episode)
+(`scripts/evaluate.py: episode_seed`): every episode is reproducible on its own, and the videos replay evaluated
+episodes. The simulator itself is deterministic (`results/eval_mujoco/checks/README.md`).
 
 ## 5. DreamerV3 implementation (`dreamer/`)
 
