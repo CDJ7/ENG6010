@@ -16,3 +16,4 @@ episode,env_steps,return,success,collision,length,world
 14,1515,-10.3157,0,1,30,house
 15,1577,-10.3615,0,1,62,room
 16,1643,-10.9199,0,1,66,room
+17,1804,-9.3136,0,1,161,house
