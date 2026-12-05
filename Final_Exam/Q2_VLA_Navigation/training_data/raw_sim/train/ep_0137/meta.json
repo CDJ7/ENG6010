@@ -1,0 +1,61 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 137,
+ "objects": [
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 4.785,
+   "y": 1.2850000000000001,
+   "yaw": -0.05408045196801048,
+   "size": 1.0662358536808199
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 0.9850000000000001,
+   "y": 2.185,
+   "yaw": -2.010495578353039,
+   "size": 0.9938305684101045
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 0.7350000000000001,
+   "y": 0.685,
+   "yaw": 1.8908684395081945,
+   "size": 1.0575804576953773
+  }
+ ],
+ "target": 0,
+ "start": [
+  1.335,
+  3.435,
+  -1.402284816827678
+ ],
+ "instruction": "walk to the blue chair",
+ "split": "train",
+ "behind": false,
+ "index": 137,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.59,
+  "nearest_object": "blue chair",
+  "nearest_edge_m": 0.59,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 157,
+  "stop_point": [
+   3.948,
+   1.675
+  ]
+ },
+ "frames": 157,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 35.0
+}

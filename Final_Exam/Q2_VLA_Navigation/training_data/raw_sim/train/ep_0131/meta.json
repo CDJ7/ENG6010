@@ -1,0 +1,61 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 131,
+ "objects": [
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 1.6350000000000002,
+   "y": 3.1350000000000002,
+   "yaw": -2.3274482393774205,
+   "size": 1.0217757772799458
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 6.885000000000001,
+   "y": 2.335,
+   "yaw": 0.8471226917001147,
+   "size": 1.0762143704787703
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 7.385000000000001,
+   "y": 4.335,
+   "yaw": 1.2430366538249915,
+   "size": 1.0441672171510843
+  }
+ ],
+ "target": 1,
+ "start": [
+  5.285,
+  0.935,
+  -2.529805061876627
+ ],
+ "instruction": "turn around and go to the brown chair",
+ "split": "train",
+ "behind": true,
+ "index": 131,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.62,
+  "nearest_object": "brown chair",
+  "nearest_edge_m": 0.62,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 124,
+  "stop_point": [
+   6.014,
+   2.018
+  ]
+ },
+ "frames": 124,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 25.8
+}

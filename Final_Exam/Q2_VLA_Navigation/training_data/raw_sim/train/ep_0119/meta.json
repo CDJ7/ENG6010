@@ -1,0 +1,69 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 119,
+ "objects": [
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 1.435,
+   "y": 3.1350000000000002,
+   "yaw": -3.0367994220589205,
+   "size": 1.011982913624217
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 7.385000000000001,
+   "y": 4.385000000000001,
+   "yaw": -2.2921348683741396,
+   "size": 1.0761890527038986
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 0.885,
+   "y": 1.335,
+   "yaw": 1.0753335544428104,
+   "size": 1.0222981273507092
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 4.585,
+   "y": 1.8850000000000002,
+   "yaw": -2.3424769013257345,
+   "size": 0.9359535432531016
+  }
+ ],
+ "target": 0,
+ "start": [
+  4.985,
+  0.7350000000000001,
+  -1.6443052245664003
+ ],
+ "instruction": "turn around and stop at the blue chair",
+ "split": "train",
+ "behind": true,
+ "index": 119,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.638,
+  "nearest_object": "blue chair",
+  "nearest_edge_m": 0.638,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 195,
+  "stop_point": [
+   2.218,
+   2.683
+  ]
+ },
+ "frames": 195,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 34.0
+}

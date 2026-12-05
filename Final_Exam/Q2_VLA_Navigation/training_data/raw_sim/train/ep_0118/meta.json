@@ -1,0 +1,69 @@
+{
+ "scene": "csi_apartment",
+ "seed": 118,
+ "objects": [
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 8.174999999999999,
+   "y": 5.275,
+   "yaw": 1.1258870704654234,
+   "size": 0.9853302354555551
+  },
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 1.825,
+   "y": 3.325,
+   "yaw": 0.6873854432919786,
+   "size": 1.0006989094666394
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 8.525,
+   "y": 3.375,
+   "yaw": 2.0465910058701047,
+   "size": 1.0306597074103623
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 3.075,
+   "y": 3.425,
+   "yaw": -2.6824303292411393,
+   "size": 1.0605202737767898
+  }
+ ],
+ "target": 3,
+ "start": [
+  1.575,
+  2.2250000000000005,
+  2.2958563208830833
+ ],
+ "instruction": "walk to the blue chair",
+ "split": "train",
+ "behind": false,
+ "index": 118,
+ "expert": {
+  "success": false,
+  "wrong_object": true,
+  "target_edge_m": 0.589,
+  "nearest_object": "yellow box",
+  "nearest_edge_m": 0.462,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 101,
+  "stop_point": [
+   2.424,
+   2.774
+  ]
+ },
+ "frames": 101,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 12.5
+}

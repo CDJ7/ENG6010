@@ -1,0 +1,77 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 135,
+ "objects": [
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 3.375,
+   "y": 0.825,
+   "yaw": -0.06983827286344946,
+   "size": 0.9414172511960139
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 3.1750000000000003,
+   "y": 3.6250000000000004,
+   "yaw": 0.8784810733662844,
+   "size": 0.9621264502532613
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 4.325000000000001,
+   "y": 2.875,
+   "yaw": 0.6294686212606924,
+   "size": 1.0672068937688588
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 4.825000000000001,
+   "y": 1.175,
+   "yaw": 1.260002973321014,
+   "size": 1.0416941267681916
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 2.775,
+   "y": 1.9250000000000003,
+   "yaw": -1.17572555766613,
+   "size": 0.9449445669204606
+  }
+ ],
+ "target": 4,
+ "start": [
+  1.3250000000000002,
+  2.125,
+  -2.5572381397800723
+ ],
+ "instruction": "navigate to the brown chair",
+ "split": "train",
+ "behind": true,
+ "index": 135,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.581,
+  "nearest_object": "brown chair",
+  "nearest_edge_m": 0.581,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 95,
+  "stop_point": [
+   1.898,
+   2.002
+  ]
+ },
+ "frames": 95,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 12.9
+}

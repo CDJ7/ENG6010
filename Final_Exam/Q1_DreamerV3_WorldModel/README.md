@@ -152,7 +152,16 @@ steps (resumable).
 **Actor gradient.** REINFORCE, as in the published DreamerV3. A first pilot comparing it with back-propagation through
 the learned dynamics was invalidated by a bug (imagined actions were clipped before the REINFORCE log-probability,
 which drove the actor's mean into saturation; details and the discarded runs in
-`results/invalid_actor_clip_bug/NOTE.md`). The fixed actor is checked in section 7.
+`results/invalid_actor_clip_bug/NOTE.md`). After the fix, three 5,000-step pilots checked the actor and its learning
+rate (2-D evaluation on the 30 fixed episodes, `results/runs/pilot2_*/eval.csv`):
+
+| Pilot | actor LR | success at 0 / 2.5k / 5k steps | collision at 5k | SPL at 5k |
+|---|---|---|---|---|
+| `pilot2_a3e5_s0` | 3e-5 (paper) | 0 % / 7 % / 30 % | 50 % | 0.17 |
+| `pilot2_a3e5_s1` | 3e-5 (paper) | 0 % / 0 % / 57 % | 37 % | 0.45 |
+| `pilot2_a1e4_s0` | 1e-4 | 0 % / 3 % / 30 % | 57 % | 0.21 |
+
+The paper's learning rate learns as fast as a 3× larger one, so all runs use the paper's 3e-5.
 
 ## 6. Compute and runs
 

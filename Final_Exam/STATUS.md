@@ -1,14 +1,14 @@
 # Status (updated as work progresses)
 
-Last update: 5 Dec 2026, 04:55 UTC. Compute: cloud container, 4 CPU cores, no GPU.
+Last update: 5 Dec 2026, 05:50 UTC. Compute: cloud container, 4 CPU cores, no GPU.
 
 ## Q1: DreamerV3
 | Item | State |
 |---|---|
 | DreamerV3 code, 2-D twin, MuJoCo evaluation env, tests (20 pass) | done |
 | Training data: sim_prefill (49 episodes, 5,073 steps), floor maps, data README | done |
-| Main runs, 3 seeds × 60k steps | **restarting**: the first runs (04:13–05:15) hit an actor bug (clipped actions in the REINFORCE log-prob → saturated actor); fixed, archived in `results/invalid_actor_clip_bug/`; 5k-step pilots of the fix running (05:20) |
-| Ablations (latent, symlog, horizon; 2 seeds × 25k; H=200 1 seed × 2k) | queued after the main runs (~11 h at 3 in parallel) |
+| Main runs, 3 seeds × 60k steps | **running** (relaunched 05:45 after the actor fix; 5k-step pilots of the fix reached 30–57 % 2-D success; ~2.8 env steps/s each; ETA ~11:45) |
+| Ablations (latent, symlog, horizon; 2 seeds × 25k; H=200 1 seed × 2k) | queued after the main runs (~11 h at 3 in parallel; ETA ~23:00) |
 | MuJoCo held-out evaluation, open-loop tests, videos, plots | after training |
 | README sections 7–9, 11; report docx | after evaluation |
 | Real dog: record_teleop / convert / deploy scripts (sim-tested), LAB_CHECKLIST | done; **lab session needed** |

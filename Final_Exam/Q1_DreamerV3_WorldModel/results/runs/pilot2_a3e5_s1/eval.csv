@@ -1,3 +1,4 @@
 env_steps,updates,wall_s,eval2d/return,eval2d/success,eval2d/collision,eval2d/steps,eval2d/spl
 0,0,9.8,-9.8561,0.0,0.9,144.5667,0.0
 2500,1250,881.4,-7.8762,0.0,0.7,149.1,0.0
+5000,2500,1749.0,3.4041,0.5667,0.3667,142.2667,0.4545

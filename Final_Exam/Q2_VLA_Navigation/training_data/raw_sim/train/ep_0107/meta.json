@@ -1,0 +1,77 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 107,
+ "objects": [
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 1.235,
+   "y": 3.285,
+   "yaw": -2.8807075850811428,
+   "size": 0.9214526320667087
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 4.335,
+   "y": 0.935,
+   "yaw": -1.3824068839581474,
+   "size": 0.9629688686046765
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 5.085,
+   "y": 1.935,
+   "yaw": -1.7005254087884794,
+   "size": 0.944196489423605
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 8.085,
+   "y": 4.285,
+   "yaw": -2.5094747374310895,
+   "size": 1.084054549364876
+  },
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 1.2850000000000001,
+   "y": 1.585,
+   "yaw": 2.680848022492106,
+   "size": 1.0048940813525635
+  }
+ ],
+ "target": 2,
+ "start": [
+  0.835,
+  0.885,
+  -1.6233901709435359
+ ],
+ "instruction": "find the green box",
+ "split": "train",
+ "behind": false,
+ "index": 107,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.603,
+  "nearest_object": "green box",
+  "nearest_edge_m": 0.603,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 343,
+  "stop_point": [
+   4.255,
+   1.862
+  ]
+ },
+ "frames": 343,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 71.9
+}

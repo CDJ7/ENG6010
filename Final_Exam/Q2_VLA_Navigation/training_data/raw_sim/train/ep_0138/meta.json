@@ -1,0 +1,77 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 138,
+ "objects": [
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 2.375,
+   "y": 2.1750000000000003,
+   "yaw": -2.309113145590039,
+   "size": 1.0393010664923028
+  },
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 4.325000000000001,
+   "y": 0.875,
+   "yaw": 1.1504818678829816,
+   "size": 0.996191314239469
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 4.825000000000001,
+   "y": 2.325,
+   "yaw": 1.1643210100555592,
+   "size": 1.062115156315755
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 3.8750000000000004,
+   "y": 3.525,
+   "yaw": 0.5049600881952605,
+   "size": 0.9114684133506832
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 0.9750000000000002,
+   "y": 2.125,
+   "yaw": -0.6807522431024973,
+   "size": 0.9022556431325819
+  }
+ ],
+ "target": 0,
+ "start": [
+  1.225,
+  0.825,
+  0.13721657372056217
+ ],
+ "instruction": "head to the cone that is orange",
+ "split": "train",
+ "behind": false,
+ "index": 138,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.599,
+  "nearest_object": "orange cone",
+  "nearest_edge_m": 0.599,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 62,
+  "stop_point": [
+   1.888,
+   1.594
+  ]
+ },
+ "frames": 62,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 10.5
+}
