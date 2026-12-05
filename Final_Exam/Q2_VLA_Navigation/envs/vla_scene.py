@@ -5,9 +5,12 @@ Phase 2's navigation stack (navigation.explorer.Navigator: LiDAR occupancy grid,
 pursuit, safety layer) given the target's true position: it drives to a stop point in front of the target
 object, then turns to face it. Every 0.1 s tick records the front camera image, the state and the command.
 
-Success (expert and VLA alike): the robot centre ends within 0.75 m of the target object's edge (about a 0.4 m
-nose gap when facing it) and closer to the target than to any other object; "wrong object" = it stopped within
-0.75 m of a different object.
+Success (expert and VLA alike, `outcome_from_pose`): the robot stops with its centre within 0.75 m of the target
+object's edge (about a 0.4 m nose gap) and FACING it: of the objects whose centre lies within +-35 deg of the
+heading, the target is the closest. "Wrong object" = it stopped facing a different object within 0.75 m.
+A stricter secondary metric, `success_nearest`, also requires the target to be the nearest object in any direction
+(with objects only 1.2 m apart a neighbour can be as close at your side as the target in front, so this one is
+geometrically ambiguous; it was the first definition and is kept for reference).
 """
 from __future__ import annotations
 
@@ -30,6 +33,7 @@ from q1envs.world import RES, World, draw_prims  # noqa: E402
 
 from .objects import RADIUS, Obj, instruction, lighting_xml, object_xml, sample_objects  # noqa: E402
 
+FACING_DEG = 35.0          # an object is "in front" when its centre is within this bearing of the heading
 STOP_EDGE = 0.55          # expert stop: robot centre this far from the object's edge (0.2 m nose gap)
 SUCCESS_EDGE = 0.75
 FINAL_EDGE = 0.60          # expert's final approach: creep forward until this close (or the safety layer stops it)
@@ -98,6 +102,23 @@ def sample_episode(scene, seed, split="train", phrasing="train"):
     raise RuntimeError(f"no episode for {scene} seed {seed}")
 
 
+def outcome_from_pose(objects, target, pose):
+    """Success metrics from the final pose [x, y, yaw] (see the module docstring)."""
+    xy, yaw = np.asarray(pose[:2], float), float(pose[2])
+    d = np.array([edge_dist(xy, o) for o in objects])
+    b = np.array([abs((np.arctan2(o.y - xy[1], o.x - xy[0]) - yaw + np.pi) % (2 * np.pi) - np.pi) for o in objects])
+    front = np.flatnonzero(np.degrees(b) <= FACING_DEG)
+    facing = int(front[np.argmin(d[front])]) if len(front) else -1
+    near = int(np.argmin(d))
+    ok = facing == target and d[target] <= SUCCESS_EDGE
+    wrong = (not ok) and facing >= 0 and facing != target and d[facing] <= SUCCESS_EDGE
+    return {"success": bool(ok), "wrong_object": bool(wrong),
+            "success_nearest": bool(d[target] <= SUCCESS_EDGE and near == target),
+            "target_edge_m": round(float(d[target]), 3), "target_bearing_deg": round(float(np.degrees(b[target])), 1),
+            "facing_object": objects[facing].name if facing >= 0 else None,
+            "nearest_object": objects[near].name, "nearest_edge_m": round(float(d[near]), 3)}
+
+
 class VlaScene:
     """Opens the MuJoCo scene of an EpisodeSpec as a session over SimLink."""
 
@@ -122,13 +143,7 @@ class VlaScene:
 
     def outcome(self):
         st = self.session.state()
-        xy = st.position[:2]
-        d = [edge_dist(xy, o) for o in self.spec.objects]
-        k = int(np.argmin(d))
-        ok = d[self.spec.target] <= SUCCESS_EDGE and k == self.spec.target
-        wrong = (not ok) and d[k] <= SUCCESS_EDGE and k != self.spec.target
-        return {"success": bool(ok), "wrong_object": bool(wrong), "target_edge_m": round(d[self.spec.target], 3),
-                "nearest_object": self.spec.objects[k].name, "nearest_edge_m": round(d[k], 3)}
+        return outcome_from_pose(self.spec.objects, self.spec.target, (st.position[0], st.position[1], st.yaw))
 
     def collided(self):
         return [c for c in self.sim.contacts()]

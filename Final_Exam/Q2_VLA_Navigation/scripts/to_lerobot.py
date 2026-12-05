@@ -22,6 +22,8 @@ import sys
 from pathlib import Path
 
 Q2 = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Q2))
+sys.path.insert(0, str(Q2 / "scripts"))
 DATA = Q2 / "training_data"
 
 FEATURES = {
@@ -71,6 +73,11 @@ def main():
         shutil.rmtree(root)
     ds = LeRobotDataset.create(repo_id=f"local/{a.name}", fps=10, features=FEATURES, root=root, robot_type="unitree_go2",
                                use_videos=True)
+    from rescore_demos import rescore                      # expert outcome with the current success definition
+    for s in a.splits:
+        for d in sorted((DATA / "raw_sim" / s).glob("ep_*")):
+            if (d / "meta.json").exists():
+                rescore(d)
     sources = [(DATA / "raw_sim" / s, "sim") for s in a.splits] + [(DATA / "raw_real" / s, "real") for s in a.real]
     rows = []
     for folder, kind in sources:

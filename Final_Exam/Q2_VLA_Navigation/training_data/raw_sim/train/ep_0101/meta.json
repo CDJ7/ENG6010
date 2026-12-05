@@ -54,9 +54,12 @@
  "behind": false,
  "index": 101,
  "expert": {
-  "success": false,
-  "wrong_object": true,
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": false,
   "target_edge_m": 0.598,
+  "target_bearing_deg": 0.0,
+  "facing_object": "blue chair",
   "nearest_object": "green trash can",
   "nearest_edge_m": 0.49,
   "expert_reached": true,
@@ -65,7 +68,22 @@
   "stop_point": [
    5.067,
    1.671
-  ]
+  ],
+  "as_recorded": {
+   "success": false,
+   "wrong_object": true,
+   "target_edge_m": 0.598,
+   "nearest_object": "green trash can",
+   "nearest_edge_m": 0.49,
+   "expert_reached": true,
+   "collision": false,
+   "steps": 121,
+   "stop_point": [
+    5.067,
+    1.671
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
  },
  "frames": 121,
  "fps": 10,

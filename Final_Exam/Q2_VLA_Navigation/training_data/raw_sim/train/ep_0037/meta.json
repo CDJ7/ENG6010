@@ -56,7 +56,10 @@
  "expert": {
   "success": true,
   "wrong_object": false,
+  "success_nearest": true,
   "target_edge_m": 0.598,
+  "target_bearing_deg": 3.6,
+  "facing_object": "blue box",
   "nearest_object": "blue box",
   "nearest_edge_m": 0.598,
   "expert_reached": true,
@@ -65,7 +68,22 @@
   "stop_point": [
    5.256,
    2.061
-  ]
+  ],
+  "as_recorded": {
+   "success": true,
+   "wrong_object": false,
+   "target_edge_m": 0.598,
+   "nearest_object": "blue box",
+   "nearest_edge_m": 0.598,
+   "expert_reached": true,
+   "collision": false,
+   "steps": 257,
+   "stop_point": [
+    5.256,
+    2.061
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
  },
  "frames": 257,
  "fps": 10,

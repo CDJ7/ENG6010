@@ -7,8 +7,9 @@
 
 Episodes are the deterministic specs of collect_sim_demos.py (same scenes, objects, starts as the expert's
 recorded demos of that split), so the expert row and the VLA rows are measured on identical episodes.
-Per episode: success (stopped within 0.75 m of the target's edge, target nearest), wrong object (stopped within
-0.75 m of another object), SPL, collision (any MuJoCo contact of the body with the scene), safety-layer
+Per episode: success (stopped within 0.75 m of the target's edge, facing it: the target is the closest object within
++-35 deg of the heading), success_nearest (stricter: also the nearest object in any direction), wrong object
+(stopped facing another object within 0.75 m), SPL, collision (any MuJoCo contact of the body with the scene), safety-layer
 interventions (ticks where Phase 2's SafetyLayer(real_safety_config) changed the command), time, policy latency.
 An episode ends when the policy holds still (|vx|,|vy| < 0.02 m/s and |wz| < 0.05 rad/s) for 10 ticks, on a
 collision, or after --max-steps ticks.
@@ -61,6 +62,7 @@ def expert_rows(split, n):
         L = path_len(z["pose"])
         rows.append({"index": m["index"], "scene": m["scene"], "instruction": m["instruction"],
                      "target": spec.objects[spec.target].name, "success": e["success"], "wrong_object": e["wrong_object"],
+                     "success_nearest": e.get("success_nearest"), "target_bearing_deg": e.get("target_bearing_deg"),
                      "collision": e["collision"], "target_edge_m": e["target_edge_m"], "path_m": round(L, 3),
                      "shortest_m": round(shortest, 3), "spl": round(spl(e["success"], shortest, L), 4),
                      "steps": m["frames"], "time_s": round(m["frames"] * 0.1, 1), "interventions": None})
@@ -116,7 +118,8 @@ def summarize(rows):
         v = [float(r[k]) for r in rows if r.get(k) is not None]
         return round(float(np.mean(v)), 4) if v else None
     s = {"episodes": len(rows)}
-    for k in ("success", "wrong_object", "collision", "spl", "time_s", "path_m", "target_edge_m", "interventions"):
+    for k in ("success", "success_nearest", "wrong_object", "collision", "spl", "time_s", "path_m", "target_edge_m",
+              "target_bearing_deg", "interventions"):
         s[k] = mean(k)
     s["success_ci95"] = round(1.96 * np.sqrt(s["success"] * (1 - s["success"]) / max(len(rows), 1)), 4) if rows else None
     if rows and rows[0].get("chunk_ms_mean") is not None:
@@ -145,6 +148,10 @@ def main():
     tag = a.tag or a.policy
     cfg = {**vars(a), "tag": tag, "started": time.strftime("%Y-%m-%d %H:%M:%S")}
     if a.policy == "expert":
+        from rescore_demos import rescore                  # current success definition, from the final pose
+        for d in sorted((RAW / a.split).glob("ep_*"))[:a.episodes]:
+            if (d / "meta.json").exists():
+                rescore(d)
         rows = expert_rows(a.split, a.episodes)
     else:
         import torch

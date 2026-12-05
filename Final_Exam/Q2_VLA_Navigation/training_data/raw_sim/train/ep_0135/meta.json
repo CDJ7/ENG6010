@@ -56,7 +56,10 @@
  "expert": {
   "success": true,
   "wrong_object": false,
+  "success_nearest": true,
   "target_edge_m": 0.581,
+  "target_bearing_deg": 0.1,
+  "facing_object": "brown chair",
   "nearest_object": "brown chair",
   "nearest_edge_m": 0.581,
   "expert_reached": true,
@@ -65,7 +68,22 @@
   "stop_point": [
    1.898,
    2.002
-  ]
+  ],
+  "as_recorded": {
+   "success": true,
+   "wrong_object": false,
+   "target_edge_m": 0.581,
+   "nearest_object": "brown chair",
+   "nearest_edge_m": 0.581,
+   "expert_reached": true,
+   "collision": false,
+   "steps": 95,
+   "stop_point": [
+    1.898,
+    2.002
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
  },
  "frames": 95,
  "fps": 10,

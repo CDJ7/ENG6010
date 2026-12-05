@@ -22,8 +22,8 @@ safety layer.
 | Input | front-camera RGB (320 × 240), state (measured body velocity + previous command, 6 numbers), the instruction |
 | Output | velocity command [vx, vy, wz] at 10 Hz, clamped to vx −0.1…0.3 m/s, vy ±0.15 m/s, wz ±0.5 rad/s |
 | Objects | boxes (red, blue, green, yellow), chairs (black, brown, blue), an orange traffic cone, trash cans (grey, black, green) |
-| Success | the robot stops with its centre **≤ 0.75 m from the target's edge** (about a 0.4 m nose gap when facing it) **and** the target is the nearest object |
-| Wrong object | it stops ≤ 0.75 m from a different object |
+| Success | the robot stops with its centre **≤ 0.75 m from the target's edge** (about a 0.4 m nose gap) **facing it**: of the objects within ±35° of its heading, the target is the closest. Secondary, stricter: `success_nearest` (the target is also the nearest object in any direction) |
+| Wrong object | it stops facing a different object ≤ 0.75 m away |
 | Episode end | the policy holds still for 1 s (10 ticks), a collision, or 60 s |
 
 ## 2. Design: why a VLA, and the two-level (NaVILA-style) split
@@ -68,6 +68,13 @@ pose 2–7 m from the target (sometimes facing away: the "turn around and …" i
 **Conversion** (`scripts/to_lerobot.py`): successful, collision-free expert episodes → LeRobotDataset v3.0
 (`observation.images.front` video, `observation.state` (6), `action` (3), `task` = the instruction, 10 fps).
 
+**Why "facing" and not "nearest".** The first definition required the target to be the nearest object. Objects are
+placed ≥ 1.2 m apart (centre to centre), so a dog standing 0.6 m in front of the target can have a neighbour just
+as close at its side: the expert itself then "failed" in 22 of the first 140 training demos although it was standing
+in front of the right object, facing it. The definition was changed before any VLA was evaluated, is applied
+identically to every policy, and the strict version is still reported (`success_nearest`). Recorded demos are
+re-scored from their final pose by `scripts/rescore_demos.py` (the original outcome is kept in each `meta.json`).
+
 ## 4. Model and fine-tuning
 
 | Item | Value |
@@ -97,8 +104,9 @@ Phase 2's safety layer on (as on the dog). Metrics per episode:
 
 | Metric | Definition |
 |---|---|
-| success | stopped ≤ 0.75 m from the target's edge and the target is the nearest object |
-| wrong-object rate | stopped ≤ 0.75 m from another object |
+| success | stopped ≤ 0.75 m from the target's edge, facing it (closest object within ±35° of the heading) |
+| success_nearest | stricter: the target is also the nearest object in any direction |
+| wrong-object rate | stopped facing another object ≤ 0.75 m away |
 | SPL | success × L* / max(L, L*), L* = geodesic length from the start to the closest valid stop point, L = path walked |
 | collisions | any MuJoCo contact between the robot body and the scene / objects |
 | interventions | control ticks where the safety layer changed the VLA's command |

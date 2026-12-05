@@ -141,7 +141,8 @@ def test_to_lerobot_roundtrip(tmp_path, monkeypatch):
                  action=np.tile(np.array([0.2, 0.0, 0.1 * i], np.float32), (T, 1)),
                  pose=np.zeros((T, 3), np.float32), t=np.arange(T) * 0.1)
         (d / "meta.json").write_text(json.dumps({"instruction": f"go to the red box {i}", "scene": "s", "split": "train",
-                                                 "objects": [{"color": "red", "kind": "box"}], "target": 0,
+                                                 "objects": [{"kind": "box", "color": "red", "x": 1.0, "y": 0.0, "yaw": 0.0, "size": 1.0}],
+                                                 "target": 0,
                                                  "expert": {"success": True, "collision": False}}))
     monkeypatch.setattr(to_lerobot, "DATA", tmp_path)
     monkeypatch.setattr(to_lerobot, "Q2", tmp_path)
@@ -155,3 +156,15 @@ def test_to_lerobot_roundtrip(tmp_path, monkeypatch):
     assert np.allclose(x["action"].numpy(), [0.2, 0.0, 0.1])
     assert np.allclose(x["observation.state"].numpy(), np.arange(6, 12))
     assert tuple(x["observation.images.front"].shape) == (3, 240, 320)
+
+
+def test_outcome_facing_vs_nearest():
+    from envs.vla_scene import outcome_from_pose
+    tgt = Obj("box", "red", 1.0, 0.0, 0.0)            # 0.30 m radius: edge 0.70 m from the origin
+    side = Obj("box", "blue", 0.0, 0.9, 0.0)          # beside the robot: edge 0.60 m, bearing 90 deg
+    r = outcome_from_pose([tgt, side], 0, (0.0, 0.0, 0.0))
+    assert r["success"] and not r["wrong_object"] and not r["success_nearest"]
+    r = outcome_from_pose([tgt, side], 0, (0.0, 0.0, np.pi / 2))      # now facing the blue box
+    assert not r["success"] and r["wrong_object"]
+    r = outcome_from_pose([tgt, side], 0, (-1.0, 0.0, 0.0))           # facing the red box but too far
+    assert not r["success"] and not r["wrong_object"] and r["target_edge_m"] > 0.75
