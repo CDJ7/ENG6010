@@ -1,0 +1,80 @@
+{
+ "scene": "csi_apartment",
+ "seed": 271,
+ "objects": [
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 6.825,
+   "y": 1.325,
+   "yaw": 1.753424465804998,
+   "size": 0.9693664871082128
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 3.5250000000000004,
+   "y": 2.875,
+   "yaw": -1.754428003940831,
+   "size": 0.9358828075332376
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 3.7750000000000004,
+   "y": 1.5250000000000001,
+   "yaw": -1.892362681856997,
+   "size": 1.0046275451436484
+  },
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 3.125,
+   "y": 5.775,
+   "yaw": -2.0345824612278465,
+   "size": 0.9450993387804468
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 6.175000000000001,
+   "y": 3.125,
+   "yaw": 1.595999290461486,
+   "size": 1.0005540435618259
+  }
+ ],
+ "target": 1,
+ "start": [
+  8.825,
+  1.575,
+  1.6053649058339294
+ ],
+ "instruction": "go to the green trash can and stop",
+ "split": "train",
+ "behind": false,
+ "index": 271,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.661,
+  "target_bearing_deg": 1.8,
+  "facing_object": "green trash can",
+  "nearest_object": "green trash can",
+  "nearest_edge_m": 0.661,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 484,
+  "stop_point": [
+   4.251,
+   2.747
+  ]
+ },
+ "frames": 484,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 53.5
+}
