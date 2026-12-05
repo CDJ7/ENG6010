@@ -145,9 +145,17 @@ def main():
 
     rep.h1("7. World-model quality: open-loop prediction")
     if S.get("horizon", {}).get("openloop"):
-        o = S["horizon"]["openloop"]
-        rep.table(["imagined step", *o.keys()], [["LiDAR MAE (m)", *[f(v, 3) for v in o.values()]]],
-                  caption="Open-loop LiDAR error of main_s0 (`results/openloop/main_s0_h200.json`).")
+        Hz = S["horizon"]
+        o = Hz["openloop"]
+        rows = [["world model (prior rollout)", *[f(v, 3) for v in o.values()]]]
+        for key, lab in (("baseline_hold_last", "baseline: hold the last real scan"),
+                         ("baseline_mean_scan", "baseline: mean scan of the test set")):
+            if Hz.get(key):
+                rows.append([lab, *[f(Hz[key].get(k), 3) for k in o]])
+        rep.table(["LiDAR MAE (m) at imagined step", *[k.replace("step", "") for k in o]], rows,
+                  caption="Open-loop LiDAR error of main_s0 on 40 held-out 2-D test episodes "
+                          f"(`results/openloop/main_s0_h200.json`). Reconstruction error with every observation seen: "
+                          f"{f(Hz.get('posterior_recon_lidar_mae_m'), 3)} m.")
     rep.figure(P / "q1_dream_vs_real_sim_frames.png", "Real (left), imagined (middle) and overlaid (right) LiDAR at open-loop steps 1, 10 and the last step (`scripts/dream_video.py`).", width_in=5.5)
     rep.p(text(D, "openloop"))
 

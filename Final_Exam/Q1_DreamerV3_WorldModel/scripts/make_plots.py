@@ -287,7 +287,16 @@ def horizon(S):
         y = np.array(o["lidar_mae_m"])
         n = np.array(o["count"])
         ok = n >= 5
-        ax[2].plot(np.arange(1, len(y) + 1)[ok], y[ok], color="#2b6cb0")
+        xs = np.arange(1, len(y) + 1)[ok]
+        ax[2].plot(xs, y[ok], color="#2b6cb0", label="world model (prior rollout)")
+        for key, lab, col_ in (("baseline_hold_last_lidar_mae_m", "hold the last real scan", "#dd6b20"),
+                               ("baseline_mean_scan_lidar_mae_m", "mean scan of the test set", "#718096")):
+            if key in o:
+                ax[2].plot(xs, np.array(o[key])[ok], "--", color=col_, label=lab)
+        if "posterior_recon_lidar_mae_m" in o:
+            ax[2].axhline(o["posterior_recon_lidar_mae_m"], color="#2f855a", ls="-.", lw=1,
+                          label="reconstruction (all obs. seen)")
+        ax[2].legend(fontsize=6, loc="lower right")
         for h in (5, 15, 50):
             ax[2].axvline(h, color="#a0aec0", ls=":")
             ax[2].text(h, ax[2].get_ylim()[1] if False else y[ok].max(), f"H={h}", fontsize=7, rotation=90,
@@ -296,6 +305,12 @@ def horizon(S):
                   ylabel="LiDAR mean abs error (m)")
         S["horizon"]["openloop"] = {f"step{k}": float(y[k - 1]) for k in (1, 5, 15, 50, 100, 200)
                                     if k <= len(y) and n[k - 1] >= 5}
+        for key in ("baseline_hold_last_lidar_mae_m", "baseline_mean_scan_lidar_mae_m"):
+            if key in o:
+                S["horizon"][key.replace("_lidar_mae_m", "")] = {f"step{k}": float(o[key][k - 1]) for k in (1, 5, 15, 50, 100, 200)
+                                                                 if k <= len(y) and n[k - 1] >= 5}
+        if "posterior_recon_lidar_mae_m" in o:
+            S["horizon"]["posterior_recon_lidar_mae_m"] = o["posterior_recon_lidar_mae_m"]
         S["horizon"]["openloop_counts"] = {f"step{k}": int(n[k - 1]) for k in (1, 50, 100, 200) if k <= len(y)}
     S["horizon"]["plot"] = save(fig, "q1_ablation_horizon")
 

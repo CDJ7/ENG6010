@@ -1,0 +1,22 @@
+{
+  "result": {
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "steps": 216,
+    "time_s": 21.6,
+    "path_m": 5.642,
+    "interventions": 0,
+    "final_dist": 0.334,
+    "start": [
+      3.225,
+      7.876,
+      -1.534
+    ]
+  },
+  "env": "csi_warehouse",
+  "episode": 8,
+  "policy": "dreamer",
+  "ckpt": "results/runs/main_s0/final.pt",
+  "safety": false
+}

@@ -67,7 +67,11 @@ def open_loop_errors(agent, episodes, context=10, horizon=50, stride=25):
     goal = np.zeros(H)
     rew = np.zeros(H)
     n = np.zeros(H)
+    hold = np.zeros(H)                      # baseline 1: the last real scan stays as it is
+    mean_b = np.zeros(H)                    # baseline 2: the test set's mean scan (no information about this scene)
+    mean_scan = np.concatenate([episode_obs_vector(e)[:, :36] for e in episodes]).mean(0)
     for ep in episodes:
+        ov = episode_obs_vector(ep)
         T = len(ep["reward"])
         for s in range(0, T - context - 1, stride):
             h = min(H, T - s - context)
@@ -77,9 +81,23 @@ def open_loop_errors(agent, episodes, context=10, horizon=50, stride=25):
             lid[:h] += np.abs(pred[:, :36] - true[:, :36]).mean(1)
             goal[:h] += np.abs(pred[:, 36] - true[:, 36])
             rew[:h] += np.abs(rp - rt)
+            hold[:h] += np.abs(ov[s + context - 1, :36][None] - true[:, :36]).mean(1)
+            mean_b[:h] += np.abs(mean_scan[None] - true[:, :36]).mean(1)
             n[:h] += 1
     k = np.maximum(n, 1)
-    return {"lidar_mae_m": (lid / k).tolist(), "goal_rho_mae_m": (goal / k).tolist(), "reward_mae": (rew / k).tolist(),
+    # floor: reconstruction from the posterior (every real observation seen), same episodes
+    rec = []
+    with torch.no_grad():
+        for ep in episodes:
+            o = torch.as_tensor(episode_obs_vector(ep))[None]
+            a_ = torch.as_tensor(ep["action"], dtype=torch.float32)[None]
+            f_ = torch.as_tensor(ep["is_first"], dtype=torch.float32)[None]
+            post, _ = agent.rssm.observe(agent.encoder(o), a_, f_)
+            pr = agent.decoder.predict(agent.rssm.feat(post)[0]).numpy()
+            rec.append(np.abs(pr[:, :36] - o[0, :, :36].numpy()).mean(1))
+    rec = float(np.concatenate(rec).mean())
+    return {"posterior_recon_lidar_mae_m": rec,"lidar_mae_m": (lid / k).tolist(), "goal_rho_mae_m": (goal / k).tolist(), "reward_mae": (rew / k).tolist(),
+            "baseline_hold_last_lidar_mae_m": (hold / k).tolist(), "baseline_mean_scan_lidar_mae_m": (mean_b / k).tolist(),
             "count": n.astype(int).tolist(), "context": context, "horizon": horizon}
 
 
@@ -121,8 +139,9 @@ def main():
     res.update(ckpt=a.ckpt, episodes=len(eps), files=files[:3] + (["..."] if len(files) > 3 else []))
     tag = a.tag or Path(a.ckpt).parent.name
     write_json(OUT / f"{tag}_h{a.horizon}.json", res)
-    print(tag, "lidar MAE at steps 1/10/25/50:",
-          [round(res["lidar_mae_m"][i], 3) for i in (0, 9, 24, 49) if i < a.horizon])
+    print(tag, "posterior reconstruction LiDAR MAE:", round(res["posterior_recon_lidar_mae_m"], 3))
+    for key in ("lidar_mae_m", "baseline_hold_last_lidar_mae_m", "baseline_mean_scan_lidar_mae_m"):
+        print(tag, key, "at steps 1/10/25/50:", [round(res[key][i], 3) for i in (0, 9, 24, 49) if i < a.horizon])
 
 
 if __name__ == "__main__":
