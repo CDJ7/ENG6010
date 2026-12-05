@@ -1,0 +1,22 @@
+{
+  "result": {
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "steps": 124,
+    "time_s": 12.4,
+    "path_m": 3.254,
+    "interventions": 0,
+    "final_dist": 0.326,
+    "start": [
+      1.674,
+      2.974,
+      1.026
+    ]
+  },
+  "env": "csi_apartment",
+  "episode": 16,
+  "policy": "dreamer",
+  "ckpt": "results/runs/main_s0/final.pt",
+  "safety": false
+}

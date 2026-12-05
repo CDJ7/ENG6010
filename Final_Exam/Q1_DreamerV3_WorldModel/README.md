@@ -103,8 +103,11 @@ models (`scripts/build_floor_maps.py`) plus random obstacles. Domain randomisati
 
 The full MuJoCo Go2 (legged locomotion policy, simulated L1 LiDAR point cloud) driven through the **same code
 path as the real dog** (`RealGo2Session(SimLink(sim))`, from the Phase 2 repo). Three buildings never used in
-training (`csi_office`, `csi_apartment`, `csi_warehouse`), with 2–6 random boxes / cylinders added per episode
-(`episode_world`, seeded), start and goal 2–6 m apart (geodesic) with ≥ 0.75 m clearance. A collision is any
+training (`csi_office`, `csi_apartment`, `csi_warehouse`), with 2–5 random boxes / cylinders added per episode
+(`episode_world`, seeded), start and goal 2–6 m apart (geodesic) with ≥ 0.75 m clearance, inside the largest
+open region of the building. That region is small in the office, so most standard episodes are short (section 7);
+a second, **harder set** (`--hard`: 4–10 m, ≥ 0.55 m clearance, so also narrower passages, and longer than any
+training goal) tests longer routes. A collision is any
 MuJoCo contact between the robot and the scene. The policy acts with its mode action, but DreamerV3 samples the
 posterior latent z at every step, so each episode's random stream is seeded from (seed, building, episode)
 (`scripts/evaluate.py: episode_seed`): every episode is reproducible on its own, and the videos replay evaluated
@@ -194,7 +197,64 @@ GRU, the prior and the actor, and back-propagation stores all of them), so H = 2
 
 ## 7. Results: learning and held-out evaluation
 
-*Pending: written from `results/summary.json` and `results/eval_mujoco/*.json` when the grid finishes.*
+### 7.1 Learning in the 2-D twin
+
+![learning curves](results/plots/q1_main_learning_curves.png)
+
+| Seed | Env steps | 2-D success | 2-D collision | 2-D SPL | Wall time |
+|---|---|---|---|---|---|
+| main_s0 | 60,000 | 93 % | 7 % | 0.89 | 7.6 h |
+| main_s1 | 60,000 | 93 % | 7 % | 0.85 | 7.6 h |
+| main_s2 | 60,000 | 90 % | 10 % | 0.83 | 7.6 h |
+
+(30 fixed held-out 2-D episodes every 5,000 steps, `results/runs/main_s*/eval.csv`; mean 92 % ± 1.6 % over seeds,
+`results/summary.json`.) All three seeds pass 70 % by 10,000 steps (1.5 h) and keep improving slowly to 60,000.
+The world-model losses fall steadily and the actor's entropy shrinks as it commits
+(`results/plots/q1_main_world_model_losses.png`).
+
+### 7.2 Held-out MuJoCo Go2 (never trained on)
+
+![mujoco eval](results/plots/q1_mujoco_eval.png)
+
+Standard set, 60 episodes (20 per building), identical for every policy (`results/eval_mujoco/<policy>.json`):
+
+| Policy | Success | Collision | SPL | Time to goal (s) | Safety interventions / episode |
+|---|---|---|---|---|---|
+| random actions | 10 % | 90 % | 0.08 | 13.4 | – |
+| Phase 2 planner (map-free LiDAR occupancy grid + planner + its safety layer) | 95 % | 0 % | 0.91 | 9.0 | – |
+| **DreamerV3 main_s0** (actor only) | **98 %** | 1.7 % | 0.94 | 10.3 | – |
+| **DreamerV3 main_s1** | **95 %** | 5 % | 0.89 | 10.5 | – |
+| **DreamerV3 main_s2** | **100 %** | 0 % | 0.94 | 10.0 | – |
+| DreamerV3 main_s0 + Phase 2 safety layer | 98 % | 1.7 % | 0.94 | 10.4 | 13.8 |
+| DreamerV3 main_s0 in the 2-D twin (same episodes) | 100 % | 0 % | 0.98 | 8.5 | – |
+
+* **The policy transfers from the 2-D twin to the legged MuJoCo robot in unseen buildings** with almost no loss
+  (s0: 100 % → 98 %; mean of the three seeds in MuJoCo 98 %). The domain randomisation of the twin (lag,
+  velocity noise, LiDAR dropout, speed scaling) is the reason the gap is small; the MuJoCo episodes take ~20 %
+  longer (10.3 s vs 8.5 s), because the real gait accelerates and turns more slowly than the twin.
+* **It is as good as the hand-built Phase 2 stack** on these episodes: the planner never collides, but in 3
+  warehouse episodes (#5, #8, #13, the three longest of the set, 4.7–5.2 m) it never moves at all (path 0 m for
+  60 s): its LiDAR-built occupancy grid gives it no path to a goal it cannot see yet, while DreamerV3 drives
+  toward the goal bearing and goes around what it meets. DreamerV3 collides in 1–3 of 60.
+* **The safety layer changed the command 13.8 times per episode on average but did not prevent the one s0
+  collision** (csi_apartment #12, 5.3 s in, the same episode with and without it): in that episode it never
+  fired (0 interventions), i.e. it did not see the contact coming (`media/q1_mission_dreamer_safety_csi_apartment_ep12.mp4`).
+* **Caveat: these episodes are short.** The median shortest path is 1.85 m (range 1.66–5.22 m, office ≤ 1.9 m;
+  `shortest_m` in the CSVs is the geodesic minus the 0.35 m arrival radius), because start and goal must lie in
+  the building's largest region with 0.75 m clearance. The harder set below tests longer routes.
+
+### 7.3 Harder held-out set (goals 4–10 m)
+
+*Running (`scripts/evaluate.py --hard`); filled in from `results/eval_mujoco/*_hard.json`.*
+
+### 7.4 Videos
+
+`media/` (YouTube links in `media/YOUTUBE.md`): DreamerV3 missions in each held-out building, the Phase 2 planner
+on the same warehouse episode (where it times out), the one collision (with and without the safety layer), and
+`q1_training_progress_main_s0.mp4` (the 5k, 30k and 60k checkpoints on the same three 2-D episodes; in one of them
+the start is so close to a box that both the 5k and the 60k actor hit it within 3 steps). Videos re-run an
+evaluated episode with the same seeds; the rendering camera changes MuJoCo's warm start slightly, so times can
+differ by a few tenths of a second from the evaluation (e.g. warehouse #8: 21.6 s vs 22.4 s), with the same outcome.
 
 ## 8. Ablations (the theory questions)
 
