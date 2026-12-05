@@ -1,0 +1,69 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 6,
+ "objects": [
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 4.275,
+   "y": 2.375,
+   "yaw": -2.3689344345096206,
+   "size": 0.9103458463967551
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 3.025,
+   "y": 1.025,
+   "yaw": -1.8382133040260147,
+   "size": 1.0699731262190424
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 1.725,
+   "y": 1.975,
+   "yaw": 1.630276583194279,
+   "size": 1.0079714408688873
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 3.075,
+   "y": 3.125,
+   "yaw": -3.085698658954023,
+   "size": 1.0957535124370594
+  }
+ ],
+ "target": 0,
+ "start": [
+  2.125,
+  0.675,
+  2.300814988218379
+ ],
+ "instruction": "go to the brown chair and stop",
+ "split": "train",
+ "behind": false,
+ "index": 6,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.598,
+  "nearest_object": "brown chair",
+  "nearest_edge_m": 0.598,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 119,
+  "stop_point": [
+   3.488,
+   2.008
+  ]
+ },
+ "frames": 119,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 16.4
+}

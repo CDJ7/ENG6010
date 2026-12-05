@@ -1,0 +1,61 @@
+{
+ "scene": "csi_apartment",
+ "seed": 34,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 3.875,
+   "y": 1.825,
+   "yaw": 2.3921504288380557,
+   "size": 1.0799443992953701
+  },
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 6.275,
+   "y": 3.7750000000000004,
+   "yaw": 0.13190224067653,
+   "size": 1.092833124876103
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 6.625000000000001,
+   "y": 1.4749999999999999,
+   "yaw": 1.1169354237442564,
+   "size": 1.0521832157565134
+  }
+ ],
+ "target": 0,
+ "start": [
+  8.625,
+  5.525,
+  -2.0187324460607696
+ ],
+ "instruction": "move to the red box",
+ "split": "train",
+ "behind": false,
+ "index": 34,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.661,
+  "nearest_object": "red box",
+  "nearest_edge_m": 0.661,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 419,
+  "stop_point": [
+   4.719,
+   2.051
+  ]
+ },
+ "frames": 419,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 51.6
+}

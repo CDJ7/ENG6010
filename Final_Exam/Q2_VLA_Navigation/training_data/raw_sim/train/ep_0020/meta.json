@@ -1,0 +1,61 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 20,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 0.935,
+   "y": 1.585,
+   "yaw": -2.8111877657432967,
+   "size": 1.061495025670894
+  },
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 1.585,
+   "y": 2.7350000000000003,
+   "yaw": -0.32239991256353395,
+   "size": 1.0280353617179525
+  },
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 5.135000000000001,
+   "y": 1.8850000000000002,
+   "yaw": -1.2448625796287125,
+   "size": 0.9146684135103276
+  }
+ ],
+ "target": 1,
+ "start": [
+  4.385000000000001,
+  0.7350000000000001,
+  0.7394646851282292
+ ],
+ "instruction": "find the grey trash can",
+ "split": "train",
+ "behind": false,
+ "index": 20,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.649,
+  "nearest_object": "grey trash can",
+  "nearest_edge_m": 0.649,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 156,
+  "stop_point": [
+   2.315,
+   2.539
+  ]
+ },
+ "frames": 156,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 32.2
+}

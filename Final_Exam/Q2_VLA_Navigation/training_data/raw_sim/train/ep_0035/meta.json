@@ -1,0 +1,69 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 35,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 4.1850000000000005,
+   "y": 1.8850000000000002,
+   "yaw": -1.3344218797177956,
+   "size": 0.9579281935273724
+  },
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 1.835,
+   "y": 3.7350000000000003,
+   "yaw": 0.2651976343544953,
+   "size": 1.0605808663131513
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 5.4350000000000005,
+   "y": 2.085,
+   "yaw": 2.239741603088639,
+   "size": 0.9661146940785067
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 7.4350000000000005,
+   "y": 4.135,
+   "yaw": -1.794442661225373,
+   "size": 0.9233681476251182
+  }
+ ],
+ "target": 2,
+ "start": [
+  0.585,
+  1.8850000000000002,
+  2.0417873575235808
+ ],
+ "instruction": "turn around and go to the orange cone",
+ "split": "train",
+ "behind": true,
+ "index": 35,
+ "expert": {
+  "success": false,
+  "wrong_object": true,
+  "target_edge_m": 0.498,
+  "nearest_object": "blue box",
+  "nearest_edge_m": 0.444,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 317,
+  "stop_point": [
+   4.761,
+   2.399
+  ]
+ },
+ "frames": 317,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 68.2
+}

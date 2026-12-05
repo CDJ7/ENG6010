@@ -1,0 +1,77 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 11,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 0.7850000000000001,
+   "y": 1.7850000000000001,
+   "yaw": 1.0704071189552584,
+   "size": 1.002476462696632
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 4.585,
+   "y": 2.085,
+   "yaw": -0.9219012748779876,
+   "size": 1.0183190607898087
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 7.085,
+   "y": 0.18500000000000005,
+   "yaw": 2.4877914600600946,
+   "size": 0.9859897384095672
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 1.8850000000000002,
+   "y": 3.1350000000000002,
+   "yaw": 1.9901137207329835,
+   "size": 1.0098150537740054
+  },
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 7.285,
+   "y": 4.335,
+   "yaw": -1.8566218109816433,
+   "size": 1.0107460725730457
+  }
+ ],
+ "target": 0,
+ "start": [
+  4.335,
+  0.635,
+  -2.2136208476697106
+ ],
+ "instruction": "walk to the red box",
+ "split": "train",
+ "behind": false,
+ "index": 11,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.572,
+  "nearest_object": "red box",
+  "nearest_edge_m": 0.572,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 202,
+  "stop_point": [
+   1.522,
+   1.36
+  ]
+ },
+ "frames": 202,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 37.2
+}

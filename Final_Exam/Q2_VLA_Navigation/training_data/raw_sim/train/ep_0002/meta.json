@@ -1,0 +1,61 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 2,
+ "objects": [
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 1.685,
+   "y": 2.585,
+   "yaw": 0.39122669752378414,
+   "size": 0.9300124526610672
+  },
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 4.285,
+   "y": 1.2850000000000001,
+   "yaw": -2.795096174990151,
+   "size": 0.9549938735812077
+  },
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 6.785,
+   "y": 4.1850000000000005,
+   "yaw": 0.8368222606646678,
+   "size": 1.0934871904987353
+  }
+ ],
+ "target": 1,
+ "start": [
+  0.885,
+  1.7850000000000001,
+  1.150230201797279
+ ],
+ "instruction": "go to the grey trash can",
+ "split": "train",
+ "behind": false,
+ "index": 2,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.677,
+  "nearest_object": "grey trash can",
+  "nearest_edge_m": 0.677,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 174,
+  "stop_point": [
+   3.643,
+   1.655
+  ]
+ },
+ "frames": 174,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 35.8
+}

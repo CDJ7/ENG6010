@@ -1,0 +1,69 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 23,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 7.685,
+   "y": 0.385,
+   "yaw": -0.2848408802626148,
+   "size": 0.9602906559199356
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 1.435,
+   "y": 3.035,
+   "yaw": -0.5326763197693336,
+   "size": 0.9698295609435239
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 0.9850000000000001,
+   "y": 1.8850000000000002,
+   "yaw": 0.25319866634679444,
+   "size": 1.0367179384144436
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 4.035,
+   "y": 1.9850000000000003,
+   "yaw": -1.7717411563613783,
+   "size": 1.0433169271847167
+  }
+ ],
+ "target": 3,
+ "start": [
+  0.835,
+  0.585,
+  -3.0271296314251086
+ ],
+ "instruction": "turn around and stop at the green box",
+ "split": "train",
+ "behind": true,
+ "index": 23,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.586,
+  "nearest_object": "green box",
+  "nearest_edge_m": 0.586,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 179,
+  "stop_point": [
+   3.201,
+   2.208
+  ]
+ },
+ "frames": 179,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 41.2
+}
