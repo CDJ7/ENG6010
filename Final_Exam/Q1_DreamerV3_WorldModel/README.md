@@ -1,0 +1,243 @@
+# Q1: A DreamerV3 world model for goal-reaching navigation on the Unitree Go2
+
+> **Status:** sections 1–6 and 10–13 are final; **sections 7–9 (results) are written once the training grid finishes**
+> (live progress in [`../STATUS.md`](../STATUS.md)). Every number in this README is copied from a file that a
+> script wrote; the file is named next to the number.
+
+## 0. Summary
+
+A from-scratch PyTorch implementation of DreamerV3 (RSSM world model with a GRU and 32×32 categorical latent,
+symlog / two-hot heads, KL balancing with free bits, imagination actor-critic with return normalisation) learns
+to drive the Go2 to a goal while avoiding obstacles, from a 36-ray LiDAR, the goal's distance and bearing, the
+measured velocity and the previous action. It trains in a fast 2-D twin of the Go2 with domain randomisation and
+is evaluated, never trained, in the full MuJoCo Go2 simulator (the real dog's code path) in three **held-out**
+buildings, against random actions and the Phase 2 planner. Three ablation studies answer the theory questions:
+(1) categorical + deterministic latent vs a single Gaussian vs no GRU state, (2) symlog / two-hot vs plain MSE,
+also with rewards ×100, (3) imagination horizon H ∈ {5, 15, 50, 200}. All of it ran on a 4-core CPU.
+
+## 1. The task
+
+| Item | Choice |
+|---|---|
+| Robot | Unitree Go2 (sim: MuJoCo Go2 with the RL locomotion policy; real: SportClient velocity commands) |
+| Control rate | 10 Hz (one action per 0.1 s) |
+| Goal | a point 1.5–6 m away (geodesic) in a building with furniture and random boxes / cylinders |
+| Success | robot centre within **0.35 m** of the goal, no collision, within 400 steps (40 s) |
+| Training | 2-D Go2 twin (`envs/go2_nav_2d.py`), domain randomised |
+| Testing | MuJoCo Go2 through `RealGo2Session(SimLink(sim))` in `csi_office`, `csi_apartment`, `csi_warehouse` (never seen in training) |
+
+## 2. Folder layout
+
+```
+Q1_DreamerV3_WorldModel/
+├── dreamer/            DreamerV3: dists.py (symlog, two-hot, categorical ST, KL), networks.py, rssm.py, agent.py, replay.py
+├── envs/               world.py (procedural + house maps), go2_nav_2d.py (training twin), go2_nav_mujoco.py (evaluation)
+├── scripts/            collect_prefill, train, ablations (job queue), evaluate, openloop, dream_video, make_videos,
+│                       make_plots, make_data_readme, build_floor_maps, timing
+├── training_data/      sim_prefill/, sim_replay/, real_teleop/, floor_maps/, README.md (schema, counts, plots)
+├── real/               record_teleop.py (sensors only), convert_to_replay.py, deploy.py, LAB_CHECKLIST.md
+├── results/            runs/<name>_s<seed>/ (config, csv logs, final.pt), eval_mujoco/, openloop/, plots/, summary.json
+├── media/              videos + YOUTUBE.md
+├── report/             build_docx.py -> Q1_report.docx
+└── tests/              pytest: symlog/symexp, two-hot, action scaling, observation building, dataset conversion
+```
+
+## 3. Observation, action and reward
+
+### 3.1 Observation x_t (a dict, flattened to 45 numbers for the encoder)
+
+| Key | Size | Content |
+|---|---|---|
+| `lidar` | 36 | nearest return per 10° sector, body frame, 0 = straight ahead, clipped to [0, 3] m |
+| `goal` | 2 | [ρ, θ]: distance (m) and bearing (rad, + = left) of the goal in the body frame; θ enters as (sin θ, cos θ) |
+| `vel` | 3 | measured [vx, vy, wz] (twin: lagged true velocity + noise; MuJoCo / real: finite difference of the odometry pose) |
+| `prev_action` | 3 | a_{t-1} in [-1, 1] |
+
+The MuJoCo and real LiDAR come from the Go2's L1 point cloud (`rt/utlidar/cloud_deskewed` on the dog): points
+between 0.12 and 0.60 m above the floor are binned into the 36 sectors (`envs/go2_nav_mujoco.py: Go2Observer`), so the
+same function feeds the policy in simulation and on the dog.
+
+### 3.2 Action a_t ∈ [-1, 1]³ → velocity command
+
+| Component | Mapping | Range |
+|---|---|---|
+| vx | (a₀ + 1) / 2 × 0.3 m/s | 0 … 0.3 m/s (no reversing: the dog's LiDAR blind spot is behind it) |
+| vy | a₁ × 0.15 m/s | ±0.15 m/s |
+| wz | a₂ × 0.5 rad/s | ±0.5 rad/s |
+
+Clamped to the project limits (0.3 m/s, 0.5 rad/s) in `envs/go2_nav_2d.py: action_to_cmd` and tested in
+`tests/test_env_and_obs.py`.
+
+### 3.3 Reward (deliberately different scales)
+
+| Term | Value | Typical size per step |
+|---|---|---|
+| progress | 1.0 × (decrease of the **geodesic** distance to the goal, m) | ~0.03 at full speed |
+| time | −0.005 | 0.005 |
+| collision | −10, episode ends (`is_terminal`) | 10 |
+| arrival | +10, episode ends (`is_terminal`) | 10 |
+
+The terms span more than three orders of magnitude (median |r| of the dense terms 0.005 vs ±10 at the end;
+`training_data/stats.json`), which is the setting where DreamerV3's symlog / two-hot heads are meant to matter
+(ablation 8.2 tests exactly this, and again with all rewards ×100).
+
+## 4. Environments
+
+### 4.1 Training: the 2-D Go2 twin (`envs/go2_nav_2d.py`)
+
+A 5 cm occupancy-grid world, the Go2 body as a 0.70 × 0.31 m rectangle, 10 Hz with 2 integration sub-steps. Worlds
+are drawn per episode: 45 % rooms with random boxes / cylinders, 25 % corridors, 30 % the three **training**
+MuJoCo houses (`csi_simple_room`, `scenesmith_house_185`, `scenesmith_house_186`) rasterised from their MuJoCo
+models (`scripts/build_floor_maps.py`) plus random obstacles. Domain randomisation per episode:
+
+| Randomised | Range | Why |
+|---|---|---|
+| command → velocity lag | 0.08–0.30 s (first-order) | the real Go2's gait controller lags the command |
+| velocity gain | 0.85–1.10 | the dog walks a little faster / slower than commanded |
+| command noise | σ 0.03 | slip |
+| LiDAR noise | σ 0–0.03 m | sensor noise |
+| LiDAR ray dropout | 0–5 % of rays → max range | dark / shiny surfaces |
+| velocity noise | σ 0.02 | odometry noise |
+
+### 4.2 Evaluation: MuJoCo Go2 in held-out buildings (`envs/go2_nav_mujoco.py`)
+
+The full MuJoCo Go2 (legged locomotion policy, simulated L1 LiDAR point cloud) driven through the **same code
+path as the real dog** (`RealGo2Session(SimLink(sim))`, from the Phase 2 repo). Three buildings never used in
+training (`csi_office`, `csi_apartment`, `csi_warehouse`), with 2–6 random boxes / cylinders added per episode
+(`episode_world`, seeded), start and goal 2–6 m apart (geodesic) with ≥ 0.75 m clearance. A collision is any
+MuJoCo contact between the robot and the scene.
+
+## 5. DreamerV3 implementation (`dreamer/`)
+
+### 5.1 World model
+
+| Part | Implementation |
+|---|---|
+| Encoder | symlog(x) → MLP (2 × 128, LayerNorm, SiLU) → embedding |
+| Sequence model | GRU, h_t = f(h_{t-1}, z_{t-1}, a_{t-1}), 256 units |
+| Posterior / prior | q(z_t \| h_t, e_t), p(z_t \| h_t): **32 categorical variables × 32 classes**, 1 % uniform mix ("unimix"), straight-through gradients |
+| Decoder | MLP → x̂_t, loss = MSE in **symlog** space (predictions are symexp'ed back) |
+| Reward head | **two-hot** over 255 bins spaced uniformly in symlog space on [−20, 20]; output layer zero-initialised |
+| Continue head | Bernoulli, BCE (c_t = 0 at `is_terminal`) |
+| KL | L_dyn = max(1, KL[sg(q) ‖ p]) × **0.5**, L_rep = max(1, KL[q ‖ sg(p)]) × **0.1** (balancing + free bits 1 nat) |
+
+### 5.2 Actor-critic in imagination
+
+| Part | Implementation |
+|---|---|
+| Imagination | from 256 posterior states of the batch, roll the prior for **H = 15** steps with actions from the actor |
+| Returns | λ-returns, γ = 0.997, λ = 0.95, discounts × the predicted continue flag |
+| Critic | two-hot over the same 255 symlog bins, regularised toward a **slow EMA critic** (mix 0.02 per update) |
+| Return normalisation | advantages divided by max(1, S), S = EMA (0.99) of the 5th–95th percentile range of the returns |
+| Actor | bounded normal (tanh mean, σ ∈ [0.1, 1]), **REINFORCE** gradients (as in the published DreamerV3) + entropy bonus 3e-4 |
+| Optimisers | Adam, LR 1e-4 (world model), 3e-5 (actor, critic), gradient clipping 1000 / 100 |
+
+### 5.3 Training loop (`scripts/train.py`)
+
+5,000-step random-action prefill (`training_data/sim_prefill/`), then one update every 2 environment steps
+(replay ratio: 16 × 64 = 1,024 replayed steps per update, i.e. 512 per env step) on batches of 16 sequences × **64 steps** sampled uniformly from the
+replay buffer; evaluation every 5,000 steps on 30 fixed 2-D episodes (seeds 10000+); checkpoints every 1,000
+steps (resumable).
+
+### 5.4 What is smaller than the paper, and why
+
+| | Paper (smallest size, XS) | Here | Reason |
+|---|---|---|---|
+| MLP units | 256 | 128 | CPU: one update costs 0.44 s at this size vs 1.54 s at units 256 with 1,024 starts (`results/timing.json`) |
+| GRU | 256 | 256 | unchanged |
+| Latent | 32 × 32 | 32 × 32 | unchanged |
+| Imagination starts | all B × T = 1,024 | 256 random | 4× cheaper actor-critic update |
+| Env steps | 10⁵–10⁷ | 60k (main) / 25k (ablations) | compute budget, see section 6 |
+
+**Actor gradient choice.** A pilot compared REINFORCE (paper) with back-propagation through the learned dynamics
+(DreamerV1/V2 style) after 2,500 env steps: 2-D evaluation collision rate 0.50 vs 0.967 (30 episodes), and 715 s vs
+899 s of wall time for those steps (`results/runs/pilot_reinforce_s0/eval.csv`, `pilot_backprop_s0/eval.csv`). REINFORCE is used everywhere.
+
+## 6. Compute and runs
+
+All runs ran in a cloud container with **4 CPU cores, 15 GB RAM, no GPU**, 1 thread per run, 3 runs in parallel.
+Update cost per imagination horizon (2 threads, idle machine; memory = extra RAM one update needs on top of the
+model, each configuration in its own process; `results/timing.json`):
+
+| Horizon H | Update (s) | Update memory (MB) |
+|---|---|---|
+| 5 | 0.328 | 177 |
+| 15 | 0.457 | 200 |
+| 50 | 0.929 | 372 |
+| 200 | 10.74 | 1,057 |
+
+The H = 200 update is 23× the H = 15 update (the 200-step rollout is sequential and every step goes through the
+GRU, the prior and the actor, and back-propagation stores all of them), so H = 200 got only a short 2,000-step run.
+
+| Group | Runs | Env steps | Seeds |
+|---|---|---|---|
+| main | DreamerV3 as in section 5 | 60,000 | 0, 1, 2 |
+| latent | `gauss` (one 64-d Gaussian z, no h), `cat_noh` (32 × 32 categorical z, no h) | 25,000 | 0, 1 |
+| symlog | `mse` (no symlog, MSE reward / critic), `twohot_x100`, `mse_x100` (rewards × 100) | 25,000 | 0, 1 |
+| horizon | H = 5, 50 | 25,000 | 0, 1 |
+| horizon | H = 200 | 2,000 | 0 |
+
+`python scripts/ablations.py --list` shows the grid and the state of each run.
+
+## 7. Results: learning and held-out evaluation
+
+*Pending: written from `results/summary.json` and `results/eval_mujoco/*.json` when the grid finishes.*
+
+## 8. Ablations (the theory questions)
+
+### 8.1 Why a categorical latent plus a deterministic state?
+*Pending (runs `gauss`, `cat_noh` vs `main`).*
+
+### 8.2 Why symlog and two-hot?
+*Pending (runs `mse`, `twohot_x100`, `mse_x100` vs `main`; gradient norms in `grads.csv`).*
+
+### 8.3 How long should the imagination horizon be?
+*Pending (runs `h5`, `h50`, `h200` vs `main`).*
+
+## 9. How good is the world model? (open-loop prediction and dreams)
+
+*Pending (`scripts/openloop.py`, `scripts/dream_video.py`).*
+
+## 10. The real Go2
+
+* `real/record_teleop.py`: sensors only (`Go2Link(control=False)`, no SportClient): logs LiDAR, odometry and the
+  dog's own velocity at 10 Hz while a person drives with the Unitree remote. `real/convert_to_replay.py` turns the
+  logs into the same replay format (`training_data/real_teleop/`), used to test the world model on real data
+  (open-loop prediction) and listed in the data README.
+* `real/deploy.py`: the trained actor drives; Phase 2's `SafetyLayer(real_safety_config())` filters every command
+  (forward motion stops at a 0.40 m nose gap, slows from 0.90 m, turns that would sweep into an obstacle are
+  blocked); any key in the terminal, the Unitree remote, or stale sensor data stops the run. Every step is logged.
+  Tested only in simulation (`--link sim`); the real-dog commands are in `real/LAB_CHECKLIST.md`, for the
+  operator to run.
+* **Real-dog results: none yet** (they need a lab session; the checklist lists what to measure and send back).
+
+## 11. Discussion and limitations
+
+*Written with the results.*
+
+## 12. Reproduce
+
+```bash
+cd Final_Exam/Q1_DreamerV3_WorldModel
+python -m pytest -q tests                                              # 20 tests
+python scripts/build_floor_maps.py                                     # MuJoCo scenes -> 5 cm maps
+python scripts/collect_prefill.py --steps 5000 --seed 0                # 5k random steps
+python scripts/ablations.py --parallel 3 --extra --threads 1           # the whole training grid (resumable)
+python scripts/evaluate.py --policy dreamer --ckpt results/runs/main_s0/final.pt --tag dreamer_s0
+python scripts/evaluate.py --policy planner --tag planner
+python scripts/evaluate.py --policy random --tag random
+python scripts/openloop.py --make-testset --ckpt results/runs/main_s0/final.pt
+python scripts/openloop.py --ckpt results/runs/main_s0/final.pt --horizon 50
+python scripts/make_videos.py && python scripts/dream_video.py
+python scripts/make_data_readme.py --copy-replay results/runs/main_s0
+python scripts/make_plots.py                                           # plots + results/summary.json
+python report/build_docx.py                                            # report/Q1_report.docx
+```
+Every script takes `--seed` and writes its configuration next to its results.
+
+## 13. References
+
+1. D. Hafner, J. Pasukonis, J. Ba, T. Lillicrap, "Mastering diverse control tasks through world models," *Nature*
+   640, 2025 (arXiv:2301.04104, DreamerV3). Reference code: https://github.com/danijar/dreamerv3
+2. D. Hafner et al., "Mastering Atari with discrete world models" (DreamerV2), ICLR 2021.
+3. The Go2 simulation, Phase 2 navigation stack and real-robot session: https://github.com/CDJ7/Unitree-Dog-Claude-Dog-
