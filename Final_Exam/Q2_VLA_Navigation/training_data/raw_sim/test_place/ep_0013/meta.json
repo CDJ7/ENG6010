@@ -1,0 +1,64 @@
+{
+ "scene": "csi_apartment",
+ "seed": 100013,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 7.2250000000000005,
+   "y": 1.4749999999999999,
+   "yaw": -2.464167850112213,
+   "size": 0.9298041966341206
+  },
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 4.7250000000000005,
+   "y": 2.075,
+   "yaw": -0.43602300470903677,
+   "size": 1.012372238034278
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 2.7250000000000005,
+   "y": 2.7750000000000004,
+   "yaw": -2.360489958833718,
+   "size": 0.957551918875885
+  }
+ ],
+ "target": 1,
+ "start": [
+  3.125,
+  5.875000000000001,
+  2.976451158176947
+ ],
+ "instruction": "turn around and stop at the yellow box",
+ "split": "test_place",
+ "behind": true,
+ "index": 13,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.669,
+  "target_bearing_deg": 2.7,
+  "facing_object": "yellow box",
+  "nearest_object": "yellow box",
+  "nearest_edge_m": 0.669,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 211,
+  "stop_point": [
+   4.298,
+   2.814
+  ]
+ },
+ "frames": 211,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 39.6
+}

@@ -1,0 +1,33 @@
+{
+ "threads": 2,
+ "cpu_count": 4,
+ "loadavg_start": [
+  7.353515625,
+  7.21826171875,
+  6.62060546875
+ ],
+ "measured": "2026-12-05 07:38:55",
+ "train": {
+  "4": {
+   "step_s_mean": 12.98,
+   "steps_timed": 4,
+   "samples_per_s": 0.31
+  },
+  "8": {
+   "step_s_mean": 24.32,
+   "steps_timed": 4,
+   "samples_per_s": 0.33
+  }
+ },
+ "inference": {
+  "chunk_s_mean": 4.991,
+  "chunk_s_max": 5.152,
+  "calls_timed": 5,
+  "chunk_len": 50
+ },
+ "loadavg_end": [
+  6.79638671875,
+  6.8857421875,
+  6.61572265625
+ ]
+}

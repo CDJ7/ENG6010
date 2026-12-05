@@ -1,0 +1,64 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 100018,
+ "objects": [
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 3.725,
+   "y": 3.325,
+   "yaw": 0.14428969154363225,
+   "size": 1.0629687539406638
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 2.525,
+   "y": 0.675,
+   "yaw": 0.48899764971948345,
+   "size": 1.0431471866356175
+  },
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 2.775,
+   "y": 2.475,
+   "yaw": -2.3860056387562354,
+   "size": 0.9480999269273785
+  }
+ ],
+ "target": 2,
+ "start": [
+  1.125,
+  1.5750000000000002,
+  -0.23922893206326457
+ ],
+ "instruction": "go to the grey trash can and stop",
+ "split": "test_place",
+ "behind": false,
+ "index": 18,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.628,
+  "target_bearing_deg": 1.0,
+  "facing_object": "grey trash can",
+  "nearest_object": "grey trash can",
+  "nearest_edge_m": 0.628,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 102,
+  "stop_point": [
+   2.047,
+   2.347
+  ]
+ },
+ "frames": 102,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 19.7
+}

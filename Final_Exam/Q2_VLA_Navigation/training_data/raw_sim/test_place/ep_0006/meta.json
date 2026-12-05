@@ -1,0 +1,64 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 100006,
+ "objects": [
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 4.9750000000000005,
+   "y": 0.925,
+   "yaw": -0.7957177061975145,
+   "size": 1.0078341842040035
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 2.975,
+   "y": 0.875,
+   "yaw": -0.5015233001249166,
+   "size": 0.967610728466662
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 3.8249999999999997,
+   "y": 1.725,
+   "yaw": -2.6703906396198307,
+   "size": 0.9795637394945033
+  }
+ ],
+ "target": 1,
+ "start": [
+  2.975,
+  3.275,
+  1.2140423615363414
+ ],
+ "instruction": "move to the orange cone",
+ "split": "test_place",
+ "behind": true,
+ "index": 6,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.591,
+  "target_bearing_deg": 0.3,
+  "facing_object": "orange cone",
+  "nearest_object": "orange cone",
+  "nearest_edge_m": 0.591,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 136,
+  "stop_point": [
+   2.975,
+   1.619
+  ]
+ },
+ "frames": 136,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 25.7
+}

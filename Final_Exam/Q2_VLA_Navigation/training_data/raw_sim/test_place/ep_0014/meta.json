@@ -1,0 +1,72 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 100014,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 7.835,
+   "y": 0.235,
+   "yaw": -1.5042108478778566,
+   "size": 0.9159580839873984
+  },
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 4.635000000000001,
+   "y": 1.6350000000000002,
+   "yaw": -1.2362322149181713,
+   "size": 1.0399492800283823
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 6.785,
+   "y": 4.135,
+   "yaw": -2.836443663802014,
+   "size": 1.091115391015368
+  },
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 1.685,
+   "y": 2.6350000000000002,
+   "yaw": -2.68997335615111,
+   "size": 0.9077228617125241
+  }
+ ],
+ "target": 3,
+ "start": [
+  0.9850000000000001,
+  1.2850000000000001,
+  -1.1149601974749088
+ ],
+ "instruction": "go to the red box and stop",
+ "split": "test_place",
+ "behind": true,
+ "index": 14,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.649,
+  "target_bearing_deg": 2.8,
+  "facing_object": "red box",
+  "nearest_object": "red box",
+  "nearest_edge_m": 0.649,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 96,
+  "stop_point": [
+   1.337,
+   1.89
+  ]
+ },
+ "frames": 96,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 34.9
+}

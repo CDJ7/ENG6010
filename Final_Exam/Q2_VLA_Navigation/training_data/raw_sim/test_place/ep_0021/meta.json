@@ -1,0 +1,72 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 100021,
+ "objects": [
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 2.475,
+   "y": 1.8250000000000002,
+   "yaw": -2.5302904267541995,
+   "size": 0.9441827496187698
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 1.1750000000000003,
+   "y": 2.225,
+   "yaw": 1.09336450083266,
+   "size": 1.0512288428969234
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 1.8250000000000002,
+   "y": 0.7250000000000001,
+   "yaw": 1.4277979276758952,
+   "size": 0.9539556869253873
+  },
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 4.775,
+   "y": 2.775,
+   "yaw": -2.120396303116468,
+   "size": 1.082052976755023
+  }
+ ],
+ "target": 3,
+ "start": [
+  4.325000000000001,
+  1.275,
+  -0.44350868751754646
+ ],
+ "instruction": "go to the yellow box",
+ "split": "test_place",
+ "behind": false,
+ "index": 21,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.626,
+  "target_bearing_deg": 1.8,
+  "facing_object": "yellow box",
+  "nearest_object": "yellow box",
+  "nearest_edge_m": 0.626,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 84,
+  "stop_point": [
+   4.549,
+   1.93
+  ]
+ },
+ "frames": 84,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 12.8
+}

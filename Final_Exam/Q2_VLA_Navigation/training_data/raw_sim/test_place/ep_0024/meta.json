@@ -1,0 +1,72 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 100024,
+ "objects": [
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 3.6250000000000004,
+   "y": 3.125,
+   "yaw": -0.12805654194536897,
+   "size": 1.0731775217012098
+  },
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 4.125000000000001,
+   "y": 1.8250000000000002,
+   "yaw": -2.8990332637065364,
+   "size": 0.9792313455259859
+  },
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 5.2250000000000005,
+   "y": 3.225,
+   "yaw": 0.8783332580174639,
+   "size": 1.0170118139352713
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 1.975,
+   "y": 2.275,
+   "yaw": -2.918785441266279,
+   "size": 1.0540356837453801
+  }
+ ],
+ "target": 1,
+ "start": [
+  2.025,
+  0.825,
+  -0.8914917712912711
+ ],
+ "instruction": "go to the grey trash can",
+ "split": "test_place",
+ "behind": false,
+ "index": 24,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.682,
+  "target_bearing_deg": 0.8,
+  "facing_object": "grey trash can",
+  "nearest_object": "grey trash can",
+  "nearest_edge_m": 0.682,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 103,
+  "stop_point": [
+   3.449,
+   1.51
+  ]
+ },
+ "frames": 103,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 16.7
+}

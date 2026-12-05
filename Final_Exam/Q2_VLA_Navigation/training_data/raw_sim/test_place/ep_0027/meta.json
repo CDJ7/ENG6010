@@ -1,0 +1,80 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 100027,
+ "objects": [
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 1.475,
+   "y": 2.075,
+   "yaw": 1.5439519365344063,
+   "size": 1.0514616076521923
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 3.225,
+   "y": 1.9250000000000003,
+   "yaw": 1.0057449464659456,
+   "size": 0.9350878452254857
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 2.225,
+   "y": 1.075,
+   "yaw": -0.9757372672137805,
+   "size": 1.067994085251203
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 4.325000000000001,
+   "y": 3.225,
+   "yaw": -2.4166785547986747,
+   "size": 0.9760768904675517
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 4.325000000000001,
+   "y": 1.175,
+   "yaw": -3.1346730072801927,
+   "size": 1.0378008560862109
+  }
+ ],
+ "target": 3,
+ "start": [
+  2.875,
+  3.125,
+  -2.5672559299354356
+ ],
+ "instruction": "turn around and go to the brown chair",
+ "split": "test_place",
+ "behind": true,
+ "index": 27,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.625,
+  "target_bearing_deg": 1.7,
+  "facing_object": "brown chair",
+  "nearest_object": "brown chair",
+  "nearest_edge_m": 0.625,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 102,
+  "stop_point": [
+   3.437,
+   3.147
+  ]
+ },
+ "frames": 102,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 15.0
+}
