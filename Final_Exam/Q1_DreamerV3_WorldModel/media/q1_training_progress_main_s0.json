@@ -1,0 +1,64 @@
+{
+  "run": "results/runs/main_s0",
+  "checkpoints": [
+    "snap_005000.pt",
+    "snap_030000.pt",
+    "snap_060000.pt"
+  ],
+  "episodes": [
+    {
+      "seed": 10000,
+      "env_steps": 5000,
+      "outcome": "collision",
+      "steps": 192
+    },
+    {
+      "seed": 10000,
+      "env_steps": 30000,
+      "outcome": "success",
+      "steps": 169
+    },
+    {
+      "seed": 10000,
+      "env_steps": 60000,
+      "outcome": "success",
+      "steps": 161
+    },
+    {
+      "seed": 10001,
+      "env_steps": 5000,
+      "outcome": "collision",
+      "steps": 2
+    },
+    {
+      "seed": 10001,
+      "env_steps": 30000,
+      "outcome": "success",
+      "steps": 131
+    },
+    {
+      "seed": 10001,
+      "env_steps": 60000,
+      "outcome": "collision",
+      "steps": 3
+    },
+    {
+      "seed": 10002,
+      "env_steps": 5000,
+      "outcome": "success",
+      "steps": 198
+    },
+    {
+      "seed": 10002,
+      "env_steps": 30000,
+      "outcome": "success",
+      "steps": 176
+    },
+    {
+      "seed": 10002,
+      "env_steps": 60000,
+      "outcome": "success",
+      "steps": 178
+    }
+  ]
+}
