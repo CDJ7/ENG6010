@@ -13,8 +13,8 @@ session"). Keep the TurtleBot off.
   in `Final_Exam/`: `lerobot[smolvla,dataset]==0.7.0`) and the model files (`~/.cache/huggingface`, about 2 GB:
   `lerobot/smolvla_base` and `HuggingFaceTB/SmolVLM2-500M-Video-Instruct`) are on the laptop.
 - [ ] The fine-tuned checkpoint is on the laptop (`results/train/<run>/checkpoints/last/pretrained_model/`).
-- [ ] **A GPU is strongly recommended for Part B**: on a CPU one prediction takes ~3–4 s (measured in the
-  container, `results/eval/*.json` latency fields), so the dog stops and "thinks" every second of motion.
+- [ ] **A GPU is strongly recommended for Part B**: on a CPU one prediction takes several seconds (measured
+  values: `results/train/timing_cpu.json` and the latency fields of `results/eval/*.json`), so the dog stops and "thinks" every second of motion.
   With a GPU add `--device cuda --no-stop-think`.
 - [ ] Simulator rehearsal of the exact command:
   ```bash

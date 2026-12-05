@@ -19,7 +19,7 @@ Last update: 5 Dec 2026, 04:55 UTC. Compute: cloud container, 4 CPU cores, no GP
 | Object scenes, Phase 2 expert, recorder, splits (train / val / test_place / test_phrase / test_scene) | done |
 | Sim demos: 300 train + 4 × 30 test/val | **collecting** (~1.5 min per episode while Q1 trains) |
 | LeRobot v3 converter, SmolVLA train wrapper, closed-loop evaluator, deploy, record_demos, tests (12 pass) | done (smoke-tested end to end) |
-| SmolVLA CPU fine-tune | after Q1 frees the CPUs (measured 12 s/step at batch 4 on 1 busy core) |
+| SmolVLA CPU fine-tune | after Q1 frees the CPUs (timing measured then: `results/train/timing_cpu.json`) |
 | Evaluation (expert, VLA, blank / shuffled instruction, sim-only vs sim+real) | after training |
 | README, report docx | after evaluation |
 | Real dog: LAB_CHECKLIST, demos | **lab session needed**; a GPU is needed for responsive real-time control |

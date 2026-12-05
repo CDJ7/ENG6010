@@ -278,8 +278,8 @@ def horizon(S):
         H = sorted(int(k) for k in t)
         ax[1].plot(H, [t[str(h)]["update_s"] for h in H], "o-", color="#c53030", label="seconds / update")
         ax2 = ax[1].twinx()
-        ax2.plot(H, [t[str(h)]["peak_mem_mb"] for h in H], "s--", color="#718096", label="peak memory (MB)")
-        ax2.set_ylabel("peak RSS increase (MB)")
+        ax2.plot(H, [t[str(h)]["update_mem_mb"] for h in H], "s--", color="#718096", label="memory per update (MB)")
+        ax2.set_ylabel("extra RAM per update (MB)")
         ax[1].set(xscale="log", yscale="log", title="cost per update (CPU)", xlabel="H", ylabel="s / update")
     f = RESULTS / "openloop" / "main_s0_h200.json"
     if f.exists():
