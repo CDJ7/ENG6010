@@ -1,0 +1,72 @@
+{
+ "scene": "scenesmith_house_186",
+ "seed": 200013,
+ "objects": [
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 4.135,
+   "y": 1.385,
+   "yaw": 1.9326592990973772,
+   "size": 0.99250720491893
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 4.235,
+   "y": 3.085,
+   "yaw": -2.28843160773354,
+   "size": 0.9557656248709879
+  },
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 0.835,
+   "y": 3.1350000000000002,
+   "yaw": 0.6497526348539377,
+   "size": 0.9037226125942007
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 6.6850000000000005,
+   "y": 4.085,
+   "yaw": -0.9583448138956516,
+   "size": 0.9891829342560806
+  }
+ ],
+ "target": 2,
+ "start": [
+  5.835,
+  2.1350000000000002,
+  2.0812565599547863
+ ],
+ "instruction": "walk over to the black trash can and stop in front of it",
+ "split": "test_scene",
+ "behind": false,
+ "index": 13,
+ "expert": {
+  "success": false,
+  "wrong_object": false,
+  "success_nearest": false,
+  "target_edge_m": 4.894,
+  "target_bearing_deg": 0.4,
+  "facing_object": "orange cone",
+  "nearest_object": "grey trash can",
+  "nearest_edge_m": 1.642,
+  "expert_reached": false,
+  "collision": false,
+  "steps": 62,
+  "stop_point": [
+   1.254,
+   2.536
+  ]
+ },
+ "frames": 62,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 21.8
+}

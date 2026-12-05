@@ -1,0 +1,64 @@
+{
+ "scene": "scenesmith_house_186",
+ "seed": 200021,
+ "objects": [
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 4.335,
+   "y": 1.385,
+   "yaw": -2.6712790164502698,
+   "size": 0.9705822072993485
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 4.4350000000000005,
+   "y": 3.2350000000000003,
+   "yaw": -2.357843534195034,
+   "size": 0.9580656667936509
+  },
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 0.835,
+   "y": 2.935,
+   "yaw": -2.235329698256202,
+   "size": 1.0759178996839265
+  }
+ ],
+ "target": 2,
+ "start": [
+  6.035,
+  2.185,
+  0.8306182172852887
+ ],
+ "instruction": "turn around and go to the black trash can",
+ "split": "test_scene",
+ "behind": true,
+ "index": 21,
+ "expert": {
+  "success": false,
+  "wrong_object": false,
+  "success_nearest": false,
+  "target_edge_m": 4.85,
+  "target_bearing_deg": 2.1,
+  "facing_object": "blue chair",
+  "nearest_object": "blue chair",
+  "nearest_edge_m": 1.426,
+  "expert_reached": false,
+  "collision": false,
+  "steps": 88,
+  "stop_point": [
+   1.376,
+   2.394
+  ]
+ },
+ "frames": 88,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 28.2
+}

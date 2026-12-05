@@ -1,0 +1,64 @@
+{
+ "scene": "scenesmith_house_186",
+ "seed": 200027,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 0.885,
+   "y": 2.585,
+   "yaw": -2.4014655528558646,
+   "size": 0.9090981338177685
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 3.9850000000000003,
+   "y": 1.585,
+   "yaw": -1.8158799248740252,
+   "size": 0.9215581861656748
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 4.085,
+   "y": 3.1350000000000002,
+   "yaw": -2.739783644003157,
+   "size": 1.025715455559921
+  }
+ ],
+ "target": 1,
+ "start": [
+  0.585,
+  3.635,
+  -2.356535389033859
+ ],
+ "instruction": "navigate to the orange cone",
+ "split": "test_scene",
+ "behind": false,
+ "index": 27,
+ "expert": {
+  "success": false,
+  "wrong_object": false,
+  "success_nearest": false,
+  "target_edge_m": 3.3,
+  "target_bearing_deg": 1.9,
+  "facing_object": "blue chair",
+  "nearest_object": "blue box",
+  "nearest_edge_m": 0.559,
+  "expert_reached": false,
+  "collision": false,
+  "steps": 86,
+  "stop_point": [
+   3.734,
+   2.275
+  ]
+ },
+ "frames": 86,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 30.0
+}

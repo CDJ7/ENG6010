@@ -1,0 +1,80 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 150015,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 0.775,
+   "y": 2.1750000000000003,
+   "yaw": -2.5815740820549182,
+   "size": 0.9824011002710825
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 5.175000000000001,
+   "y": 3.325,
+   "yaw": 2.7033986505225327,
+   "size": 0.9269929678813389
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 4.4750000000000005,
+   "y": 0.625,
+   "yaw": -2.0420643563538468,
+   "size": 0.9540505380774021
+  },
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 3.375,
+   "y": 1.6749999999999998,
+   "yaw": -1.2271733323200709,
+   "size": 1.0736441423798706
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 1.9250000000000003,
+   "y": 0.875,
+   "yaw": 3.104092319917802,
+   "size": 0.9033491219039133
+  }
+ ],
+ "target": 2,
+ "start": [
+  4.075,
+  3.225,
+  0.6033108107626797
+ ],
+ "instruction": "please approach the orange cone",
+ "split": "test_phrase",
+ "behind": true,
+ "index": 15,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.613,
+  "target_bearing_deg": 0.7,
+  "facing_object": "orange cone",
+  "nearest_object": "orange cone",
+  "nearest_edge_m": 0.613,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 129,
+  "stop_point": [
+   4.346,
+   1.355
+  ]
+ },
+ "frames": 129,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 19.4
+}

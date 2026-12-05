@@ -1,0 +1,64 @@
+{
+ "scene": "csi_office",
+ "seed": 200012,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 3.825,
+   "y": 6.125000000000001,
+   "yaw": -3.092662103602399,
+   "size": 0.9040019096221583
+  },
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 6.4750000000000005,
+   "y": 1.825,
+   "yaw": -2.918613266280296,
+   "size": 0.9035021949799852
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 10.175,
+   "y": 2.575,
+   "yaw": 3.126542894820272,
+   "size": 0.9017254369953371
+  }
+ ],
+ "target": 1,
+ "start": [
+  9.175,
+  3.9750000000000005,
+  -2.849183689428
+ ],
+ "instruction": "walk over to the yellow box and stop in front of it",
+ "split": "test_scene",
+ "behind": false,
+ "index": 12,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.613,
+  "target_bearing_deg": 2.3,
+  "facing_object": "yellow box",
+  "nearest_object": "yellow box",
+  "nearest_edge_m": 0.613,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 162,
+  "stop_point": [
+   6.822,
+   2.569
+  ]
+ },
+ "frames": 162,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 25.7
+}

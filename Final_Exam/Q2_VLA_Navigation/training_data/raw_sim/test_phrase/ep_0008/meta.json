@@ -1,0 +1,80 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 150008,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 4.485,
+   "y": 2.035,
+   "yaw": 2.676473728553236,
+   "size": 1.0729906622450835
+  },
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 1.135,
+   "y": 2.1350000000000002,
+   "yaw": 0.9975208572418266,
+   "size": 0.9670968510154659
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 2.185,
+   "y": 3.435,
+   "yaw": 1.6038787246447574,
+   "size": 0.9679575308280555
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 5.235,
+   "y": 0.7850000000000001,
+   "yaw": 1.495968278802458,
+   "size": 1.0705650564290936
+  },
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 7.785000000000001,
+   "y": 0.135,
+   "yaw": 2.782403117995874,
+   "size": 1.0541013542368884
+  }
+ ],
+ "target": 0,
+ "start": [
+  1.235,
+  3.085,
+  -3.1107277830063667
+ ],
+ "instruction": "please approach the green box",
+ "split": "test_phrase",
+ "behind": true,
+ "index": 8,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.602,
+  "target_bearing_deg": 0.8,
+  "facing_object": "green box",
+  "nearest_object": "green box",
+  "nearest_edge_m": 0.602,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 169,
+  "stop_point": [
+   3.643,
+   2.261
+  ]
+ },
+ "frames": 169,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 49.1
+}

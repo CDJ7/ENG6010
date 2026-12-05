@@ -1,0 +1,64 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 150029,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 3.9350000000000005,
+   "y": 1.5350000000000001,
+   "yaw": -0.9662669847781431,
+   "size": 1.0177097073262293
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 7.535000000000001,
+   "y": 0.18500000000000005,
+   "yaw": 0.6254185707203854,
+   "size": 0.9457319135142503
+  },
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 0.885,
+   "y": 2.435,
+   "yaw": -0.4197679763109523,
+   "size": 1.090258640327529
+  }
+ ],
+ "target": 0,
+ "start": [
+  1.435,
+  3.885,
+  -0.728646348145602
+ ],
+ "instruction": "stop next to the blue box",
+ "split": "test_phrase",
+ "behind": false,
+ "index": 29,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.6,
+  "target_bearing_deg": 1.8,
+  "facing_object": "blue box",
+  "nearest_object": "blue box",
+  "nearest_edge_m": 0.6,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 138,
+  "stop_point": [
+   3.385,
+   2.19
+  ]
+ },
+ "frames": 138,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 38.5
+}

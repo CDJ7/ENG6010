@@ -1,0 +1,80 @@
+{
+ "scene": "csi_office",
+ "seed": 200014,
+ "objects": [
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 2.9750000000000005,
+   "y": 2.625,
+   "yaw": 2.538895922774823,
+   "size": 0.9384438217222
+  },
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 8.775,
+   "y": 6.875000000000001,
+   "yaw": 2.4029286156667986,
+   "size": 0.9109630305760558
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 3.875,
+   "y": 5.625000000000001,
+   "yaw": 2.079748692742581,
+   "size": 0.9405068160797652
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 9.575,
+   "y": 1.8750000000000002,
+   "yaw": -3.0607913697661804,
+   "size": 1.0288245629488129
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 6.7250000000000005,
+   "y": 2.325,
+   "yaw": 0.7375433899862212,
+   "size": 0.9977920165532375
+  }
+ ],
+ "target": 4,
+ "start": [
+  3.2750000000000004,
+  4.075,
+  1.672512769431357
+ ],
+ "instruction": "find the blue box",
+ "split": "test_scene",
+ "behind": true,
+ "index": 14,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.627,
+  "target_bearing_deg": 1.3,
+  "facing_object": "blue box",
+  "nearest_object": "blue box",
+  "nearest_edge_m": 0.627,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 213,
+  "stop_point": [
+   6.578,
+   3.161
+  ]
+ },
+ "frames": 213,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 30.2
+}

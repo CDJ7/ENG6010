@@ -1,0 +1,72 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 150023,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 1.135,
+   "y": 2.4850000000000003,
+   "yaw": 1.042777266297449,
+   "size": 0.9724181280909027
+  },
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 4.235,
+   "y": 1.5350000000000001,
+   "yaw": -2.166618949799828,
+   "size": 0.9827237446511785
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 0.7850000000000001,
+   "y": 0.935,
+   "yaw": 0.8628675815612166,
+   "size": 1.057664357110231
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 6.9350000000000005,
+   "y": 0.135,
+   "yaw": 1.7799916203605433,
+   "size": 1.0711613455279392
+  }
+ ],
+ "target": 1,
+ "start": [
+  2.2350000000000003,
+  2.585,
+  1.5715175968362072
+ ],
+ "instruction": "stop next to the red box",
+ "split": "test_phrase",
+ "behind": true,
+ "index": 23,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.591,
+  "target_bearing_deg": 1.8,
+  "facing_object": "red box",
+  "nearest_object": "red box",
+  "nearest_edge_m": 0.591,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 135,
+  "stop_point": [
+   3.588,
+   2.078
+  ]
+ },
+ "frames": 135,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 37.0
+}

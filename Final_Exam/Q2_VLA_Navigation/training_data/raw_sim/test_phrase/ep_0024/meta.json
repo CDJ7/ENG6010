@@ -1,0 +1,80 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 150024,
+ "objects": [
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 1.475,
+   "y": 0.9750000000000001,
+   "yaw": 2.966257621956598,
+   "size": 0.931311313879192
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 0.9250000000000002,
+   "y": 2.275,
+   "yaw": -2.0870004210372755,
+   "size": 1.0387307287844358
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 3.725,
+   "y": 0.925,
+   "yaw": 2.4614738146780395,
+   "size": 1.0187078232423001
+  },
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 2.725,
+   "y": 3.075,
+   "yaw": 2.0769047835018517,
+   "size": 1.0237833576631028
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 4.525,
+   "y": 2.4250000000000003,
+   "yaw": -1.869496881647654,
+   "size": 0.9658774761653872
+  }
+ ],
+ "target": 3,
+ "start": [
+  2.625,
+  0.625,
+  0.32205274870813305
+ ],
+ "instruction": "please approach the yellow box",
+ "split": "test_phrase",
+ "behind": false,
+ "index": 24,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.628,
+  "target_bearing_deg": 0.9,
+  "facing_object": "yellow box",
+  "nearest_object": "yellow box",
+  "nearest_edge_m": 0.628,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 111,
+  "stop_point": [
+   2.576,
+   2.231
+  ]
+ },
+ "frames": 111,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 15.7
+}

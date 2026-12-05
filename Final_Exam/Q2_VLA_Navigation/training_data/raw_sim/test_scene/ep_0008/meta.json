@@ -1,0 +1,64 @@
+{
+ "scene": "csi_office",
+ "seed": 200008,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 5.325,
+   "y": 1.675,
+   "yaw": 2.641190205994861,
+   "size": 1.0849993344446658
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 0.875,
+   "y": 2.5250000000000004,
+   "yaw": -0.5141791080702851,
+   "size": 1.0912356366763363
+  },
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 8.924999999999999,
+   "y": 1.7750000000000001,
+   "yaw": -2.8021489377373636,
+   "size": 0.9346217717647115
+  }
+ ],
+ "target": 2,
+ "start": [
+  7.625000000000001,
+  3.875,
+  -2.3743410637418707
+ ],
+ "instruction": "go to the yellow box and stop",
+ "split": "test_scene",
+ "behind": false,
+ "index": 8,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.649,
+  "target_bearing_deg": 0.1,
+  "facing_object": "yellow box",
+  "nearest_object": "yellow box",
+  "nearest_edge_m": 0.649,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 179,
+  "stop_point": [
+   9.209,
+   2.555
+  ]
+ },
+ "frames": 179,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 25.5
+}

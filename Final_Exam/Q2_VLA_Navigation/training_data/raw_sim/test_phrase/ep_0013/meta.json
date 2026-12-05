@@ -1,0 +1,64 @@
+{
+ "scene": "csi_apartment",
+ "seed": 150013,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 2.125,
+   "y": 3.5250000000000004,
+   "yaw": 1.7202443558145628,
+   "size": 1.0721470699798394
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 3.325,
+   "y": 2.575,
+   "yaw": 2.6474646889800137,
+   "size": 0.9697689747089244
+  },
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 8.725,
+   "y": 1.325,
+   "yaw": -1.4280976752337886,
+   "size": 0.908157935339816
+  }
+ ],
+ "target": 0,
+ "start": [
+  4.525,
+  1.0250000000000001,
+  -2.7973378630134307
+ ],
+ "instruction": "make your way to the yellow box",
+ "split": "test_phrase",
+ "behind": false,
+ "index": 13,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": false,
+  "target_edge_m": 0.552,
+  "target_bearing_deg": 7.0,
+  "facing_object": "yellow box",
+  "nearest_object": "green box",
+  "nearest_edge_m": 0.434,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 199,
+  "stop_point": [
+   2.561,
+   2.77
+  ]
+ },
+ "frames": 199,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 29.4
+}

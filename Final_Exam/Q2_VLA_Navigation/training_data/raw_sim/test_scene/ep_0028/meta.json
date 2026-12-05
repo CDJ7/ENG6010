@@ -1,0 +1,80 @@
+{
+ "scene": "csi_office",
+ "seed": 200028,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 1.4749999999999999,
+   "y": 1.9750000000000003,
+   "yaw": 2.3281901488169723,
+   "size": 0.9982502747749584
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 6.925000000000001,
+   "y": 1.575,
+   "yaw": 0.5623888255422287,
+   "size": 1.0034686383022704
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 13.125,
+   "y": 4.025,
+   "yaw": -1.053857453099826,
+   "size": 1.0481106595803409
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 9.725,
+   "y": 1.6250000000000002,
+   "yaw": -0.9719427856582725,
+   "size": 1.0880759998338576
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 9.375,
+   "y": 4.025,
+   "yaw": 2.537504659456048,
+   "size": 1.0282606566939367
+  }
+ ],
+ "target": 4,
+ "start": [
+  8.825,
+  6.4750000000000005,
+  -0.15267185926560733
+ ],
+ "instruction": "find the orange cone",
+ "split": "test_scene",
+ "behind": false,
+ "index": 28,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.594,
+  "target_bearing_deg": 2.8,
+  "facing_object": "orange cone",
+  "nearest_object": "orange cone",
+  "nearest_edge_m": 0.594,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 147,
+  "stop_point": [
+   9.909,
+   4.559
+  ]
+ },
+ "frames": 147,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 21.9
+}

@@ -1,0 +1,72 @@
+{
+ "scene": "csi_office",
+ "seed": 200010,
+ "objects": [
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 6.325,
+   "y": 3.9750000000000005,
+   "yaw": 0.16185669292369598,
+   "size": 0.9107005722083303
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 0.875,
+   "y": 2.125,
+   "yaw": -0.48453633716901123,
+   "size": 1.017641125585315
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 9.725,
+   "y": 1.9750000000000003,
+   "yaw": 3.0112708001400934,
+   "size": 1.0042112183056173
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 6.575,
+   "y": 1.925,
+   "yaw": -2.8855024091237276,
+   "size": 1.0884605021772031
+  }
+ ],
+ "target": 3,
+ "start": [
+  8.825,
+  5.7250000000000005,
+  0.720759515687253
+ ],
+ "instruction": "go to the orange cone and stop",
+ "split": "test_scene",
+ "behind": true,
+ "index": 10,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.618,
+  "target_bearing_deg": 0.8,
+  "facing_object": "orange cone",
+  "nearest_object": "orange cone",
+  "nearest_edge_m": 0.618,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 396,
+  "stop_point": [
+   6.774,
+   2.667
+  ]
+ },
+ "frames": 396,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 58.3
+}

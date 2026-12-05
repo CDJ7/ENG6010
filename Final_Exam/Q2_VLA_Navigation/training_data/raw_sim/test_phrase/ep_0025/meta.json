@@ -1,0 +1,64 @@
+{
+ "scene": "csi_apartment",
+ "seed": 150025,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 7.7250000000000005,
+   "y": 5.4750000000000005,
+   "yaw": 0.2286541869348686,
+   "size": 1.06158315984812
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 3.7250000000000005,
+   "y": 3.175,
+   "yaw": 1.2844264225770745,
+   "size": 0.9271142391029027
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 7.175000000000001,
+   "y": 1.325,
+   "yaw": -2.1062770658478787,
+   "size": 1.0563364254821344
+  }
+ ],
+ "target": 2,
+ "start": [
+  7.575,
+  3.6750000000000007,
+  2.109786769653562
+ ],
+ "instruction": "please approach the orange cone",
+ "split": "test_phrase",
+ "behind": true,
+ "index": 25,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.591,
+  "target_bearing_deg": 0.3,
+  "facing_object": "orange cone",
+  "nearest_object": "orange cone",
+  "nearest_edge_m": 0.591,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 184,
+  "stop_point": [
+   7.758,
+   1.814
+  ]
+ },
+ "frames": 184,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 24.0
+}

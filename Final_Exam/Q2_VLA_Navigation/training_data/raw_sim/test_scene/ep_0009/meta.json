@@ -1,0 +1,72 @@
+{
+ "scene": "scenesmith_house_186",
+ "seed": 200009,
+ "objects": [
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 5.885000000000001,
+   "y": 2.1350000000000002,
+   "yaw": 0.826721326252176,
+   "size": 1.021748762707822
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 1.185,
+   "y": 2.935,
+   "yaw": -0.9724605188925417,
+   "size": 0.9106316777342311
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 4.485,
+   "y": 2.3850000000000002,
+   "yaw": -2.4530290228544627,
+   "size": 1.0707614705823776
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 7.385000000000001,
+   "y": 0.135,
+   "yaw": -0.28905629384414233,
+   "size": 1.0776509913545953
+  }
+ ],
+ "target": 2,
+ "start": [
+  4.585,
+  3.3850000000000002,
+  0.7769663803324653
+ ],
+ "instruction": "turn around and go to the brown chair",
+ "split": "test_scene",
+ "behind": true,
+ "index": 9,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.599,
+  "target_bearing_deg": 2.8,
+  "facing_object": "brown chair",
+  "nearest_object": "brown chair",
+  "nearest_edge_m": 0.599,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 74,
+  "stop_point": [
+   4.566,
+   3.306
+  ]
+ },
+ "frames": 74,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 21.8
+}

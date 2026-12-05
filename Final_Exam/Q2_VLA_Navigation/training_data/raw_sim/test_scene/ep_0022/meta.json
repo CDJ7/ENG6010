@@ -1,0 +1,64 @@
+{
+ "scene": "csi_office",
+ "seed": 200022,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 6.2250000000000005,
+   "y": 2.125,
+   "yaw": -1.7960777394957046,
+   "size": 1.012984708653531
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 8.424999999999999,
+   "y": 4.025,
+   "yaw": 3.0546825534201725,
+   "size": 1.0570806417007985
+  },
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 1.9750000000000003,
+   "y": 2.325,
+   "yaw": 0.4580217247398193,
+   "size": 0.9515351596018284
+  }
+ ],
+ "target": 2,
+ "start": [
+  6.525,
+  3.875,
+  0.19537940722133795
+ ],
+ "instruction": "turn around and go to the red box",
+ "split": "test_scene",
+ "behind": true,
+ "index": 22,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.645,
+  "target_bearing_deg": 2.6,
+  "facing_object": "red box",
+  "nearest_object": "red box",
+  "nearest_edge_m": 0.645,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 244,
+  "stop_point": [
+   2.512,
+   2.965
+  ]
+ },
+ "frames": 244,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 34.3
+}

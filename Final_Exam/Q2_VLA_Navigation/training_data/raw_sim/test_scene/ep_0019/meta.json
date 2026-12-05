@@ -1,0 +1,72 @@
+{
+ "scene": "scenesmith_house_186",
+ "seed": 200019,
+ "objects": [
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 0.835,
+   "y": 2.7350000000000003,
+   "yaw": 3.125719374632083,
+   "size": 1.0417624385601314
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 6.6850000000000005,
+   "y": 4.085,
+   "yaw": 2.7900880756144266,
+   "size": 0.9940922868127348
+  },
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 4.335,
+   "y": 3.185,
+   "yaw": 1.1621413449664795,
+   "size": 0.9657459850541643
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 4.635000000000001,
+   "y": 1.9850000000000003,
+   "yaw": -1.5290003999769226,
+   "size": 1.0368514191714968
+  }
+ ],
+ "target": 0,
+ "start": [
+  5.785,
+  2.085,
+  -1.5832257242029733
+ ],
+ "instruction": "navigate to the black trash can",
+ "split": "test_scene",
+ "behind": false,
+ "index": 19,
+ "expert": {
+  "success": false,
+  "wrong_object": true,
+  "success_nearest": false,
+  "target_edge_m": 4.531,
+  "target_bearing_deg": 0.3,
+  "facing_object": "brown chair",
+  "nearest_object": "brown chair",
+  "nearest_edge_m": 0.545,
+  "expert_reached": false,
+  "collision": false,
+  "steps": 82,
+  "stop_point": [
+   1.492,
+   2.356
+  ]
+ },
+ "frames": 82,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 27.3
+}
