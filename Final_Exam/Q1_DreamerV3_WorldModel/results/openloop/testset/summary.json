@@ -1,0 +1,10 @@
+{
+  "episodes": 40,
+  "steps": 5031,
+  "ckpt": "results/runs/main_s0/final.pt",
+  "world_seeds": [
+    20000,
+    20039
+  ],
+  "policy": "actor sample (explore)"
+}
