@@ -380,3 +380,7 @@ episode,env_steps,return,success,collision,length,world
 378,45452,11.8786,1,0,96,corridor
 379,45663,14.1634,1,0,211,room
 380,45707,10.9921,1,0,44,house
+381,45919,12.9249,1,0,212,corridor
+382,46145,12.5993,1,0,226,corridor
+383,46240,12.2735,1,0,95,room
+384,46289,11.2378,1,0,49,corridor
