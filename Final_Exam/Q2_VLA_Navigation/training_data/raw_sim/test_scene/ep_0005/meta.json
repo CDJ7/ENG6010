@@ -49,8 +49,8 @@
   "success": false,
   "wrong_object": false,
   "success_nearest": false,
-  "target_edge_m": 3.813,
-  "target_bearing_deg": 123.7,
+  "target_edge_m": 3.812,
+  "target_bearing_deg": 123.8,
   "facing_object": null,
   "nearest_object": "black trash can",
   "nearest_edge_m": 2.227,
@@ -60,7 +60,25 @@
   "stop_point": [
    7.322,
    3.888
-  ]
+  ],
+  "as_recorded": {
+   "success": false,
+   "wrong_object": false,
+   "success_nearest": false,
+   "target_edge_m": 3.813,
+   "target_bearing_deg": 123.7,
+   "facing_object": null,
+   "nearest_object": "black trash can",
+   "nearest_edge_m": 2.227,
+   "expert_reached": false,
+   "collision": false,
+   "steps": 88,
+   "stop_point": [
+    7.322,
+    3.888
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
  },
  "frames": 88,
  "fps": 10,

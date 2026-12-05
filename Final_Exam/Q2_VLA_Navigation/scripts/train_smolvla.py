@@ -3,6 +3,9 @@ around `lerobot-train`.
 
     # CPU (this exam's container; short run that proves the pipeline)
     python scripts/train_smolvla.py --dataset go2_vla_nav_sim --name sim_only_cpu --steps 1500 --batch-size 4
+    # continue from an earlier run's weights with a fresh optimiser / LR schedule
+    python scripts/train_smolvla.py --dataset go2_vla_nav_sim --name sim_only_cpu2 --steps 1500 --batch-size 8 \
+        --init results/train/sim_only_cpu/checkpoints/000500/pretrained_model
     # GPU (the full run; same data, same settings as the SmolVLA paper's fine-tuning: 20k steps, batch 64)
     python scripts/train_smolvla.py --dataset go2_vla_nav_sim --name sim_only --steps 20000 --batch-size 64 --device cuda
 
@@ -49,6 +52,8 @@ def main():
     ap.add_argument("--save-freq", type=int, default=500)
     ap.add_argument("--log-freq", type=int, default=10)
     ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--init", default="lerobot/smolvla_base",
+                    help="weights to start from: the base model or an earlier run's .../pretrained_model (fresh optimiser and LR schedule)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--dry-run", action="store_true", help="print the lerobot-train command only")
     a = ap.parse_args()
@@ -63,7 +68,7 @@ def main():
     if a.resume:
         cmd += ["--resume=true", f"--config_path={out}/checkpoints/last/pretrained_model/train_config.json"]
     else:
-        cmd += ["--policy.path=lerobot/smolvla_base", f"--policy.device={a.device}", "--policy.push_to_hub=false",
+        cmd += [f"--policy.path={a.init}", f"--policy.device={a.device}", "--policy.push_to_hub=false",
                 "--policy.empty_cameras=2", f"--policy.optimizer_lr={a.lr}"]
     if a.dry_run:
         print(" ".join(f"'{c}'" if "{" in c else c for c in cmd))

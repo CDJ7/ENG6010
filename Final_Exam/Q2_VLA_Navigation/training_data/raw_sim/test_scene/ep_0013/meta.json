@@ -60,7 +60,25 @@
   "stop_point": [
    1.254,
    2.536
-  ]
+  ],
+  "as_recorded": {
+   "success": false,
+   "wrong_object": false,
+   "success_nearest": false,
+   "target_edge_m": 4.894,
+   "target_bearing_deg": 0.4,
+   "facing_object": "orange cone",
+   "nearest_object": "grey trash can",
+   "nearest_edge_m": 1.642,
+   "expert_reached": false,
+   "collision": false,
+   "steps": 62,
+   "stop_point": [
+    1.254,
+    2.536
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
  },
  "frames": 62,
  "fps": 10,

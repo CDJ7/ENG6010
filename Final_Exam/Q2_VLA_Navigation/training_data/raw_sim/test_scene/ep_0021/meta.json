@@ -41,7 +41,7 @@
   "success": false,
   "wrong_object": false,
   "success_nearest": false,
-  "target_edge_m": 4.85,
+  "target_edge_m": 4.849,
   "target_bearing_deg": 2.1,
   "facing_object": "blue chair",
   "nearest_object": "blue chair",
@@ -52,7 +52,25 @@
   "stop_point": [
    1.376,
    2.394
-  ]
+  ],
+  "as_recorded": {
+   "success": false,
+   "wrong_object": false,
+   "success_nearest": false,
+   "target_edge_m": 4.85,
+   "target_bearing_deg": 2.1,
+   "facing_object": "blue chair",
+   "nearest_object": "blue chair",
+   "nearest_edge_m": 1.426,
+   "expert_reached": false,
+   "collision": false,
+   "steps": 88,
+   "stop_point": [
+    1.376,
+    2.394
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
  },
  "frames": 88,
  "fps": 10,

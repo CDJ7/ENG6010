@@ -57,18 +57,36 @@
   "success": true,
   "wrong_object": false,
   "success_nearest": true,
-  "target_edge_m": 0.625,
+  "target_edge_m": 0.626,
   "target_bearing_deg": 1.2,
   "facing_object": "orange cone",
   "nearest_object": "orange cone",
-  "nearest_edge_m": 0.625,
+  "nearest_edge_m": 0.626,
   "expert_reached": true,
   "collision": false,
   "steps": 171,
   "stop_point": [
    3.462,
    2.327
-  ]
+  ],
+  "as_recorded": {
+   "success": true,
+   "wrong_object": false,
+   "success_nearest": true,
+   "target_edge_m": 0.625,
+   "target_bearing_deg": 1.2,
+   "facing_object": "orange cone",
+   "nearest_object": "orange cone",
+   "nearest_edge_m": 0.625,
+   "expert_reached": true,
+   "collision": false,
+   "steps": 171,
+   "stop_point": [
+    3.462,
+    2.327
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
  },
  "frames": 171,
  "fps": 10,

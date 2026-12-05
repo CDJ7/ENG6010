@@ -60,7 +60,25 @@
   "stop_point": [
    1.492,
    2.356
-  ]
+  ],
+  "as_recorded": {
+   "success": false,
+   "wrong_object": true,
+   "success_nearest": false,
+   "target_edge_m": 4.531,
+   "target_bearing_deg": 0.3,
+   "facing_object": "brown chair",
+   "nearest_object": "brown chair",
+   "nearest_edge_m": 0.545,
+   "expert_reached": false,
+   "collision": false,
+   "steps": 82,
+   "stop_point": [
+    1.492,
+    2.356
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
  },
  "frames": 82,
  "fps": 10,

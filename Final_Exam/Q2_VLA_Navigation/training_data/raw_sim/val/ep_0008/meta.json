@@ -57,8 +57,8 @@
   "success": false,
   "wrong_object": false,
   "success_nearest": false,
-  "target_edge_m": 3.823,
-  "target_bearing_deg": 172.6,
+  "target_edge_m": 3.824,
+  "target_bearing_deg": 172.5,
   "facing_object": null,
   "nearest_object": "blue box",
   "nearest_edge_m": 2.576,
@@ -68,7 +68,25 @@
   "stop_point": [
    8.248,
    0.615
-  ]
+  ],
+  "as_recorded": {
+   "success": false,
+   "wrong_object": false,
+   "success_nearest": false,
+   "target_edge_m": 3.823,
+   "target_bearing_deg": 172.6,
+   "facing_object": null,
+   "nearest_object": "blue box",
+   "nearest_edge_m": 2.576,
+   "expert_reached": false,
+   "collision": false,
+   "steps": 357,
+   "stop_point": [
+    8.248,
+    0.615
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
  },
  "frames": 357,
  "fps": 10,

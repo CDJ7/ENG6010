@@ -1,0 +1,31 @@
+collision,index,instruction,interventions,path_m,scene,shortest_m,spl,steps,success,success_nearest,target,target_bearing_deg,target_edge_m,time_s,wrong_object
+False,0,turn around and go to the red box,,1.204,csi_simple_room,0.891,0.7406,112,True,True,red box,2.9,0.662,11.2,False
+False,1,find the orange cone,,3.364,csi_apartment,3.031,0.9011,171,True,True,orange cone,1.2,0.626,17.1,False
+False,2,walk over to the green trash can and stop in front of it,,2.038,scenesmith_house_185,1.89,0.9271,117,True,True,green trash can,0.6,0.659,11.7,False
+False,3,move to the black trash can,,2.084,csi_simple_room,1.918,0.9203,120,True,True,black trash can,2.0,0.68,12.0,False
+False,4,walk over to the yellow box and stop in front of it,,4.261,csi_apartment,3.535,0.8296,190,True,True,yellow box,1.1,0.589,19.0,False
+False,5,turn around and stop at the red box,,0.466,scenesmith_house_185,3.586,0.0,357,False,False,red box,169.8,3.424,35.7,False
+False,6,navigate to the orange cone,,1.61,csi_simple_room,1.35,0.8383,107,True,True,orange cone,1.5,0.601,10.7,False
+False,7,turn around and stop at the orange cone,,3.217,csi_apartment,2.8,0.8704,163,True,True,orange cone,2.1,0.6,16.3,False
+False,8,turn around and stop at the black trash can,,0.511,scenesmith_house_185,4.194,0.0,357,False,False,black trash can,172.5,3.824,35.7,False
+False,9,navigate to the red box,,2.777,csi_simple_room,2.614,0.9413,154,True,True,red box,0.2,0.64,15.4,False
+False,10,go to the orange cone and stop,,3.317,csi_apartment,3.314,0.9991,157,True,False,orange cone,0.5,0.645,15.7,False
+False,11,walk over to the brown chair and stop in front of it,,4.043,scenesmith_house_185,3.851,0.9523,178,True,True,brown chair,2.7,0.602,17.8,False
+False,12,turn around and stop at the black chair,,2.721,csi_simple_room,2.414,0.8873,154,True,True,black chair,0.0,0.589,15.4,False
+False,13,find the green trash can,,2.763,csi_apartment,2.406,0.8705,131,True,True,green trash can,2.1,0.608,13.1,False
+False,14,head to the trash can that is black,,3.945,scenesmith_house_185,3.537,0.8966,206,True,True,black trash can,1.4,0.659,20.6,False
+False,15,find the orange cone,,1.567,csi_simple_room,1.273,0.8122,98,True,True,orange cone,1.2,0.59,9.8,False
+False,16,navigate to the orange cone,,2.618,csi_apartment,1.961,0.7489,165,True,True,orange cone,2.3,0.589,16.5,False
+False,17,walk to the orange cone,,0.589,scenesmith_house_185,0.45,0.7636,54,True,True,orange cone,0.6,0.586,5.4,False
+False,18,turn around and stop at the black chair,,3.505,csi_simple_room,2.262,0.0,205,False,False,black chair,86.5,0.42,20.5,False
+False,19,move to the yellow box,,6.994,csi_apartment,3.814,0.5453,375,True,True,yellow box,13.4,0.511,37.5,False
+False,20,go to the red box and stop,,1.456,scenesmith_house_185,1.274,0.875,95,True,True,red box,0.9,0.631,9.5,False
+False,21,navigate to the yellow box,,0.901,csi_simple_room,0.766,0.8495,74,True,True,yellow box,2.4,0.648,7.4,False
+False,22,find the blue box,,3.292,csi_apartment,2.497,0.7584,177,True,True,blue box,1.2,0.634,17.7,False
+False,23,go to the blue chair and stop,,3.24,scenesmith_house_185,2.636,0.8137,144,True,True,blue chair,5.8,0.583,14.4,False
+False,24,find the orange cone,,1.07,csi_simple_room,0.899,0.84,73,True,True,orange cone,5.4,0.594,7.3,False
+False,25,go to the orange cone,,3.146,csi_apartment,2.866,0.9108,146,True,True,orange cone,0.9,0.596,14.6,False
+False,26,walk over to the blue box and stop in front of it,,4.36,scenesmith_house_185,3.756,0.8614,286,True,True,blue box,0.1,0.6,28.6,False
+False,27,move to the blue chair,,0.339,csi_simple_room,0.121,0.3564,62,True,True,blue chair,2.4,0.587,6.2,False
+False,28,walk over to the orange cone and stop in front of it,,2.503,csi_apartment,2.281,0.9114,140,True,True,orange cone,2.2,0.614,14.0,False
+False,29,find the black trash can,,2.703,scenesmith_house_185,2.55,0.9433,128,True,True,black trash can,0.3,0.653,12.8,False
