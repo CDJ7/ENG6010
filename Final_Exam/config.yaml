@@ -1,0 +1,7 @@
+# Final_Exam settings shared by every script (read by common/paths.py).
+# GO2_REPO: the reference repo (read/import only, never edited), relative to this folder's parent (ENG6010/).
+GO2_REPO: ../Unitree-Dog-Claude-Dog-
+# CPU threads per process (the laptop is shared with a TurtleBot / ROS 2 terminal). Override with FINAL_THREADS.
+threads: 2
+# MuJoCo offscreen rendering backend (egl headless, glfw with a display).
+mujoco_gl: egl

@@ -1,0 +1,19 @@
+# Final_Exam (Python 3.10+; tested with 3.13 in the cloud container)
+torch>=2.3
+numpy>=1.26
+scipy>=1.11
+scikit-image>=0.22
+matplotlib>=3.8
+opencv-python-headless>=4.9
+imageio>=2.34
+imageio-ffmpeg>=0.4
+pyyaml>=6.0
+pytest>=8.0
+python-docx>=1.1
+pillow>=10.0
+gymnasium>=0.29          # Phase 2 goal_env import
+# MuJoCo Go2 (versions pinned by robot-unitree-go2-mujoco)
+mujoco==3.3.7
+onnxruntime==1.23.2
+websockets
+# Q2 (SmolVLA): see Q2_VLA_Navigation/README.md for the pinned LeRobot version

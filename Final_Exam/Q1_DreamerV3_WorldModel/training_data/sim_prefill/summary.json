@@ -1,0 +1,53 @@
+{
+  "episodes": 49,
+  "steps": 5234,
+  "successes": 0,
+  "collisions": 49,
+  "seed": 0,
+  "args": {
+    "steps": 5000,
+    "seed": 0,
+    "out": "/home/user/ENG6010/Final_Exam/Q1_DreamerV3_WorldModel/training_data/sim_prefill"
+  },
+  "env_config": {
+    "dt": 0.1,
+    "substeps": 2,
+    "n_rays": 36,
+    "d_max": 3.0,
+    "vy_enabled": true,
+    "lag": [
+      0.08,
+      0.3
+    ],
+    "gain": [
+      0.85,
+      1.1
+    ],
+    "cmd_noise": 0.03,
+    "lidar_noise": [
+      0.0,
+      0.03
+    ],
+    "ray_dropout": [
+      0.0,
+      0.05
+    ],
+    "vel_noise": 0.02,
+    "goal_dist": [
+      1.5,
+      6.0
+    ],
+    "arrive_m": 0.35,
+    "max_steps": 400,
+    "w_progress": 1.0,
+    "r_collision": -10.0,
+    "r_time": -0.005,
+    "r_arrive": 10.0,
+    "world_mix": [
+      0.45,
+      0.25,
+      0.3
+    ],
+    "randomize": true
+  }
+}

@@ -1,0 +1,11 @@
+# Final_Exam: keep data and small checkpoints (root .gitignore ignores data/ and *.pth; we use
+# training_data/ and *.pt). Large/regenerable things stay out.
+__pycache__/
+*.pyc
+/runs/
+**/results/**/ckpt_full/
+**/results/**/*.replay.npz
+**/media/_frames/
+**/scratch/
+**/outputs/
+*.log
