@@ -18,6 +18,19 @@ import numpy as np
 LIMITS = np.array([[-0.10, 0.30], [-0.15, 0.15], [-0.50, 0.50]])
 
 
+def prep_image(rgb, size=(320, 240)):
+    """Centre-crop to 4:3 and resize to the sim camera's 320 x 240 (the real Go2 front camera is 16:9)."""
+    h, w = rgb.shape[:2]
+    if (w, h) == size:
+        return rgb
+    import cv2
+    tw = int(round(h * size[0] / size[1]))
+    if tw < w:
+        x0 = (w - tw) // 2
+        rgb = rgb[:, x0:x0 + tw]
+    return cv2.resize(np.ascontiguousarray(rgb), size, interpolation=cv2.INTER_AREA)
+
+
 def clamp_cmd(cmd):
     cmd = np.asarray(cmd, float)
     return np.clip(cmd, LIMITS[:, 0], LIMITS[:, 1])
@@ -45,7 +58,7 @@ class SmolVLAController:
         from lerobot.policies.utils import prepare_observation_for_inference
         t0 = time.perf_counter()
         n_before = len(self.policy._queues["action"]) if getattr(self.policy, "_queues", None) else 0
-        obs = prepare_observation_for_inference({self.image_key: np.ascontiguousarray(rgb),
+        obs = prepare_observation_for_inference({self.image_key: np.ascontiguousarray(prep_image(rgb)),
                                                  "observation.state": np.asarray(state, np.float32)},
                                                 self.torch.device(self.device), task=task)
         with self.torch.no_grad():
