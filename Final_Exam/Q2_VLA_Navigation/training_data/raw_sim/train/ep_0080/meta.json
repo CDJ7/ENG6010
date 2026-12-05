@@ -1,0 +1,61 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 80,
+ "objects": [
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 0.885,
+   "y": 3.285,
+   "yaw": 1.5410545925470087,
+   "size": 0.9309340242357124
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 7.935,
+   "y": 0.33499999999999996,
+   "yaw": -1.243492407695434,
+   "size": 1.0217732208899293
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 0.685,
+   "y": 1.5350000000000001,
+   "yaw": -1.734358591656681,
+   "size": 1.0276267771145315
+  }
+ ],
+ "target": 2,
+ "start": [
+  2.185,
+  3.585,
+  -1.3051705124305255
+ ],
+ "instruction": "walk over to the green trash can and stop in front of it",
+ "split": "train",
+ "behind": false,
+ "index": 80,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.595,
+  "nearest_object": "green trash can",
+  "nearest_edge_m": 0.595,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 124,
+  "stop_point": [
+   0.881,
+   2.265
+  ]
+ },
+ "frames": 124,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 25.3
+}
