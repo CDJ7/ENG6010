@@ -11,7 +11,7 @@ The grid (sizes chosen from the timing test in PLAN.md):
   main        default DreamerV3 (categorical z + GRU h, two-hot, symlog, H=15)    seeds 0, 1, 2   60k steps
   latent      gauss (one Gaussian vector, no h) and cat_noh (categorical z, no h)  seeds 0, 1      25k steps
   symlog      mse (raw MSE rewards / returns / inputs), twohot_x100, mse_x100      seeds 0, 1      25k steps
-  horizon     H = 5, 50 (seeds 0, 1, 25k steps) and H = 200 (seed 0, 5k steps)
+  horizon     H = 5, 50 (seeds 0, 1, 25k steps) and H = 200 (seed 0, 2k steps: ~11 s per update)
 The ablations are compared with main_s0 / main_s1 at the same env step (25k) using eval.csv.
 """
 from __future__ import annotations
@@ -39,7 +39,7 @@ for s in (0, 1):
     JOBS.append(("symlog", "mse_x100", s, ["--steps", str(ABL), "--head-mode", "mse", "--reward-scale", "100"]))
     JOBS.append(("horizon", "h5", s, ["--steps", str(ABL), "--horizon", "5"]))
     JOBS.append(("horizon", "h50", s, ["--steps", str(ABL), "--horizon", "50"]))
-JOBS.append(("horizon", "h200", 0, ["--steps", "5000", "--horizon", "200", "--eval-every", "2500"]))
+JOBS.append(("horizon", "h200", 0, ["--steps", "2000", "--horizon", "200", "--eval-every", "1000"]))
 
 
 def state(name, seed):

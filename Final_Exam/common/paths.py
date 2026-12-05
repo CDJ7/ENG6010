@@ -49,3 +49,16 @@ def setup(phase2: bool = True):
         if str(PHASE2) not in sys.path:
             sys.path.append(str(PHASE2))
     return PHASE2
+
+
+def import_q1_envs():
+    """Q1's `envs` package under the name `q1envs` (Q2 has its own `envs` package)."""
+    import importlib.util
+    if "q1envs" in sys.modules:
+        return sys.modules["q1envs"]
+    pkg = FINAL / "Q1_DreamerV3_WorldModel" / "envs"
+    spec = importlib.util.spec_from_file_location("q1envs", pkg / "__init__.py", submodule_search_locations=[str(pkg)])
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["q1envs"] = mod
+    spec.loader.exec_module(mod)
+    return mod
