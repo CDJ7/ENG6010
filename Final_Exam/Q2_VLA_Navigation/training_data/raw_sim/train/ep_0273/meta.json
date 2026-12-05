@@ -1,0 +1,72 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 273,
+ "objects": [
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 2.1750000000000003,
+   "y": 1.725,
+   "yaw": 0.007550131898426127,
+   "size": 1.0924736285091623
+  },
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 5.375000000000001,
+   "y": 2.975,
+   "yaw": -1.6999692501525758,
+   "size": 1.0436966547036426
+  },
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 3.8249999999999997,
+   "y": 1.775,
+   "yaw": 2.5391588113371384,
+   "size": 1.0694625682936858
+  },
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 3.6250000000000004,
+   "y": 3.325,
+   "yaw": 2.0649597122549395,
+   "size": 0.9810031976144704
+  }
+ ],
+ "target": 2,
+ "start": [
+  2.125,
+  0.825,
+  3.0237701781496007
+ ],
+ "instruction": "head to the box that is red",
+ "split": "train",
+ "behind": true,
+ "index": 273,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": false,
+  "target_edge_m": 0.64,
+  "target_bearing_deg": 2.2,
+  "facing_object": "red box",
+  "nearest_object": "green trash can",
+  "nearest_edge_m": 0.629,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 119,
+  "stop_point": [
+   2.984,
+   1.55
+  ]
+ },
+ "frames": 119,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 14.2
+}
