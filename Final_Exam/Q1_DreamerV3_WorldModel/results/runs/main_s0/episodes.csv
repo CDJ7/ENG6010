@@ -33,3 +33,4 @@ episode,env_steps,return,success,collision,length,world
 31,6411,-11.0786,0,1,84,room
 32,6811,-2.4172,0,0,400,room
 33,7211,-2.0121,0,0,400,room
+34,7286,-10.6149,0,1,75,room
