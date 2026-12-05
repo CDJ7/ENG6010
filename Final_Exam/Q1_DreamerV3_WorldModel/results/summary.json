@@ -8,7 +8,8 @@
     "mse_s0",
     "pilot2_a1e4_s0",
     "pilot2_a3e5_s0",
-    "pilot2_a3e5_s1"
+    "pilot2_a3e5_s1",
+    "twohot_x100_s0"
   ],
   "main": {
     "seeds": {
@@ -62,8 +63,34 @@
         "collision": 0.16663333333333333,
         "spl": 0.7700333333333335,
         "update_s": 0.8901867222222221
+      },
+      "gauss": {
+        "seeds": 1,
+        "success": 0.0,
+        "success_per_seed": [
+          0.0
+        ],
+        "collision": 0.1667,
+        "spl": 0.0,
+        "update_s": 0.455938
       }
-    }
+    },
+    "openloop_lidar_mae": {
+      "main": {
+        "step1": 0.257096811767342,
+        "step10": 0.4604975840184077,
+        "step50": 1.0494468391407281,
+        "mean": 0.6974355149092094
+      },
+      "gauss": {
+        "step1": 0.45828389918919904,
+        "step10": 0.47632023840362486,
+        "step50": 0.6634834888391197,
+        "mean": 0.5463663713430562
+      }
+    },
+    "plot": "results/plots/q1_ablation_latent.png",
+    "bar_plot": "results/plots/q1_ablation_latent_success.png"
   },
   "symlog": {
     "at_env_steps": 25000,
@@ -161,13 +188,30 @@
       "memory_note": "memory re-measured 2026-12-05 04:45 with one fresh process per configuration (timings above unchanged, from the idle-machine run)"
     },
     "openloop": {
-      "step1": 0.2541905986564653,
-      "step5": 0.34339176989951226,
-      "step15": 0.5445008793473244,
-      "step50": 1.051219269219372,
-      "step100": 1.1870424184534285,
-      "step200": 1.0604867438475292
+      "step1": 0.25419061067136556,
+      "step5": 0.34339176048085374,
+      "step15": 0.5445008599758148,
+      "step50": 1.0512192592852645,
+      "step100": 1.1870424234204822,
+      "step200": 1.060486723979314
     },
+    "baseline_hold_last": {
+      "step1": 0.11682926314706737,
+      "step5": 0.26031047105789185,
+      "step15": 0.4882015321403742,
+      "step50": 0.7899848177201219,
+      "step100": 0.8727969241638979,
+      "step200": 1.0218111624320347
+    },
+    "baseline_mean_scan": {
+      "step1": 0.7385484492993569,
+      "step5": 0.7371219621514374,
+      "step15": 0.7287447077035903,
+      "step50": 0.722666386100981,
+      "step100": 0.7647570785548952,
+      "step200": 0.8141216933727264
+    },
+    "posterior_recon_lidar_mae_m": 0.23333700001239777,
     "openloop_counts": {
       "step1": 111,
       "step50": 72,
@@ -345,6 +389,157 @@
     "sim_gap_success": {
       "twin_2d": 1.0,
       "mujoco": 0.9833333333333333
+    }
+  },
+  "mujoco_hard": {
+    "table": {
+      "dreamer2d_main_s0_hard": {
+        "episodes": 60,
+        "success_rate": 0.8333333333333334,
+        "collision_rate": 0.15,
+        "spl": 0.7884950000000001,
+        "time_to_goal_s": 18.078,
+        "path_over_shortest": 1.058675006154725,
+        "interventions_per_episode": 0.0,
+        "per_env": {
+          "csi_office": 0.65,
+          "csi_apartment": 1.0,
+          "csi_warehouse": 0.85
+        },
+        "timeout_rate": 0.016666666666666666,
+        "shortest_m_median": 4.394500000000001,
+        "shortest_m_range": [
+          3.654,
+          9.341
+        ]
+      },
+      "dreamer_main_s0_hard": {
+        "episodes": 60,
+        "success_rate": 0.9333333333333333,
+        "collision_rate": 0.03333333333333333,
+        "spl": 0.83024,
+        "time_to_goal_s": 22.64107142857143,
+        "path_over_shortest": 1.1363792859353838,
+        "interventions_per_episode": 0.0,
+        "per_env": {
+          "csi_office": 0.85,
+          "csi_apartment": 1.0,
+          "csi_warehouse": 0.95
+        },
+        "timeout_rate": 0.03333333333333333,
+        "shortest_m_median": 4.394500000000001,
+        "shortest_m_range": [
+          3.654,
+          9.341
+        ]
+      },
+      "dreamer_main_s1_hard": {
+        "episodes": 60,
+        "success_rate": 0.9,
+        "collision_rate": 0.1,
+        "spl": 0.7902283333333334,
+        "time_to_goal_s": 24.612962962962957,
+        "path_over_shortest": 1.1616121683444982,
+        "interventions_per_episode": 0.0,
+        "per_env": {
+          "csi_office": 0.8,
+          "csi_apartment": 1.0,
+          "csi_warehouse": 0.9
+        },
+        "timeout_rate": 0.0,
+        "shortest_m_median": 4.394500000000001,
+        "shortest_m_range": [
+          3.654,
+          9.341
+        ]
+      },
+      "dreamer_main_s2_hard": {
+        "episodes": 60,
+        "success_rate": 0.7833333333333333,
+        "collision_rate": 0.08333333333333333,
+        "spl": 0.6785650000000001,
+        "time_to_goal_s": 23.168085106382982,
+        "path_over_shortest": 1.2040985424880501,
+        "interventions_per_episode": 0.0,
+        "per_env": {
+          "csi_office": 0.55,
+          "csi_apartment": 1.0,
+          "csi_warehouse": 0.8
+        },
+        "timeout_rate": 0.13333333333333333,
+        "shortest_m_median": 4.394500000000001,
+        "shortest_m_range": [
+          3.654,
+          9.341
+        ]
+      },
+      "dreamer_safety_main_s0_hard": {
+        "episodes": 60,
+        "success_rate": 0.9333333333333333,
+        "collision_rate": 0.0,
+        "spl": 0.8251466666666666,
+        "time_to_goal_s": 23.794642857142858,
+        "path_over_shortest": 1.140741855019966,
+        "interventions_per_episode": 105.0,
+        "per_env": {
+          "csi_office": 0.9,
+          "csi_apartment": 1.0,
+          "csi_warehouse": 0.9
+        },
+        "timeout_rate": 0.06666666666666667,
+        "shortest_m_median": 4.394500000000001,
+        "shortest_m_range": [
+          3.654,
+          9.341
+        ]
+      },
+      "planner_hard": {
+        "episodes": 60,
+        "success_rate": 0.36666666666666664,
+        "collision_rate": 0.0,
+        "spl": 0.34910333333333327,
+        "time_to_goal_s": 15.350000000000001,
+        "path_over_shortest": 1.0517547022438185,
+        "interventions_per_episode": 0.21666666666666667,
+        "per_env": {
+          "csi_office": 0.15,
+          "csi_apartment": 0.9,
+          "csi_warehouse": 0.05
+        },
+        "timeout_rate": 0.6333333333333333,
+        "shortest_m_median": 4.394500000000001,
+        "shortest_m_range": [
+          3.654,
+          9.341
+        ]
+      },
+      "random_hard": {
+        "episodes": 60,
+        "success_rate": 0.0,
+        "collision_rate": 1.0,
+        "spl": 0.0,
+        "time_to_goal_s": null,
+        "path_over_shortest": null,
+        "interventions_per_episode": 0.0,
+        "per_env": {
+          "csi_office": 0.0,
+          "csi_apartment": 0.0,
+          "csi_warehouse": 0.0
+        },
+        "timeout_rate": 0.0,
+        "shortest_m_median": 4.394500000000001,
+        "shortest_m_range": [
+          3.654,
+          9.341
+        ]
+      }
+    },
+    "plot": "results/plots/q1_mujoco_eval_hard.png",
+    "dreamer_mean_success": 0.8722222222222222,
+    "dreamer_seeds": 3,
+    "sim_gap_success": {
+      "twin_2d": 0.8333333333333334,
+      "mujoco": 0.9333333333333333
     }
   }
 }

@@ -245,7 +245,40 @@ Standard set, 60 episodes (20 per building), identical for every policy (`result
 
 ### 7.3 Harder held-out set (goals 4–10 m)
 
-*Running (`scripts/evaluate.py --hard`); filled in from `results/eval_mujoco/*_hard.json`.*
+Same three held-out buildings, 20 new episodes each (indices 1000+), with the start–goal distance drawn from 4–10 m
+and at least 0.55 m clearance at start and goal (`scripts/evaluate.py --hard`; median shortest path 4.39 m instead
+of 1.85 m). Episodes and seeds are identical for every row.
+
+| Policy (60 episodes) | success | collision | time-out | SPL | path / shortest | interventions / ep |
+|---|---|---|---|---|---|---|
+| DreamerV3 main_s0 | 93 % | 3.3 % | 3.3 % | 0.83 | 1.14 | – |
+| DreamerV3 main_s1 | 90 % | 10 % | 0 % | 0.79 | 1.16 | – |
+| DreamerV3 main_s2 | 78 % | 8.3 % | 13 % | 0.68 | 1.20 | – |
+| DreamerV3 main_s0 + safety layer | 93 % | 0 % | 6.7 % | 0.83 | 1.14 | 105 (median 61) |
+| DreamerV3 main_s0 in the 2-D twin (same episodes) | 83 % | 15 % | 1.7 % | 0.79 | 1.06 | – |
+| Phase 2 planner | 37 % | 0 % | 63 % | 0.35 | 1.05 | 0.2 |
+| random | 0 % | 100 % | 0 % | 0 | – | – |
+
+(`results/eval_mujoco/*_hard.json`, plot `results/plots/q1_mujoco_eval_hard.png`. With 60 episodes the 95 %
+interval on a 90 % success rate is about ±8 points.)
+
+* **Longer goals separate the policies.** The three DreamerV3 seeds go from 95–100 % (standard set) to
+  78–93 % (mean 87 %); seed 2 times out most often (8 of 60 episodes).
+* **The safety layer removes the collisions without losing success** (2 collisions → 0, success stays 93 %).
+  Episode by episode it changes outcomes both ways: office #6 (a collision) and office #12 (a time-out) now
+  succeed, office #11 becomes a time-out instead of a collision, and office #7 and warehouse #2 (successes without
+  it) time out. It is busy on long routes: it changes the command on a median 61 ticks per episode (262 ticks on
+  average per episode).
+* **On long routes the actor does better in MuJoCo than in its own 2-D twin** (93 % vs 83 %, 3.3 % vs 15 %
+  collisions, same episodes; one seed, so a hint rather than a result). This was not investigated; one candidate is the twin's
+  domain randomisation (lag, speed scaling, LiDAR dropout), which can be harsher than the MuJoCo Go2. On the standard
+  set the order was the other way (100 % vs 98 %).
+* **The planner fails by not starting.** In 37 of its 38 failures the dog never moved (path 0.00 m). On the standard
+  set the same symptom was the planner's "no path" on the inflated map (checked in its verbose log); it was not
+  re-checked episode by episode here. When it does find a path it is the most direct policy
+  (1.05 × shortest).
+* **DreamerV3 failures of main_s0:** two office collisions (#6, #11), one office time-out (#12, 5.3 m left) and
+  one warehouse time-out (#15, 2.3 m left).
 
 ### 7.4 Videos
 

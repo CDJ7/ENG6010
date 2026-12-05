@@ -130,7 +130,8 @@ def main():
                    "median shortest path (m)"],
                   [[k, mj[k]["episodes"], f(mj[k]["success_rate"], pct=True), f(mj[k]["collision_rate"], pct=True),
                     f(mj[k]["spl"]), f(mj[k]["time_to_goal_s"], 1), f(mj[k].get("interventions_per_episode"), 1),
-                    f(mj[k].get("shortest_m_median"), 2)] for k in ks], caption=cap, font=8)
+                    f(mj[k].get("shortest_m_median"), 2)] for k in ks], caption=cap, font=8,
+                  widths=[1.9, 0.6, 0.6, 0.65, 0.5, 0.7, 0.8, 0.8])
         rep.figure(Q1 / S[slot]["plot"], figcap)
     rep.p(text(D, "results"))
 

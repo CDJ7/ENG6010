@@ -341,9 +341,9 @@ def mujoco(S):
             continue
         S[slot] = {"table": tab}
         ks = [k for k in order if k in tab] + [k for k in tab if k not in order]
-        fig, ax = plt.subplots(1, 3, figsize=(13, 3.4))
+        fig, ax = plt.subplots(1, 3, figsize=(13, 4.2))
         x = np.arange(len(ks))
-        nice = {"random": "random", "planner": "Phase 2 planner\n+ safety", "dreamer2d_main_s0": "DreamerV3 s0\n(2-D twin)",
+        nice = {"random": "random", "planner": "Phase 2 planner\n+ safety", "dreamer2d_main_s0": "DreamerV3 s0\nin the 2-D twin",
                 "dreamer_safety_main_s0": "DreamerV3 s0\n+ safety layer"}
         lab = [nice.get(k[:len(k) - len(suffix)] if suffix else k,
                         (k[:len(k) - len(suffix)] if suffix else k).replace("dreamer_main_", "DreamerV3 ")) for k in ks]
@@ -351,7 +351,7 @@ def mujoco(S):
               "#d69e2e" if "2d" in k else "#2b6cb0" for k in ks]
         for a, k, t in zip(ax, ("success_rate", "collision_rate", "spl"), ("success rate", "collision rate", "SPL")):
             a.bar(x, [tab[q][k] for q in ks], color=cl)
-            a.set_xticks(x, lab, fontsize=7)
+            a.set_xticks(x, lab, fontsize=7, rotation=35, ha="right")
             a.set(ylim=(0, 1), title=f"{t} ({title})")
             a.title.set_fontsize(9)
         S[slot]["plot"] = save(fig, f"q1_mujoco_eval{suffix}")

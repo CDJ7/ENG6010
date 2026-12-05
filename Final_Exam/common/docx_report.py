@@ -179,6 +179,11 @@ class Report:
                 for r in cells[i].paragraphs[0].runs:
                     r.font.size = Pt(font)
         if widths:
+            t.autofit = False
+            grid = t._tbl.tblGrid
+            for i, gc in enumerate(grid.findall(qn("w:gridCol"))):
+                if i < len(widths):
+                    gc.set(qn("w:w"), str(int(widths[i] * 1440)))      # twips: LibreOffice reads the grid
             for row in t.rows:
                 for i, w in enumerate(widths):
                     row.cells[i].width = Inches(w)
