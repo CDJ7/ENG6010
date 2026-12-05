@@ -94,6 +94,10 @@ def main():
     write_gif(frames, out / f"{a.name}.gif", fps=5, every=1, width=720)
     write_json(out / f"{a.name}.json", {"file": str(f), "ckpt": a.ckpt, "start": a.start, "context": a.context,
                                         "horizon": h, "lidar_mae_per_step": [round(x, 4) for x in errs]})
+    import imageio.v2 as imageio                                  # stills for the report: steps 1, 10, last
+    picks = sorted({0, min(9, h - 1), h - 1})
+    (Q1 / "results" / "plots").mkdir(parents=True, exist_ok=True)
+    imageio.imwrite(Q1 / "results" / "plots" / f"{a.name}_frames.png", np.vstack([frames[k] for k in picks]))
     print(a.name, "LiDAR MAE first/last:", round(errs[0], 3), round(errs[-1], 3))
 
 
