@@ -149,3 +149,4 @@ episode,env_steps,return,success,collision,length,world
 147,24258,13.4585,1,0,195,house
 148,24387,11.7086,1,0,129,corridor
 149,24474,10.9857,1,0,87,corridor
+150,24606,11.1663,1,0,132,room
