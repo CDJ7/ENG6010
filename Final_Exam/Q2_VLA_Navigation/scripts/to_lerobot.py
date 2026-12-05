@@ -72,7 +72,7 @@ def main():
     if root.exists():
         shutil.rmtree(root)
     ds = LeRobotDataset.create(repo_id=f"local/{a.name}", fps=10, features=FEATURES, root=root, robot_type="unitree_go2",
-                               use_videos=True)
+                               use_videos=True, video_files_size_in_mb=40, data_files_size_in_mb=40)   # keep every file < 50 MB for GitHub
     from rescore_demos import rescore                      # expert outcome with the current success definition
     for s in a.splits:
         for d in sorted((DATA / "raw_sim" / s).glob("ep_*")):
