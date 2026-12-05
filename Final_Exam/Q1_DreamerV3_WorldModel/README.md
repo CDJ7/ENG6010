@@ -251,8 +251,9 @@ Standard set, 60 episodes (20 per building), identical for every policy (`result
 
 `media/` (YouTube links in `media/YOUTUBE.md`): DreamerV3 missions in each held-out building, the Phase 2 planner
 on the same warehouse episode (where it times out), the one collision (with and without the safety layer), and
-`q1_training_progress_main_s0.mp4` (the 5k, 30k and 60k checkpoints on the same three 2-D episodes; in one of them
-the start is so close to a box that both the 5k and the 60k actor hit it within 3 steps). Videos re-run an
+`q1_training_progress_main_s0.mp4` (the 5k, 30k and 60k checkpoints on the same three 2-D episodes; in the second
+episode, seed 10001, both the 5k and the 60k actor collide within 3 steps while the 30k one succeeds:
+`media/q1_training_progress_main_s0.json`). Videos re-run an
 evaluated episode with the same seeds and reproduce it exactly (e.g. the csi_apartment #12 collision: step 53,
 path 1.558 m, as in `results/eval_mujoco/dreamer_main_s0.csv`; `results/eval_mujoco/checks/README.md`).
 
@@ -269,7 +270,47 @@ path 1.558 m, as in `results/eval_mujoco/dreamer_main_s0.csv`; `results/eval_muj
 
 ## 9. How good is the world model? (open-loop prediction and dreams)
 
-*Pending (`scripts/openloop.py`, `scripts/dream_video.py`).*
+**Test.** 40 episodes in held-out 2-D worlds (seeds 20000–20039, 5,031 steps, driven by main_s0's actor with
+exploration noise; `results/openloop/testset/`), the same for every model. The model filters 10 real steps with the
+posterior, then imagines forward with the **prior only**, fed the actions that were really taken, and its decoded
+LiDAR is compared with the real scan (`scripts/openloop.py`). Two baselines that need no model, and the floor:
+
+* *hold the last real scan* (pretend nothing changes);
+* *mean scan* of the test set (knows nothing about this scene);
+* *reconstruction*: the decoder with every real observation seen (posterior), the best the decoder can do.
+
+| LiDAR mean abs error (m) at imagined step | 1 | 10 | 25 | 50 |
+|---|---|---|---|---|
+| main_s0 | 0.257 | 0.460 | 0.721 | 1.049 |
+| main_s1 | 0.257 | 0.469 | 0.675 | 0.960 |
+| main_s2 | 0.262 | 0.505 | 0.832 | 1.189 |
+| baseline: hold the last real scan | 0.120 | 0.382 | 0.602 | 0.755 |
+| baseline: mean scan | 0.733 | 0.732 | 0.725 | 0.730 |
+| reconstruction floor (main_s0 / s1 / s2) | 0.234 / 0.237 / 0.245 | | | |
+
+(`results/openloop/main_s*_h50.json`; 206 sequences at step 1, 128 at step 50.)
+
+![dream frames](results/plots/q1_dream_vs_real_sim_frames.png)
+
+*Real (blue), imagined (orange) and overlaid LiDAR, 1, 10 and 48 steps after the last real observation
+(`media/q1_dream_vs_real_sim.mp4`, test episode 0).*
+
+What this shows, honestly:
+
+* **The decoder is coarse.** Even with every observation seen it is off by 0.23 m per sector on average: the
+  32 × 32 latent plus 256-unit GRU, trained 30,000 updates, keeps the room's shape (the overlay in the first row
+  follows the corridor walls) but not sharp corners or thin openings. One imagined step adds almost nothing to that
+  floor (0.257 vs 0.234 m).
+* **The error then compounds.** After 1 s (10 steps) it is 0.46 m, after 5 s (50 steps) about 1 m, which is
+  **worse than simply holding the last scan at every horizon** and, past ~25 steps, also worse than the mean scan.
+  In the dream above, the imagined scan keeps the corridor's direction for about a second and then drifts into a
+  generic room shape. The goal-distance prediction compounds the same way (0.19 → 0.77 m over 50 steps, main_s0).
+* **This is good enough for control.** The actor only ever trains on 15-step imagined rollouts (1.5 s), where the
+  model's scan is within ~0.2 m of its floor and the reward and value heads only need the latent, not a sharp
+  picture; the 98 % MuJoCo success in section 7 is the evidence. A model that beats the hold-last baseline over
+  long horizons would need more capacity or more data than this CPU run had; section 8.3 shows what happens when
+  the actor is trained on longer imagined horizons (`results/openloop/main_s0_h200.json` extends this test to 200
+  steps, where the error levels off around 1.1–1.2 m).
 
 ## 10. The real Go2
 

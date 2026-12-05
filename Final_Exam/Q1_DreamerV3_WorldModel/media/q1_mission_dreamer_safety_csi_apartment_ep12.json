@@ -1,13 +1,13 @@
 {
   "result": {
-    "success": true,
-    "collision": false,
+    "success": false,
+    "collision": true,
     "timeout": false,
-    "steps": 75,
-    "time_s": 7.5,
-    "path_m": 1.733,
+    "steps": 53,
+    "time_s": 5.3,
+    "path_m": 1.558,
     "interventions": 0,
-    "final_dist": 0.332,
+    "final_dist": 0.845,
     "start": [
       2.324,
       2.925,
