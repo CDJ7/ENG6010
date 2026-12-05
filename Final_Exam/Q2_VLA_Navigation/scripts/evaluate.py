@@ -197,7 +197,9 @@ def main():
                 from common.video import put_text, write_mp4
                 vd = Q2 / "results" / "videos" / tag
                 vd.mkdir(parents=True, exist_ok=True)
-                write_mp4([put_text(f, f"'{task}'", (6, 16)) for f in frames], vd / f"{a.split}_ep{i:04d}.mp4", fps=10)
+                write_mp4([put_text(f.copy(), [f"'{task}'" if task else "(blank instruction)"], (6, 16), 0.45) for f in frames], vd / f"{a.split}_ep{i:04d}.mp4", fps=10)
+                np.savez_compressed(vd / f"{a.split}_ep{i:04d}.npz", pose=np.asarray(poses, np.float32),
+                                    spec=json.dumps(spec.to_dict()), task=task, result=json.dumps(r, default=float))
             print(f"[{tag}/{a.split}] {i} '{task}' -> success={r['success']} wrong={r['wrong_object']} "
                   f"coll={r['collision']} edge={r['target_edge_m']} steps={r['steps']} ({r['wall_s']} s)", flush=True)
     summary = summarize(rows)
