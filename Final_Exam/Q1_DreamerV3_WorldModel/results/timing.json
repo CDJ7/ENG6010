@@ -1,0 +1,54 @@
+{
+  "threads": 2,
+  "device": "cpu",
+  "torch": "2.15.0+cu132",
+  "note": "measured with no other job running",
+  "batch": "16 x 64",
+  "horizon": {
+    "5": {
+      "update_s": 0.3276,
+      "params_m": 1.987,
+      "update_mem_mb": 176.7,
+      "peak_rss_mb": 832.3
+    },
+    "15": {
+      "update_s": 0.457,
+      "params_m": 1.987,
+      "update_mem_mb": 199.9,
+      "peak_rss_mb": 860.3
+    },
+    "50": {
+      "update_s": 0.9288,
+      "params_m": 1.987,
+      "update_mem_mb": 372.4,
+      "peak_rss_mb": 1032.6
+    },
+    "200": {
+      "update_s": 10.7443,
+      "params_m": 1.987,
+      "update_mem_mb": 1057.3,
+      "peak_rss_mb": 1717.6
+    }
+  },
+  "size": {
+    "cpu_default": {
+      "units": 128,
+      "deter": 256,
+      "imag_starts": 256,
+      "update_s": 0.4432,
+      "params_m": 1.987,
+      "update_mem_mb": 203.8,
+      "peak_rss_mb": 864.1
+    },
+    "paper_like": {
+      "units": 256,
+      "deter": 256,
+      "imag_starts": 1024,
+      "update_s": 1.5388,
+      "params_m": 4.036,
+      "update_mem_mb": 560.5,
+      "peak_rss_mb": 1228.6
+    }
+  },
+  "memory_note": "memory re-measured 2026-12-05 04:45 with one fresh process per configuration (timings above unchanged, from the idle-machine run)"
+}

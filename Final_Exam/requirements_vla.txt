@@ -1,0 +1,25 @@
+# Q2 (SmolVLA) environment: a separate venv (LeRobot pins its own torch / transformers).
+# Tested in the cloud container with Python 3.13 (CPU). For a GPU, install the CUDA build of torch first.
+#   python -m venv ~/venv_vla && ~/venv_vla/bin/pip install -r requirements_vla.txt
+lerobot[smolvla,dataset]==0.7.0
+transformers==5.22.2
+datasets==5.2.0
+torch==2.15.0
+torchvision==0.29.2
+torchcodec==0.17.0
+av==15.1.0
+# the MuJoCo Go2 + Phase 2 code (Q2 envs and evaluation run in the same venv)
+mujoco==3.3.7
+onnxruntime==1.23.2
+numpy==2.2.6
+scipy>=1.11
+scikit-image==0.26.0
+opencv-python-headless>=4.9
+imageio>=2.34
+imageio-ffmpeg>=0.4
+pyyaml>=6.0
+gymnasium>=0.29
+websockets
+pytest>=8.0
+matplotlib>=3.8
+python-docx>=1.1
