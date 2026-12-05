@@ -267,3 +267,5 @@ episode,env_steps,return,success,collision,length,world
 265,30077,14.53,1,0,213,corridor
 266,30192,12.7478,1,0,115,room
 267,30277,11.075,1,0,85,room
+268,30442,13.4685,1,0,165,room
+269,30573,12.737,1,0,131,room
