@@ -72,7 +72,6 @@ def mission(a):
     from envs.go2_nav_mujoco import MujocoNavScene, episode_world, run_mujoco_episode
     import torch
     from scripts.evaluate import episode_seed
-    torch.manual_seed(episode_seed(a.seed, a.env, a.episode))      # same random stream as scripts/evaluate.py
     from scripts.evaluate import hard_or_normal
     world, start, yaw, goal, shortest = hard_or_normal(a.env, a.episode, a.hard)
     scene = MujocoNavScene(a.env, world.prims, start, yaw, goal)
@@ -112,7 +111,10 @@ def mission(a):
             else:
                 from scripts.evaluate import load_actor
                 from scripts.rollout import AgentPolicy
-                act = AgentPolicy(load_actor(a.ckpt))
+                act = AgentPolicy(load_actor(a.ckpt), explore=False)
+            # seed AFTER building the actor (its initialisation draws random numbers), exactly as scripts/evaluate.py
+            # does, so the posterior samples - and therefore the episode - are the evaluated ones
+            torch.manual_seed(episode_seed(a.seed, a.env, a.episode))
             res, _ = run_mujoco_episode(scene, act, a.max_steps, safety=safety, frame_cb=cb)
     finally:
         scene.close()

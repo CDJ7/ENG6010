@@ -253,8 +253,8 @@ Standard set, 60 episodes (20 per building), identical for every policy (`result
 on the same warehouse episode (where it times out), the one collision (with and without the safety layer), and
 `q1_training_progress_main_s0.mp4` (the 5k, 30k and 60k checkpoints on the same three 2-D episodes; in one of them
 the start is so close to a box that both the 5k and the 60k actor hit it within 3 steps). Videos re-run an
-evaluated episode with the same seeds; the rendering camera changes MuJoCo's warm start slightly, so times can
-differ by a few tenths of a second from the evaluation (e.g. warehouse #8: 21.6 s vs 22.4 s), with the same outcome.
+evaluated episode with the same seeds and reproduce it exactly (e.g. the csi_apartment #12 collision: step 53,
+path 1.558 m, as in `results/eval_mujoco/dreamer_main_s0.csv`; `results/eval_mujoco/checks/README.md`).
 
 ## 8. Ablations (the theory questions)
 
