@@ -306,8 +306,8 @@ What this shows, honestly:
   In the dream above, the imagined scan keeps the corridor's direction for about a second and then drifts into a
   generic room shape. The goal-distance prediction compounds the same way (0.19 → 0.77 m over 50 steps, main_s0).
 * **This is good enough for control.** The actor only ever trains on 15-step imagined rollouts (1.5 s), where the
-  model's scan is within ~0.2 m of its floor and the reward and value heads only need the latent, not a sharp
-  picture; the 98 % MuJoCo success in section 7 is the evidence. A model that beats the hold-last baseline over
+  scan error is still 0.25–0.55 m (steps 1–15, `results/openloop/main_s0_h200.json`), and the reward and value
+  heads only need the latent to say *closer / farther / about to hit something*, not a sharp picture; the 98 % MuJoCo success in section 7 is the evidence. A model that beats the hold-last baseline over
   long horizons would need more capacity or more data than this CPU run had; section 8.3 shows what happens when
   the actor is trained on longer imagined horizons (`results/openloop/main_s0_h200.json` extends this test to 200
   steps, where the error levels off around 1.1–1.2 m).
