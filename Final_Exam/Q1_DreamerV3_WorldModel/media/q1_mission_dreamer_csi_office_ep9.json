@@ -1,0 +1,22 @@
+{
+  "result": {
+    "success": true,
+    "collision": false,
+    "timeout": false,
+    "steps": 85,
+    "time_s": 8.5,
+    "path_m": 1.872,
+    "interventions": 0,
+    "final_dist": 0.341,
+    "start": [
+      5.176,
+      1.624,
+      2.077
+    ]
+  },
+  "env": "csi_office",
+  "episode": 9,
+  "policy": "dreamer",
+  "ckpt": "results/runs/main_s0/final.pt",
+  "safety": false
+}

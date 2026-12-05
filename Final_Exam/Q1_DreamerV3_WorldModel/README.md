@@ -234,8 +234,8 @@ Standard set, 60 episodes (20 per building), identical for every policy (`result
   longer (10.3 s vs 8.5 s), because the real gait accelerates and turns more slowly than the twin.
 * **It is as good as the hand-built Phase 2 stack** on these episodes: the planner never collides, but in 3
   warehouse episodes (#5, #8, #13, the three longest of the set, 4.7–5.2 m) it never moves at all (path 0 m for
-  60 s): its LiDAR-built occupancy grid gives it no path to a goal it cannot see yet, while DreamerV3 drives
-  toward the goal bearing and goes around what it meets. DreamerV3 collides in 1–3 of 60.
+  60 s): its planner reports *no path* to the goal on every re-plan (checked with its verbose log on #8), while
+  DreamerV3 needs no map and simply drives toward the goal bearing, around what it meets. DreamerV3 collides in 1–3 of 60.
 * **The safety layer changed the command 13.8 times per episode on average but did not prevent the one s0
   collision** (csi_apartment #12, 5.3 s in, the same episode with and without it): in that episode it never
   fired (0 interventions), i.e. it did not see the contact coming (`media/q1_mission_dreamer_safety_csi_apartment_ep12.mp4`).
