@@ -1,0 +1,5 @@
+calls,chunk_calls,chunk_ms_mean,chunk_ms_p95,collision,facing_object,index,instruction,interventions,nearest_edge_m,nearest_object,path_m,scene,shortest_m,spl,step_ms_mean,steps,success,success_nearest,target,target_bearing_deg,target_edge_m,task_given,time_s,timeout,wall_s,wrong_object
+600,60,3625.8,4384.4,False,brown chair,0,walk to the green trash can,194,4.069,green trash can,5.8,csi_office,3.569,0.0,370.5,600,False,False,green trash can,60.4,4.069,walk to the green trash can,60.0,True,288.6,False
+1200,60,3778.9,4372.4,False,brown chair,1,navigate to the brown chair,534,0.33,black chair,4.084,scenesmith_house_186,3.886,0.0,386.2,600,False,False,brown chair,33.7,3.047,navigate to the brown chair,60.0,True,358.2,False
+1800,60,4020.7,4544.4,False,,2,find the orange cone,358,3.223,orange cone,5.772,csi_office,4.785,0.0,409.6,600,False,False,orange cone,54.3,3.223,find the orange cone,60.0,True,315.3,False
+600,60,17015.5,33780.7,False,,3,turn around and stop at the orange cone,595,0.634,red box,2.003,scenesmith_house_186,4.814,0.0,1720.5,600,False,False,orange cone,100.7,4.444,turn around and stop at the orange cone,60.0,True,1223.8,False
