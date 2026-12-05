@@ -78,7 +78,11 @@ def sample_episode(scene, seed, split="train", phrasing="train"):
         if len(cand) < 50:
             continue
         t = objs[0]
-        fld = w.geodesic((t.x + RADIUS[t.kind] + 0.6, t.y))
+        gxy = (t.x + RADIUS[t.kind] + 0.6, t.y)
+        r, c = w.cells(gxy)
+        if not (0 <= r < w.blocked.shape[0] and 0 <= c < w.blocked.shape[1]):
+            continue                                           # approach point off the map: draw another layout
+        fld = w.geodesic(gxy)
         # start 2-7 m (geodesic to near the target), anywhere with room to turn
         g = World(w.blocked, origin)
         best = None

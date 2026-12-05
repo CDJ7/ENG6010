@@ -1,6 +1,6 @@
 # Status (updated as work progresses)
 
-Last update: 5 Dec 2026, 07:50 UTC. Everything below runs unattended (job scripts chain each step when its inputs exist). Compute: cloud container, 4 CPU cores, no GPU.
+Last update: 5 Dec 2026, 11:45 UTC. Everything below runs unattended (job scripts chain each step when its inputs exist). Compute: cloud container, 4 CPU cores, no GPU.
 
 ## Q1: DreamerV3
 | Item | State |
@@ -20,7 +20,9 @@ Last update: 5 Dec 2026, 07:50 UTC. Everything below runs unattended (job script
 | Sim demos: 300 train + 4 × 30 test/val | train 300 and val 30 done; test splits **collecting** |
 | LeRobot dataset `go2_vla_nav_sim` | done: 286 episodes (expert successes without collision), 48,118 frames; files < 42 MB |
 | LeRobot v3 converter, SmolVLA train wrapper, closed-loop evaluator, deploy, record_demos, tests (12 pass) | done (smoke-tested end to end) |
-| SmolVLA CPU fine-tune `sim_only_cpu` | **running** since 07:43: 500 steps at batch 8 (24.3 s/step measured with the machine fully loaded, `results/train/timing_cpu.json`), i.e. ~4,000 samples ≈ 8 % of one epoch. A longer run is planned once the Q1 ablations free the CPU. |
+| SmolVLA CPU fine-tune `sim_only_cpu` | done: 500 steps at batch 8 in 2.7 h, final loss 0.394 (`results/train/sim_only_cpu/`). In 4 test_scene episodes it never reached the target (all 60 s time-outs, many safety-layer interventions): undertrained. |
+| Continuation `sim_only_cpu2` (from the 500-step weights, fresh LR schedule) | **running** since 11:15: 1,000 steps at batch 8, ~46 s/step on the shared CPU, ETA ~00:00; then the full evaluation (~6 h) |
+| Expert on test_scene | 18/30 success: all 12 failures are in `scenesmith_house_186`, where Phase 2's Navigator reports *no path* (its inflated grid closes doorways that the episode sampler's geodesic, with a smaller margin, accepted). VLA results will be reported on all 30 and on the 18 expert-feasible episodes. Test_scene episode 29 crashed the sampler (approach point off the map); fixed (resample), other episodes unchanged. |
 | Evaluation (expert, VLA, blank / shuffled instruction) | queued after the test demos: 20 episodes per condition on test_scene / test_place / test_phrase (+ train split as a memorisation check); sim+real needs the lab |
 | README, report docx | after evaluation |
 | Real dog: LAB_CHECKLIST, demos | **lab session needed**; a GPU is needed for responsive real-time control |

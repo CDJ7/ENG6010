@@ -1,0 +1,90 @@
+{
+ "scene": "scenesmith_house_186",
+ "seed": 200029,
+ "objects": [
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 5.9350000000000005,
+   "y": 2.1350000000000002,
+   "yaw": -0.9118130444513746,
+   "size": 1.0296293757789339
+  },
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 3.9850000000000003,
+   "y": 2.9850000000000003,
+   "yaw": 0.9176510668178288,
+   "size": 1.0964936935575502
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 0.7850000000000001,
+   "y": 3.285,
+   "yaw": -1.4482897526339582,
+   "size": 1.0522152902035884
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 7.135000000000001,
+   "y": 0.135,
+   "yaw": 0.269948352670478,
+   "size": 0.9806639042453812
+  }
+ ],
+ "target": 0,
+ "start": [
+  4.585,
+  3.585,
+  -2.046636934422057
+ ],
+ "instruction": "move to the orange cone",
+ "split": "test_scene",
+ "behind": false,
+ "index": 29,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.619,
+  "target_bearing_deg": 2.7,
+  "facing_object": "orange cone",
+  "nearest_object": "orange cone",
+  "nearest_edge_m": 0.619,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 122,
+  "stop_point": [
+   5.182,
+   2.069
+  ],
+  "as_recorded": {
+   "success": true,
+   "wrong_object": false,
+   "success_nearest": true,
+   "target_edge_m": 0.619,
+   "target_bearing_deg": 2.7,
+   "facing_object": "orange cone",
+   "nearest_object": "orange cone",
+   "nearest_edge_m": 0.619,
+   "expert_reached": true,
+   "collision": false,
+   "steps": 122,
+   "stop_point": [
+    5.182,
+    2.069
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
+ },
+ "frames": 122,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 40.0
+}

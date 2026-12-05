@@ -28,3 +28,4 @@ False,25,navigate to the black chair,,0.558,scenesmith_house_186,4.513,0.0,48,Fa
 False,26,move to the green box,,7.209,csi_office,6.055,0.8399,322,True,True,green box,1.6,0.623,32.2,False
 False,27,navigate to the orange cone,,0.811,scenesmith_house_186,4.192,0.0,86,False,False,orange cone,1.9,3.3,8.6,False
 False,28,find the orange cone,,2.683,csi_office,2.356,0.878,147,True,True,orange cone,2.8,0.594,14.7,False
+False,29,move to the orange cone,,2.075,scenesmith_house_186,1.749,0.8427,122,True,True,orange cone,2.7,0.619,12.2,False

@@ -13,21 +13,21 @@
   "video": 0,
   "seed": 0,
   "threads": 2,
-  "started": "2026-12-05 11:11:17"
+  "started": "2026-12-05 11:20:59"
  },
  "summary": {
-  "episodes": 29,
-  "success": 0.5862,
-  "success_nearest": 0.6207,
-  "wrong_object": 0.0345,
+  "episodes": 30,
+  "success": 0.6,
+  "success_nearest": 0.6333,
+  "wrong_object": 0.0333,
   "collision": 0.0,
-  "spl": 0.4595,
-  "time_s": 16.4586,
-  "path_m": 2.6134,
-  "target_edge_m": 1.8349,
-  "target_bearing_deg": 8.1138,
+  "spl": 0.4722,
+  "time_s": 16.3167,
+  "path_m": 2.5954,
+  "target_edge_m": 1.7944,
+  "target_bearing_deg": 7.9333,
   "interventions": null,
-  "success_ci95": 0.1793
+  "success_ci95": 0.1753
  },
  "episodes": [
   {
@@ -550,6 +550,24 @@
    "spl": 0.878,
    "steps": 147,
    "time_s": 14.7,
+   "interventions": null
+  },
+  {
+   "index": 29,
+   "scene": "scenesmith_house_186",
+   "instruction": "move to the orange cone",
+   "target": "orange cone",
+   "success": true,
+   "wrong_object": false,
+   "success_nearest": true,
+   "target_bearing_deg": 2.7,
+   "collision": false,
+   "target_edge_m": 0.619,
+   "path_m": 2.075,
+   "shortest_m": 1.749,
+   "spl": 0.8427,
+   "steps": 122,
+   "time_s": 12.2,
    "interventions": null
   }
  ]
