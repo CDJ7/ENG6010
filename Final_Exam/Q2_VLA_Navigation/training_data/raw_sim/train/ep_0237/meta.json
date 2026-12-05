@@ -1,0 +1,61 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 237,
+ "objects": [
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 2.225,
+   "y": 2.475,
+   "yaw": -2.8490089690474787,
+   "size": 0.947255072932446
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 3.325,
+   "y": 3.525,
+   "yaw": -3.0304193371181616,
+   "size": 0.9119239050019592
+  },
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 3.6250000000000004,
+   "y": 0.825,
+   "yaw": -1.238146130780981,
+   "size": 1.013195264541366
+  }
+ ],
+ "target": 0,
+ "start": [
+  5.025,
+  1.975,
+  -1.0657004942506245
+ ],
+ "instruction": "turn around and go to the black trash can",
+ "split": "train",
+ "behind": true,
+ "index": 237,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.682,
+  "nearest_object": "black trash can",
+  "nearest_edge_m": 0.682,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 144,
+  "stop_point": [
+   2.953,
+   2.347
+  ]
+ },
+ "frames": 144,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 18.3
+}

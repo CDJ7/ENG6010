@@ -1,0 +1,77 @@
+{
+ "scene": "csi_apartment",
+ "seed": 199,
+ "objects": [
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 4.175000000000001,
+   "y": 1.225,
+   "yaw": -1.2484331261601864,
+   "size": 1.0923019376990477
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 6.275,
+   "y": 1.575,
+   "yaw": -1.4711711827517462,
+   "size": 0.9376106513361739
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 4.625000000000001,
+   "y": 2.4750000000000005,
+   "yaw": 2.84341218114486,
+   "size": 0.9675513524498516
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 8.674999999999999,
+   "y": 5.425000000000001,
+   "yaw": -2.1110329873644007,
+   "size": 1.0941222674144773
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 5.9750000000000005,
+   "y": 5.125000000000001,
+   "yaw": -1.7644298575487398,
+   "size": 1.0963990668376926
+  }
+ ],
+ "target": 0,
+ "start": [
+  7.375000000000001,
+  1.425,
+  2.091868809304156
+ ],
+ "instruction": "walk to the blue chair",
+ "split": "train",
+ "behind": false,
+ "index": 199,
+ "expert": {
+  "success": false,
+  "wrong_object": true,
+  "target_edge_m": 0.603,
+  "nearest_object": "black chair",
+  "nearest_edge_m": 0.494,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 437,
+  "stop_point": [
+   5.02,
+   1.619
+  ]
+ },
+ "frames": 437,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 53.5
+}

@@ -1,0 +1,77 @@
+{
+ "scene": "csi_apartment",
+ "seed": 169,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 4.375000000000001,
+   "y": 2.175,
+   "yaw": 2.593808145435574,
+   "size": 1.0824198261661628
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 8.625,
+   "y": 2.375,
+   "yaw": -0.4583299166203485,
+   "size": 0.9231292992800025
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 1.4749999999999999,
+   "y": 3.2750000000000004,
+   "yaw": 1.8531807426678215,
+   "size": 1.0074959789593685
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 2.7250000000000005,
+   "y": 3.375,
+   "yaw": 1.3161249020695163,
+   "size": 1.0586270206121995
+  },
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 3.325,
+   "y": 5.2250000000000005,
+   "yaw": 1.0868952968274739,
+   "size": 1.096424819283896
+  }
+ ],
+ "target": 0,
+ "start": [
+  7.4750000000000005,
+  3.875,
+  1.1668470240007656
+ ],
+ "instruction": "turn around and stop at the yellow box",
+ "split": "train",
+ "behind": true,
+ "index": 169,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.622,
+  "nearest_object": "yellow box",
+  "nearest_edge_m": 0.622,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 181,
+  "stop_point": [
+   5.236,
+   2.327
+  ]
+ },
+ "frames": 181,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 26.5
+}

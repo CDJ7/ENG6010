@@ -1,0 +1,61 @@
+{
+ "scene": "csi_apartment",
+ "seed": 205,
+ "objects": [
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 3.625,
+   "y": 2.575,
+   "yaw": 0.651973192252735,
+   "size": 1.0564940605660817
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 6.075,
+   "y": 2.2750000000000004,
+   "yaw": -3.0493036948285095,
+   "size": 1.064897734736991
+  },
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 8.725,
+   "y": 1.7750000000000001,
+   "yaw": 2.9962559916151497,
+   "size": 1.0649427184667255
+  }
+ ],
+ "target": 0,
+ "start": [
+  8.325,
+  5.425000000000001,
+  2.447961567234837
+ ],
+ "instruction": "head to the trash can that is green",
+ "split": "train",
+ "behind": false,
+ "index": 205,
+ "expert": {
+  "success": false,
+  "wrong_object": true,
+  "target_edge_m": 4.033,
+  "nearest_object": "black trash can",
+  "nearest_edge_m": 0.705,
+  "expert_reached": false,
+  "collision": false,
+  "steps": 259,
+  "stop_point": [
+   4.375,
+   2.443
+  ]
+ },
+ "frames": 259,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 30.1
+}

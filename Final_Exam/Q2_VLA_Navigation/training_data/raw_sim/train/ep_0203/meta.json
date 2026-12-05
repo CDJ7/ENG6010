@@ -1,0 +1,77 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 203,
+ "objects": [
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 1.185,
+   "y": 1.7349999999999999,
+   "yaw": 2.1844393360701506,
+   "size": 0.9409803017206073
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 4.285,
+   "y": 0.685,
+   "yaw": -0.07612080597846038,
+   "size": 0.9052560074415358
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 7.235,
+   "y": 4.235,
+   "yaw": 1.386202908498511,
+   "size": 1.0371123742476314
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 7.935,
+   "y": 0.135,
+   "yaw": -0.03259436694737472,
+   "size": 1.060415640262883
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 1.6350000000000002,
+   "y": 3.285,
+   "yaw": -1.9637348721711068,
+   "size": 0.9239806372419965
+  }
+ ],
+ "target": 4,
+ "start": [
+  0.835,
+  0.7350000000000001,
+  0.048525302704653495
+ ],
+ "instruction": "head to the chair that is blue",
+ "split": "train",
+ "behind": false,
+ "index": 203,
+ "expert": {
+  "success": false,
+  "wrong_object": true,
+  "target_edge_m": 0.585,
+  "nearest_object": "black chair",
+  "nearest_edge_m": 0.456,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 164,
+  "stop_point": [
+   1.198,
+   2.529
+  ]
+ },
+ "frames": 164,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 32.1
+}

@@ -1,0 +1,69 @@
+{
+ "scene": "csi_apartment",
+ "seed": 208,
+ "objects": [
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 4.125,
+   "y": 1.675,
+   "yaw": -3.0564451445490435,
+   "size": 0.9165779816023019
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 8.225,
+   "y": 5.4750000000000005,
+   "yaw": 2.4132831491251663,
+   "size": 0.9548786488110729
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 8.575,
+   "y": 1.6250000000000002,
+   "yaw": 2.8945426611789093,
+   "size": 0.9208499157248917
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 3.7250000000000005,
+   "y": 3.125,
+   "yaw": 1.7068550462806247,
+   "size": 1.0106313957221988
+  }
+ ],
+ "target": 3,
+ "start": [
+  7.675,
+  1.375,
+  -2.7189391367603784
+ ],
+ "instruction": "walk to the orange cone",
+ "split": "train",
+ "behind": false,
+ "index": 208,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.592,
+  "nearest_object": "orange cone",
+  "nearest_edge_m": 0.592,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 177,
+  "stop_point": [
+   4.451,
+   2.93
+  ]
+ },
+ "frames": 177,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 22.6
+}

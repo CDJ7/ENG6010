@@ -1,0 +1,69 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 170,
+ "objects": [
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 0.885,
+   "y": 2.185,
+   "yaw": -0.4507699460120911,
+   "size": 0.9250368596178455
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 7.385000000000001,
+   "y": 0.235,
+   "yaw": -2.794225672627835,
+   "size": 1.0318157735397449
+  },
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 5.1850000000000005,
+   "y": 0.935,
+   "yaw": 2.272526820930091,
+   "size": 1.0787963194662857
+  },
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 2.085,
+   "y": 2.6350000000000002,
+   "yaw": -2.640797019077777,
+   "size": 0.9691283097210086
+  }
+ ],
+ "target": 1,
+ "start": [
+  7.835,
+  4.1850000000000005,
+  -2.5664701629805133
+ ],
+ "instruction": "find the green trash can",
+ "split": "train",
+ "behind": false,
+ "index": 170,
+ "expert": {
+  "success": false,
+  "wrong_object": false,
+  "target_edge_m": 3.801,
+  "nearest_object": "green trash can",
+  "nearest_edge_m": 3.801,
+  "expert_reached": false,
+  "collision": false,
+  "steps": 357,
+  "stop_point": [
+   8.04,
+   0.613
+  ]
+ },
+ "frames": 357,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 75.2
+}

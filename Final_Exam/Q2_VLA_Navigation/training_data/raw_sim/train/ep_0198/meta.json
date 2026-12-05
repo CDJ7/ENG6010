@@ -1,0 +1,77 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 198,
+ "objects": [
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 2.575,
+   "y": 1.875,
+   "yaw": 1.0861491259346083,
+   "size": 0.9120414680856166
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 4.175000000000001,
+   "y": 1.4249999999999998,
+   "yaw": 1.6454083068406504,
+   "size": 1.0073505198469919
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 5.2250000000000005,
+   "y": 2.375,
+   "yaw": -2.2034898136481926,
+   "size": 0.9424354298014299
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 2.6750000000000003,
+   "y": 0.625,
+   "yaw": -3.0946199267966397,
+   "size": 0.9622678764375766
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 3.6750000000000003,
+   "y": 2.6750000000000003,
+   "yaw": -2.3021210259311564,
+   "size": 0.9036019218409453
+  }
+ ],
+ "target": 4,
+ "start": [
+  1.475,
+  1.5750000000000002,
+  0.6328639885230878
+ ],
+ "instruction": "go to the blue chair",
+ "split": "train",
+ "behind": false,
+ "index": 198,
+ "expert": {
+  "success": false,
+  "wrong_object": true,
+  "target_edge_m": 0.627,
+  "nearest_object": "orange cone",
+  "nearest_edge_m": 0.447,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 110,
+  "stop_point": [
+   2.838,
+   2.451
+  ]
+ },
+ "frames": 110,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 14.7
+}

@@ -1,0 +1,69 @@
+{
+ "scene": "csi_apartment",
+ "seed": 238,
+ "objects": [
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 8.375,
+   "y": 5.2250000000000005,
+   "yaw": 1.4656458240869874,
+   "size": 1.0308049566286592
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 7.575,
+   "y": 3.625,
+   "yaw": 0.8812409226954196,
+   "size": 0.9846355456941603
+  },
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 2.325,
+   "y": 3.875,
+   "yaw": -2.5770225444822934,
+   "size": 1.0103860342532005
+  },
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 0.675,
+   "y": 0.875,
+   "yaw": -2.0325290892983827,
+   "size": 1.0344869997106438
+  }
+ ],
+ "target": 0,
+ "start": [
+  7.175000000000001,
+  1.6250000000000002,
+  -0.4013648898646567
+ ],
+ "instruction": "navigate to the orange cone",
+ "split": "train",
+ "behind": false,
+ "index": 238,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.631,
+  "nearest_object": "orange cone",
+  "nearest_edge_m": 0.631,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 173,
+  "stop_point": [
+   8.506,
+   4.48
+  ]
+ },
+ "frames": 173,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 20.2
+}

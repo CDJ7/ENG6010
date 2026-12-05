@@ -1,0 +1,61 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 233,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 0.9850000000000001,
+   "y": 1.385,
+   "yaw": -0.04174322943000375,
+   "size": 1.0759720039017804
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 5.235,
+   "y": 1.935,
+   "yaw": 1.8148361922618825,
+   "size": 0.9956288154031829
+  },
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 1.7349999999999999,
+   "y": 2.8850000000000002,
+   "yaw": -3.0583886301365384,
+   "size": 0.9752004862612579
+  }
+ ],
+ "target": 2,
+ "start": [
+  0.685,
+  2.685,
+  1.9708076827159626
+ ],
+ "instruction": "move to the red box",
+ "split": "train",
+ "behind": false,
+ "index": 233,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.591,
+  "nearest_object": "red box",
+  "nearest_edge_m": 0.591,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 65,
+  "stop_point": [
+   0.905,
+   2.739
+  ]
+ },
+ "frames": 65,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 15.7
+}

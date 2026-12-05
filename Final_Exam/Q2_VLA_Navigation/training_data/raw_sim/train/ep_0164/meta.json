@@ -1,0 +1,61 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 164,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 4.585,
+   "y": 1.835,
+   "yaw": 2.6967135197133913,
+   "size": 1.0485819604906474
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 1.335,
+   "y": 3.6850000000000005,
+   "yaw": -0.8590978022714633,
+   "size": 0.975639133478931
+  },
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 1.0350000000000001,
+   "y": 1.6350000000000002,
+   "yaw": -2.961497912476088,
+   "size": 0.9908402499672891
+  }
+ ],
+ "target": 1,
+ "start": [
+  4.585,
+  0.7350000000000001,
+  0.22907552754311844
+ ],
+ "instruction": "turn around and go to the orange cone",
+ "split": "train",
+ "behind": true,
+ "index": 164,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.596,
+  "nearest_object": "orange cone",
+  "nearest_edge_m": 0.596,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 210,
+  "stop_point": [
+   1.98,
+   3.312
+  ]
+ },
+ "frames": 210,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 41.7
+}

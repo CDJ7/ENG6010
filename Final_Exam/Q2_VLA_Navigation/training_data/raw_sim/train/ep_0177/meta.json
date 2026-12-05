@@ -1,0 +1,69 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 177,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 4.925000000000001,
+   "y": 1.975,
+   "yaw": 1.5385229849532047,
+   "size": 1.0079759963103754
+  },
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 1.6749999999999998,
+   "y": 1.4249999999999998,
+   "yaw": -2.6020555189025067,
+   "size": 1.0407594020015605
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 3.725,
+   "y": 2.9250000000000003,
+   "yaw": 0.1958944251723138,
+   "size": 1.0373995790504686
+  },
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 3.6750000000000003,
+   "y": 1.125,
+   "yaw": -2.4299974981104464,
+   "size": 0.9634257438763283
+  }
+ ],
+ "target": 2,
+ "start": [
+  0.6750000000000002,
+  2.625,
+  2.958611209912811
+ ],
+ "instruction": "head to the cone that is orange",
+ "split": "train",
+ "behind": true,
+ "index": 177,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.603,
+  "nearest_object": "orange cone",
+  "nearest_edge_m": 0.603,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 166,
+  "stop_point": [
+   2.993,
+   2.729
+  ]
+ },
+ "frames": 166,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 21.7
+}
