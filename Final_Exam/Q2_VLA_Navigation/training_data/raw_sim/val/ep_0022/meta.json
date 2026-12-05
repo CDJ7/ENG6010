@@ -1,0 +1,64 @@
+{
+ "scene": "csi_apartment",
+ "seed": 50022,
+ "objects": [
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 5.875000000000001,
+   "y": 5.2250000000000005,
+   "yaw": 1.9414771013537893,
+   "size": 0.9013271018541757
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 1.5250000000000001,
+   "y": 3.175,
+   "yaw": 0.3397831492330612,
+   "size": 1.057319409992172
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 3.875,
+   "y": 3.0250000000000004,
+   "yaw": 0.4251910276304649,
+   "size": 0.9214749604016916
+  }
+ ],
+ "target": 2,
+ "start": [
+  6.525,
+  3.575,
+  1.7869193472104818
+ ],
+ "instruction": "find the blue box",
+ "split": "val",
+ "behind": false,
+ "index": 22,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.634,
+  "target_bearing_deg": 1.2,
+  "facing_object": "blue box",
+  "nearest_object": "blue box",
+  "nearest_edge_m": 0.634,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 177,
+  "stop_point": [
+   4.652,
+   2.742
+  ]
+ },
+ "frames": 177,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 26.2
+}

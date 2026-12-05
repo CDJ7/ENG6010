@@ -1,0 +1,64 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 50020,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 0.835,
+   "y": 1.2850000000000001,
+   "yaw": -0.7596902449009333,
+   "size": 0.9702398492822293
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 7.935,
+   "y": 4.385000000000001,
+   "yaw": 0.4925150870053079,
+   "size": 0.9790761247103995
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 7.485,
+   "y": 0.33499999999999996,
+   "yaw": 2.226349837503667,
+   "size": 1.053721253579868
+  }
+ ],
+ "target": 0,
+ "start": [
+  1.435,
+  3.2350000000000003,
+  3.0658962713300006
+ ],
+ "instruction": "go to the red box and stop",
+ "split": "val",
+ "behind": false,
+ "index": 20,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.631,
+  "target_bearing_deg": 0.9,
+  "facing_object": "red box",
+  "nearest_object": "red box",
+  "nearest_edge_m": 0.631,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 95,
+  "stop_point": [
+   1.123,
+   2.075
+  ]
+ },
+ "frames": 95,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 19.9
+}

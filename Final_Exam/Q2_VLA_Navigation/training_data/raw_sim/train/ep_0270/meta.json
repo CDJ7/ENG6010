@@ -60,7 +60,25 @@
   "stop_point": [
    4.129,
    1.656
-  ]
+  ],
+  "as_recorded": {
+   "success": true,
+   "wrong_object": false,
+   "success_nearest": true,
+   "target_edge_m": 0.596,
+   "target_bearing_deg": 1.3,
+   "facing_object": "orange cone",
+   "nearest_object": "orange cone",
+   "nearest_edge_m": 0.596,
+   "expert_reached": true,
+   "collision": false,
+   "steps": 97,
+   "stop_point": [
+    4.129,
+    1.656
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
  },
  "frames": 97,
  "fps": 10,

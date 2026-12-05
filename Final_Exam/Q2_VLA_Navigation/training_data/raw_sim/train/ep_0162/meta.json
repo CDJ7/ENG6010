@@ -40,7 +40,10 @@
  "expert": {
   "success": true,
   "wrong_object": false,
+  "success_nearest": true,
   "target_edge_m": 0.588,
+  "target_bearing_deg": 2.5,
+  "facing_object": "orange cone",
   "nearest_object": "orange cone",
   "nearest_edge_m": 0.588,
   "expert_reached": true,
@@ -49,7 +52,22 @@
   "stop_point": [
    2.328,
    0.66
-  ]
+  ],
+  "as_recorded": {
+   "success": true,
+   "wrong_object": false,
+   "target_edge_m": 0.588,
+   "nearest_object": "orange cone",
+   "nearest_edge_m": 0.588,
+   "expert_reached": true,
+   "collision": false,
+   "steps": 75,
+   "stop_point": [
+    2.328,
+    0.66
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
  },
  "frames": 75,
  "fps": 10,

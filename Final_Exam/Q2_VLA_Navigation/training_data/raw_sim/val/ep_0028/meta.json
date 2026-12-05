@@ -1,0 +1,64 @@
+{
+ "scene": "csi_apartment",
+ "seed": 50028,
+ "objects": [
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 6.925000000000001,
+   "y": 1.425,
+   "yaw": -2.985120999578385,
+   "size": 1.0096819969484234
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 3.825,
+   "y": 5.2250000000000005,
+   "yaw": -1.4274215318595902,
+   "size": 1.018454547570856
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 3.125,
+   "y": 3.375,
+   "yaw": 3.0856109838847567,
+   "size": 1.020049340033811
+  }
+ ],
+ "target": 2,
+ "start": [
+  4.125,
+  0.675,
+  3.09364105658656
+ ],
+ "instruction": "walk over to the orange cone and stop in front of it",
+ "split": "val",
+ "behind": false,
+ "index": 28,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.614,
+  "target_bearing_deg": 2.2,
+  "facing_object": "orange cone",
+  "nearest_object": "orange cone",
+  "nearest_edge_m": 0.614,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 140,
+  "stop_point": [
+   3.32,
+   2.647
+  ]
+ },
+ "frames": 140,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 17.8
+}

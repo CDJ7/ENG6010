@@ -1,0 +1,64 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 50026,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 1.2850000000000001,
+   "y": 2.835,
+   "yaw": -0.45807103536932425,
+   "size": 0.9022291213738733
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 4.135,
+   "y": 1.7850000000000001,
+   "yaw": -0.9297861244786629,
+   "size": 0.9769118717439597
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 5.1850000000000005,
+   "y": 2.3850000000000002,
+   "yaw": 2.161939263367306,
+   "size": 0.9295184938309461
+  }
+ ],
+ "target": 0,
+ "start": [
+  5.335,
+  1.385,
+  -1.8693595999038188
+ ],
+ "instruction": "walk over to the blue box and stop in front of it",
+ "split": "val",
+ "behind": false,
+ "index": 26,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.6,
+  "target_bearing_deg": 0.1,
+  "facing_object": "blue box",
+  "nearest_object": "blue box",
+  "nearest_edge_m": 0.6,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 286,
+  "stop_point": [
+   2.029,
+   2.488
+  ]
+ },
+ "frames": 286,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 62.7
+}

@@ -1,0 +1,98 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 281,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 1.385,
+   "y": 2.4850000000000003,
+   "yaw": -2.2632773115364246,
+   "size": 0.9525529487891633
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 4.085,
+   "y": 1.5350000000000001,
+   "yaw": 1.5709396325777458,
+   "size": 0.9045646526710266
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 1.7349999999999999,
+   "y": 3.6850000000000005,
+   "yaw": -1.7933053111677482,
+   "size": 0.9316545306430241
+  },
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 7.085,
+   "y": 4.335,
+   "yaw": 1.1224735045535041,
+   "size": 0.9561625638952391
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 5.335,
+   "y": 1.7349999999999999,
+   "yaw": 2.0450210186181836,
+   "size": 1.052994681963208
+  }
+ ],
+ "target": 1,
+ "start": [
+  0.685,
+  3.3850000000000002,
+  0.9692101342238155
+ ],
+ "instruction": "go to the blue chair",
+ "split": "train",
+ "behind": false,
+ "index": 281,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.592,
+  "target_bearing_deg": 3.4,
+  "facing_object": "blue chair",
+  "nearest_object": "blue chair",
+  "nearest_edge_m": 0.592,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 185,
+  "stop_point": [
+   3.472,
+   2.148
+  ],
+  "as_recorded": {
+   "success": true,
+   "wrong_object": false,
+   "success_nearest": true,
+   "target_edge_m": 0.592,
+   "target_bearing_deg": 3.4,
+   "facing_object": "blue chair",
+   "nearest_object": "blue chair",
+   "nearest_edge_m": 0.592,
+   "expert_reached": true,
+   "collision": false,
+   "steps": 185,
+   "stop_point": [
+    3.472,
+    2.148
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
+ },
+ "frames": 185,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 40.5
+}

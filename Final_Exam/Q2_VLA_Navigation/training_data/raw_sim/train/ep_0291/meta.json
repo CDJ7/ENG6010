@@ -1,0 +1,82 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 291,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 3.075,
+   "y": 2.4250000000000003,
+   "yaw": -2.6425337462630716,
+   "size": 1.020367168798686
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 4.925000000000001,
+   "y": 1.625,
+   "yaw": -1.2260839399663703,
+   "size": 0.9043539408283777
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 3.475,
+   "y": 1.175,
+   "yaw": 1.552408177772751,
+   "size": 0.9477482853467162
+  }
+ ],
+ "target": 0,
+ "start": [
+  1.775,
+  1.475,
+  -0.9398587486425103
+ ],
+ "instruction": "find the red box",
+ "split": "train",
+ "behind": false,
+ "index": 291,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.585,
+  "target_bearing_deg": 1.5,
+  "facing_object": "red box",
+  "nearest_object": "red box",
+  "nearest_edge_m": 0.585,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 89,
+  "stop_point": [
+   2.334,
+   1.997
+  ],
+  "as_recorded": {
+   "success": true,
+   "wrong_object": false,
+   "success_nearest": true,
+   "target_edge_m": 0.586,
+   "target_bearing_deg": 1.5,
+   "facing_object": "red box",
+   "nearest_object": "red box",
+   "nearest_edge_m": 0.586,
+   "expert_reached": true,
+   "collision": false,
+   "steps": 89,
+   "stop_point": [
+    2.334,
+    1.997
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
+ },
+ "frames": 89,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 11.0
+}

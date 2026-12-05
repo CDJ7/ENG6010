@@ -1,0 +1,98 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 276,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 3.5749999999999997,
+   "y": 2.4250000000000003,
+   "yaw": 0.6420694061644041,
+   "size": 0.9287585080280373
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 1.8250000000000002,
+   "y": 2.375,
+   "yaw": 0.4440387756769817,
+   "size": 1.0180021543574695
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 4.425000000000001,
+   "y": 1.475,
+   "yaw": -2.6945710186383014,
+   "size": 0.981162232452421
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 2.1750000000000003,
+   "y": 0.875,
+   "yaw": 2.732486589088584,
+   "size": 0.947788614651382
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 5.175000000000001,
+   "y": 3.075,
+   "yaw": 0.796945003014589,
+   "size": 1.0433180542740184
+  }
+ ],
+ "target": 3,
+ "start": [
+  2.775,
+  3.1750000000000003,
+  1.7381742877932025
+ ],
+ "instruction": "turn around and go to the orange cone",
+ "split": "train",
+ "behind": true,
+ "index": 276,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": false,
+  "target_edge_m": 0.596,
+  "target_bearing_deg": 1.1,
+  "facing_object": "orange cone",
+  "nearest_object": "brown chair",
+  "nearest_edge_m": 0.58,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 144,
+  "stop_point": [
+   2.303,
+   1.603
+  ],
+  "as_recorded": {
+   "success": true,
+   "wrong_object": false,
+   "success_nearest": false,
+   "target_edge_m": 0.596,
+   "target_bearing_deg": 1.0,
+   "facing_object": "orange cone",
+   "nearest_object": "brown chair",
+   "nearest_edge_m": 0.58,
+   "expert_reached": true,
+   "collision": false,
+   "steps": 144,
+   "stop_point": [
+    2.303,
+    1.603
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
+ },
+ "frames": 144,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 17.0
+}

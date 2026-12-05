@@ -1,0 +1,82 @@
+{
+ "scene": "csi_apartment",
+ "seed": 295,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 2.825,
+   "y": 5.325,
+   "yaw": -3.061363171785917,
+   "size": 1.007823261716001
+  },
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 2.2750000000000004,
+   "y": 3.6750000000000007,
+   "yaw": -3.082277815332207,
+   "size": 1.0474849324054087
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 4.025,
+   "y": 2.075,
+   "yaw": 2.4727542673292575,
+   "size": 1.0711957966732224
+  }
+ ],
+ "target": 1,
+ "start": [
+  6.375000000000001,
+  5.7250000000000005,
+  2.3373116255368904
+ ],
+ "instruction": "navigate to the grey trash can",
+ "split": "train",
+ "behind": false,
+ "index": 295,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.673,
+  "target_bearing_deg": 1.9,
+  "facing_object": "grey trash can",
+  "nearest_object": "grey trash can",
+  "nearest_edge_m": 0.673,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 299,
+  "stop_point": [
+   3.009,
+   3.478
+  ],
+  "as_recorded": {
+   "success": true,
+   "wrong_object": false,
+   "success_nearest": true,
+   "target_edge_m": 0.673,
+   "target_bearing_deg": 1.9,
+   "facing_object": "grey trash can",
+   "nearest_object": "grey trash can",
+   "nearest_edge_m": 0.673,
+   "expert_reached": true,
+   "collision": false,
+   "steps": 299,
+   "stop_point": [
+    3.009,
+    3.478
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
+ },
+ "frames": 299,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 37.9
+}

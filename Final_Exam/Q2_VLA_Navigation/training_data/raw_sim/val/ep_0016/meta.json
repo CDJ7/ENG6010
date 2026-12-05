@@ -1,0 +1,80 @@
+{
+ "scene": "csi_apartment",
+ "seed": 50016,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 6.025,
+   "y": 5.325,
+   "yaw": -2.937836530854606,
+   "size": 1.0819486274616934
+  },
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 3.875,
+   "y": 1.575,
+   "yaw": 3.1227724627968083,
+   "size": 1.0171265550646031
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 6.875000000000001,
+   "y": 1.325,
+   "yaw": -1.4920087750162556,
+   "size": 1.0585534378119976
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 2.0250000000000004,
+   "y": 3.0250000000000004,
+   "yaw": -1.003732610903771,
+   "size": 0.9915100767153023
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 2.9750000000000005,
+   "y": 5.4750000000000005,
+   "yaw": -0.34044617486750894,
+   "size": 1.0465275384375679
+  }
+ ],
+ "target": 4,
+ "start": [
+  3.9250000000000007,
+  3.7750000000000004,
+  0.8463790240951745
+ ],
+ "instruction": "navigate to the orange cone",
+ "split": "val",
+ "behind": false,
+ "index": 16,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.589,
+  "target_bearing_deg": 2.3,
+  "facing_object": "orange cone",
+  "nearest_object": "orange cone",
+  "nearest_edge_m": 0.589,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 165,
+  "stop_point": [
+   2.595,
+   4.817
+  ]
+ },
+ "frames": 165,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 28.4
+}

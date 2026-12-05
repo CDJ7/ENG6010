@@ -1,0 +1,64 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 50015,
+ "objects": [
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 2.875,
+   "y": 2.975,
+   "yaw": 0.47858383185188114,
+   "size": 1.0438258190915837
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 2.125,
+   "y": 0.9750000000000001,
+   "yaw": -2.7831024864088154,
+   "size": 1.0137123862744128
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 4.275,
+   "y": 3.375,
+   "yaw": 0.27942202576312436,
+   "size": 1.067397893737492
+  }
+ ],
+ "target": 1,
+ "start": [
+  0.7250000000000002,
+  2.475,
+  0.7031185014574954
+ ],
+ "instruction": "find the orange cone",
+ "split": "val",
+ "behind": false,
+ "index": 15,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.59,
+  "target_bearing_deg": 1.2,
+  "facing_object": "orange cone",
+  "nearest_object": "orange cone",
+  "nearest_edge_m": 0.59,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 98,
+  "stop_point": [
+   1.641,
+   1.552
+  ]
+ },
+ "frames": 98,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 17.5
+}

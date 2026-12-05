@@ -1,0 +1,80 @@
+{
+ "scene": "csi_apartment",
+ "seed": 50007,
+ "objects": [
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 6.175000000000001,
+   "y": 1.9750000000000003,
+   "yaw": -2.5523292360756686,
+   "size": 0.9352064352885711
+  },
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 3.7250000000000005,
+   "y": 2.4750000000000005,
+   "yaw": -1.051730453178242,
+   "size": 0.9030950620533144
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 8.625,
+   "y": 5.625000000000001,
+   "yaw": 1.2165235226572122,
+   "size": 0.9028463710373033
+  },
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 4.175000000000001,
+   "y": 0.7750000000000001,
+   "yaw": 2.2591466989874105,
+   "size": 0.9286152783613509
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 3.375,
+   "y": 5.4750000000000005,
+   "yaw": 1.9870042240595476,
+   "size": 1.016675185400355
+  }
+ ],
+ "target": 0,
+ "start": [
+  6.325,
+  5.525,
+  2.5910822109982625
+ ],
+ "instruction": "turn around and stop at the orange cone",
+ "split": "val",
+ "behind": true,
+ "index": 7,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.6,
+  "target_bearing_deg": 2.1,
+  "facing_object": "orange cone",
+  "nearest_object": "orange cone",
+  "nearest_edge_m": 0.6,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 163,
+  "stop_point": [
+   6.303,
+   2.701
+  ]
+ },
+ "frames": 163,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 30.2
+}

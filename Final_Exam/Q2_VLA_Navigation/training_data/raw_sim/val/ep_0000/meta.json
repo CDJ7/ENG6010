@@ -1,0 +1,64 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 50000,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 1.775,
+   "y": 0.7749999999999999,
+   "yaw": 0.34138964942235805,
+   "size": 1.0474209655391666
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 2.525,
+   "y": 1.975,
+   "yaw": 0.7376271130475995,
+   "size": 1.0301629235382042
+  },
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 3.975,
+   "y": 1.6749999999999998,
+   "yaw": -2.2263564887318466,
+   "size": 1.0909800982834237
+  }
+ ],
+ "target": 2,
+ "start": [
+  4.075,
+  3.4250000000000003,
+  1.3536509905026088
+ ],
+ "instruction": "turn around and go to the red box",
+ "split": "val",
+ "behind": true,
+ "index": 0,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.661,
+  "target_bearing_deg": 2.9,
+  "facing_object": "red box",
+  "nearest_object": "red box",
+  "nearest_edge_m": 0.661,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 112,
+  "stop_point": [
+   3.975,
+   2.552
+  ]
+ },
+ "frames": 112,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 12.8
+}

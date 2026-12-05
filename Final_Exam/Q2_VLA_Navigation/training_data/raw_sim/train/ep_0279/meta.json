@@ -1,0 +1,82 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 279,
+ "objects": [
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 2.6750000000000003,
+   "y": 0.9750000000000001,
+   "yaw": -0.1785942430898162,
+   "size": 1.0617820975927201
+  },
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 4.275,
+   "y": 1.725,
+   "yaw": -2.927987900990388,
+   "size": 1.0170845141775307
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 3.4250000000000003,
+   "y": 2.9250000000000003,
+   "yaw": 3.0506527749710326,
+   "size": 0.9522405596572736
+  }
+ ],
+ "target": 1,
+ "start": [
+  2.125,
+  2.275,
+  0.8202302919776883
+ ],
+ "instruction": "walk over to the black trash can and stop in front of it",
+ "split": "train",
+ "behind": false,
+ "index": 279,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.657,
+  "target_bearing_deg": 1.4,
+  "facing_object": "black trash can",
+  "nearest_object": "black trash can",
+  "nearest_edge_m": 0.657,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 95,
+  "stop_point": [
+   3.547,
+   1.92
+  ],
+  "as_recorded": {
+   "success": true,
+   "wrong_object": false,
+   "success_nearest": true,
+   "target_edge_m": 0.657,
+   "target_bearing_deg": 1.4,
+   "facing_object": "black trash can",
+   "nearest_object": "black trash can",
+   "nearest_edge_m": 0.657,
+   "expert_reached": true,
+   "collision": false,
+   "steps": 95,
+   "stop_point": [
+    3.547,
+    1.92
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
+ },
+ "frames": 95,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 11.8
+}

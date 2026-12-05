@@ -1,0 +1,82 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 285,
+ "objects": [
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 2.125,
+   "y": 1.275,
+   "yaw": -2.423667184059784,
+   "size": 0.9222543462907932
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 4.275,
+   "y": 2.075,
+   "yaw": -2.4145172753791853,
+   "size": 0.9220112787052925
+  },
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 0.775,
+   "y": 2.1750000000000003,
+   "yaw": 0.9507516942434115,
+   "size": 0.9889976247732943
+  }
+ ],
+ "target": 0,
+ "start": [
+  3.375,
+  3.325,
+  2.3014644349663484
+ ],
+ "instruction": "head to the cone that is orange",
+ "split": "train",
+ "behind": false,
+ "index": 285,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.631,
+  "target_bearing_deg": 1.4,
+  "facing_object": "orange cone",
+  "nearest_object": "orange cone",
+  "nearest_edge_m": 0.631,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 129,
+  "stop_point": [
+   2.376,
+   1.965
+  ],
+  "as_recorded": {
+   "success": true,
+   "wrong_object": false,
+   "success_nearest": true,
+   "target_edge_m": 0.631,
+   "target_bearing_deg": 1.4,
+   "facing_object": "orange cone",
+   "nearest_object": "orange cone",
+   "nearest_edge_m": 0.631,
+   "expert_reached": true,
+   "collision": false,
+   "steps": 129,
+   "stop_point": [
+    2.376,
+    1.965
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
+ },
+ "frames": 129,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 15.6
+}

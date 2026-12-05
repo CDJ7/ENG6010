@@ -1,0 +1,82 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 296,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 1.185,
+   "y": 1.585,
+   "yaw": -1.4732122800155527,
+   "size": 0.9978891306835764
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 5.085,
+   "y": 1.935,
+   "yaw": -0.7771996136009087,
+   "size": 1.0541522824413219
+  },
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 2.085,
+   "y": 3.535,
+   "yaw": 0.10106447373856842,
+   "size": 1.0411039011970034
+  }
+ ],
+ "target": 1,
+ "start": [
+  1.8850000000000002,
+  2.4850000000000003,
+  -2.098042841819444
+ ],
+ "instruction": "turn around and go to the green box",
+ "split": "train",
+ "behind": true,
+ "index": 296,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.596,
+  "target_bearing_deg": 2.3,
+  "facing_object": "green box",
+  "nearest_object": "green box",
+  "nearest_edge_m": 0.596,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 155,
+  "stop_point": [
+   4.3,
+   2.301
+  ],
+  "as_recorded": {
+   "success": true,
+   "wrong_object": false,
+   "success_nearest": true,
+   "target_edge_m": 0.596,
+   "target_bearing_deg": 2.3,
+   "facing_object": "green box",
+   "nearest_object": "green box",
+   "nearest_edge_m": 0.596,
+   "expert_reached": true,
+   "collision": false,
+   "steps": 155,
+   "stop_point": [
+    4.3,
+    2.301
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
+ },
+ "frames": 155,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 33.5
+}

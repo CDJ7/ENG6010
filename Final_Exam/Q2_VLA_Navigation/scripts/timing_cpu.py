@@ -48,8 +48,8 @@ def main():
                    '--rename_map={"observation.images.front": "observation.images.camera1"}', f"--batch_size={B}",
                    f"--steps={a.steps}", "--log_freq=1", "--save_freq=100000", "--num_workers=0", f"--seed={a.seed}",
                    f"--output_dir={od}"]
-            log = subprocess.run(cmd, capture_output=True, text=True, env=env).stdout
-            st = [float(m[3]) for m in LINE.findall(log)]
+            log = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env).stdout  # lerobot logs to stderr
+            st = list({m[0]: float(m[2]) for m in LINE.findall(log)}.values())   # one value per step (lines repeat)
             if len(st) > 1:
                 out["train"][str(B)] = {"step_s_mean": round(float(np.mean(st[1:])), 2), "steps_timed": len(st) - 1,
                                         "samples_per_s": round(B / float(np.mean(st[1:])), 2)}

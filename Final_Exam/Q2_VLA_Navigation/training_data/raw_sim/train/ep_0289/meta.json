@@ -1,0 +1,90 @@
+{
+ "scene": "csi_apartment",
+ "seed": 289,
+ "objects": [
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 2.425,
+   "y": 2.625,
+   "yaw": 2.432365837951461,
+   "size": 1.093137927641933
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 1.075,
+   "y": 1.2750000000000001,
+   "yaw": -0.6207471573570671,
+   "size": 1.0218749623493848
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 8.625,
+   "y": 3.9250000000000007,
+   "yaw": 0.603572763937315,
+   "size": 0.9752178379110944
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 4.625000000000001,
+   "y": 2.575,
+   "yaw": 2.3709524204073897,
+   "size": 0.9619838555691331
+  }
+ ],
+ "target": 1,
+ "start": [
+  4.075,
+  3.7250000000000005,
+  0.9370227974893677
+ ],
+ "instruction": "walk to the green box",
+ "split": "train",
+ "behind": true,
+ "index": 289,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.586,
+  "target_bearing_deg": 1.1,
+  "facing_object": "green box",
+  "nearest_object": "green box",
+  "nearest_edge_m": 0.586,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 211,
+  "stop_point": [
+   1.731,
+   1.826
+  ],
+  "as_recorded": {
+   "success": true,
+   "wrong_object": false,
+   "success_nearest": true,
+   "target_edge_m": 0.587,
+   "target_bearing_deg": 1.1,
+   "facing_object": "green box",
+   "nearest_object": "green box",
+   "nearest_edge_m": 0.587,
+   "expert_reached": true,
+   "collision": false,
+   "steps": 211,
+   "stop_point": [
+    1.731,
+    1.826
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
+ },
+ "frames": 211,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 24.6
+}

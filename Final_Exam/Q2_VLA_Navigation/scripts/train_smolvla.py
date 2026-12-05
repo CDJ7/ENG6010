@@ -83,7 +83,7 @@ def main():
             f.write(line)
             f.flush()
             m = LINE.search(line)
-            if m:
+            if m and not (rows and rows[-1]["step"] == int(to_num(m[1]))):   # tqdm repeats the last line
                 rows.append({"step": int(to_num(m[1])), "samples": int(to_num(m[2])), "loss": float(m[3]),
                              "grad_norm": float(m[4]), "lr": float(m[5]), "update_s": float(m[6]),
                              "step_s": float(m[7]), "wall_s": round(time.time() - t0, 1)})

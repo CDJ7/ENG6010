@@ -1,0 +1,98 @@
+{
+ "scene": "csi_apartment",
+ "seed": 277,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 2.425,
+   "y": 2.7250000000000005,
+   "yaw": 1.760990904662461,
+   "size": 1.0111465857544928
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 6.675000000000001,
+   "y": 1.575,
+   "yaw": 1.6661370949152383,
+   "size": 0.9858439822629104
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 4.825,
+   "y": 1.425,
+   "yaw": 0.7696770528363195,
+   "size": 0.9960378036900124
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 7.925,
+   "y": 1.325,
+   "yaw": 0.10682275867764846,
+   "size": 0.9614781707686835
+  },
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 3.075,
+   "y": 5.525,
+   "yaw": -0.5889367520089164,
+   "size": 0.9102562755265592
+  }
+ ],
+ "target": 1,
+ "start": [
+  4.375000000000001,
+  2.425,
+  -0.22423242361167794
+ ],
+ "instruction": "head to the box that is green",
+ "split": "train",
+ "behind": false,
+ "index": 277,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.633,
+  "target_bearing_deg": 0.4,
+  "facing_object": "green box",
+  "nearest_object": "green box",
+  "nearest_edge_m": 0.633,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 98,
+  "stop_point": [
+   5.943,
+   1.998
+  ],
+  "as_recorded": {
+   "success": true,
+   "wrong_object": false,
+   "success_nearest": true,
+   "target_edge_m": 0.633,
+   "target_bearing_deg": 0.4,
+   "facing_object": "green box",
+   "nearest_object": "green box",
+   "nearest_edge_m": 0.633,
+   "expert_reached": true,
+   "collision": false,
+   "steps": 98,
+   "stop_point": [
+    5.943,
+    1.998
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
+ },
+ "frames": 98,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 11.8
+}

@@ -1,0 +1,90 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 287,
+ "objects": [
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 0.885,
+   "y": 3.185,
+   "yaw": 0.8219492383546743,
+   "size": 1.0662564281813083
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 7.985,
+   "y": 4.285,
+   "yaw": -1.6856682990672633,
+   "size": 1.0681923959040969
+  },
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 0.685,
+   "y": 1.2850000000000001,
+   "yaw": -2.483189564176726,
+   "size": 0.9013480926950556
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 5.4350000000000005,
+   "y": 2.085,
+   "yaw": -3.091389221337535,
+   "size": 0.9469865144321865
+  }
+ ],
+ "target": 3,
+ "start": [
+  3.885,
+  1.6350000000000002,
+  -2.424619260921152
+ ],
+ "instruction": "turn around and go to the green trash can",
+ "split": "train",
+ "behind": true,
+ "index": 287,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.661,
+  "target_bearing_deg": 1.2,
+  "facing_object": "green trash can",
+  "nearest_object": "green trash can",
+  "nearest_edge_m": 0.661,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 110,
+  "stop_point": [
+   4.707,
+   1.957
+  ],
+  "as_recorded": {
+   "success": true,
+   "wrong_object": false,
+   "success_nearest": true,
+   "target_edge_m": 0.661,
+   "target_bearing_deg": 1.2,
+   "facing_object": "green trash can",
+   "nearest_object": "green trash can",
+   "nearest_edge_m": 0.661,
+   "expert_reached": true,
+   "collision": false,
+   "steps": 110,
+   "stop_point": [
+    4.707,
+    1.957
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
+ },
+ "frames": 110,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 22.1
+}

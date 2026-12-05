@@ -1,0 +1,64 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 50021,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 3.6250000000000004,
+   "y": 1.775,
+   "yaw": 0.6893243859992872,
+   "size": 0.9263330787040602
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 1.525,
+   "y": 1.025,
+   "yaw": 0.8000550804766604,
+   "size": 0.912310383039792
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 4.925000000000001,
+   "y": 2.4250000000000003,
+   "yaw": -0.761021275711899,
+   "size": 1.007966787108554
+  }
+ ],
+ "target": 0,
+ "start": [
+  2.225,
+  2.475,
+  0.16611704360416502
+ ],
+ "instruction": "navigate to the yellow box",
+ "split": "val",
+ "behind": false,
+ "index": 21,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.648,
+  "target_bearing_deg": 2.4,
+  "facing_object": "yellow box",
+  "nearest_object": "yellow box",
+  "nearest_edge_m": 0.648,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 74,
+  "stop_point": [
+   2.847,
+   2.058
+  ]
+ },
+ "frames": 74,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 11.8
+}

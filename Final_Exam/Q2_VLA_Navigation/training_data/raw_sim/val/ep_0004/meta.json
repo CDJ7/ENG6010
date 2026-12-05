@@ -1,0 +1,64 @@
+{
+ "scene": "csi_apartment",
+ "seed": 50004,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 2.9750000000000005,
+   "y": 5.925000000000001,
+   "yaw": 2.0790804351797174,
+   "size": 0.9776433798990285
+  },
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 4.275,
+   "y": 2.4750000000000005,
+   "yaw": 2.941877607050327,
+   "size": 0.9282975109313873
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 2.875,
+   "y": 3.825,
+   "yaw": -0.3040537552954672,
+   "size": 1.0848637642519428
+  }
+ ],
+ "target": 1,
+ "start": [
+  8.225,
+  3.5250000000000004,
+  1.3874642335213077
+ ],
+ "instruction": "walk over to the yellow box and stop in front of it",
+ "split": "val",
+ "behind": true,
+ "index": 4,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.589,
+  "target_bearing_deg": 1.1,
+  "facing_object": "yellow box",
+  "nearest_object": "yellow box",
+  "nearest_edge_m": 0.589,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 190,
+  "stop_point": [
+   5.103,
+   2.475
+  ]
+ },
+ "frames": 190,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 36.1
+}

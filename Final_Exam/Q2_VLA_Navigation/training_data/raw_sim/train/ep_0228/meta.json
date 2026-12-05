@@ -46,9 +46,12 @@
  "behind": true,
  "index": 228,
  "expert": {
-  "success": false,
-  "wrong_object": true,
-  "target_edge_m": 0.606,
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": false,
+  "target_edge_m": 0.605,
+  "target_bearing_deg": 1.1,
+  "facing_object": "orange cone",
   "nearest_object": "red box",
   "nearest_edge_m": 0.52,
   "expert_reached": true,
@@ -57,7 +60,22 @@
   "stop_point": [
    3.185,
    1.003
-  ]
+  ],
+  "as_recorded": {
+   "success": false,
+   "wrong_object": true,
+   "target_edge_m": 0.606,
+   "nearest_object": "red box",
+   "nearest_edge_m": 0.52,
+   "expert_reached": true,
+   "collision": false,
+   "steps": 142,
+   "stop_point": [
+    3.185,
+    1.003
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
  },
  "frames": 142,
  "fps": 10,

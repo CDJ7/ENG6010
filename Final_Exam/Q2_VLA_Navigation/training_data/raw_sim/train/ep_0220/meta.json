@@ -48,7 +48,10 @@
  "expert": {
   "success": true,
   "wrong_object": false,
+  "success_nearest": true,
   "target_edge_m": 0.645,
+  "target_bearing_deg": 1.7,
+  "facing_object": "green trash can",
   "nearest_object": "green trash can",
   "nearest_edge_m": 0.645,
   "expert_reached": true,
@@ -57,7 +60,22 @@
   "stop_point": [
    5.0,
    1.553
-  ]
+  ],
+  "as_recorded": {
+   "success": true,
+   "wrong_object": false,
+   "target_edge_m": 0.645,
+   "nearest_object": "green trash can",
+   "nearest_edge_m": 0.645,
+   "expert_reached": true,
+   "collision": false,
+   "steps": 201,
+   "stop_point": [
+    5.0,
+    1.553
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
  },
  "frames": 201,
  "fps": 10,

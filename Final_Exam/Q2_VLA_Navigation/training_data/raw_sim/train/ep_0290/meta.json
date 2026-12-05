@@ -1,0 +1,90 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 290,
+ "objects": [
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 7.885000000000001,
+   "y": 0.135,
+   "yaw": 0.6908033440649821,
+   "size": 0.9536024900266745
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 1.335,
+   "y": 2.8850000000000002,
+   "yaw": 2.4352141580105204,
+   "size": 1.0510165287163264
+  },
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 4.785,
+   "y": 1.935,
+   "yaw": 1.8897021788241561,
+   "size": 1.0236920235627556
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 6.985,
+   "y": 4.285,
+   "yaw": 2.901892978317391,
+   "size": 1.0081083822682337
+  }
+ ],
+ "target": 3,
+ "start": [
+  6.885000000000001,
+  0.28500000000000003,
+  -1.4210712455643095
+ ],
+ "instruction": "turn around and go to the brown chair",
+ "split": "train",
+ "behind": true,
+ "index": 290,
+ "expert": {
+  "success": false,
+  "wrong_object": true,
+  "success_nearest": false,
+  "target_edge_m": 3.702,
+  "target_bearing_deg": 117.6,
+  "facing_object": "black chair",
+  "nearest_object": "black chair",
+  "nearest_edge_m": 0.737,
+  "expert_reached": false,
+  "collision": false,
+  "steps": 357,
+  "stop_point": [
+   7.833,
+   3.976
+  ],
+  "as_recorded": {
+   "success": false,
+   "wrong_object": true,
+   "success_nearest": false,
+   "target_edge_m": 3.702,
+   "target_bearing_deg": 117.3,
+   "facing_object": "black chair",
+   "nearest_object": "black chair",
+   "nearest_edge_m": 0.738,
+   "expert_reached": false,
+   "collision": false,
+   "steps": 357,
+   "stop_point": [
+    7.833,
+    3.976
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
+ },
+ "frames": 357,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 65.5
+}

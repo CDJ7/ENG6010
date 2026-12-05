@@ -1,0 +1,80 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 50008,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 5.485,
+   "y": 2.085,
+   "yaw": 2.4453598609931424,
+   "size": 0.9529717184929587
+  },
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 7.635000000000001,
+   "y": 0.18500000000000005,
+   "yaw": -3.0835284963388574,
+   "size": 0.9943266214841906
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 5.235,
+   "y": 0.835,
+   "yaw": -2.121628319424035,
+   "size": 1.0857065755773423
+  },
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 4.135,
+   "y": 1.835,
+   "yaw": -1.4298050910334805,
+   "size": 1.0897088071764334
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 1.0350000000000001,
+   "y": 1.8850000000000002,
+   "yaw": -2.003274112734518,
+   "size": 0.9852971278523259
+  }
+ ],
+ "target": 1,
+ "start": [
+  7.485,
+  4.235,
+  2.501926263612721
+ ],
+ "instruction": "turn around and stop at the black trash can",
+ "split": "val",
+ "behind": true,
+ "index": 8,
+ "expert": {
+  "success": false,
+  "wrong_object": false,
+  "success_nearest": false,
+  "target_edge_m": 3.823,
+  "target_bearing_deg": 172.6,
+  "facing_object": null,
+  "nearest_object": "blue box",
+  "nearest_edge_m": 2.576,
+  "expert_reached": false,
+  "collision": false,
+  "steps": 357,
+  "stop_point": [
+   8.248,
+   0.615
+  ]
+ },
+ "frames": 357,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 90.9
+}

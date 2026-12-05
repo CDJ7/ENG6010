@@ -1,0 +1,80 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 50009,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 2.525,
+   "y": 1.725,
+   "yaw": 2.6223145180451892,
+   "size": 0.9025828189724031
+  },
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 1.3250000000000002,
+   "y": 2.325,
+   "yaw": -3.011660383358662,
+   "size": 1.017000618880713
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 1.375,
+   "y": 0.625,
+   "yaw": 2.9405952213262996,
+   "size": 1.0280066126797338
+  },
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 4.375000000000001,
+   "y": 3.325,
+   "yaw": -2.7196314549284804,
+   "size": 0.9407929631113731
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 4.875000000000001,
+   "y": 0.7250000000000001,
+   "yaw": -0.8576578945282107,
+   "size": 0.9761056652352416
+  }
+ ],
+ "target": 0,
+ "start": [
+  5.4750000000000005,
+  3.075,
+  1.376560759414244
+ ],
+ "instruction": "navigate to the red box",
+ "split": "val",
+ "behind": true,
+ "index": 9,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.64,
+  "target_bearing_deg": 0.2,
+  "facing_object": "red box",
+  "nearest_object": "red box",
+  "nearest_edge_m": 0.64,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 154,
+  "stop_point": [
+   3.269,
+   2.072
+  ]
+ },
+ "frames": 154,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 31.3
+}

@@ -1,0 +1,98 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 275,
+ "objects": [
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 2.1350000000000002,
+   "y": 2.785,
+   "yaw": 0.07696099714360605,
+   "size": 0.9822628530306696
+  },
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 4.785,
+   "y": 1.685,
+   "yaw": -1.0291572754771536,
+   "size": 0.947849709265674
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 6.735,
+   "y": 0.28500000000000003,
+   "yaw": 1.5750899398069107,
+   "size": 1.0367565441298434
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 1.6350000000000002,
+   "y": 1.5350000000000001,
+   "yaw": 0.8412012451389166,
+   "size": 0.9397005631986787
+  },
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 8.035,
+   "y": 0.18500000000000005,
+   "yaw": 2.188050036871373,
+   "size": 1.0592623070020233
+  }
+ ],
+ "target": 1,
+ "start": [
+  0.885,
+  3.285,
+  -0.9305471840958646
+ ],
+ "instruction": "head to the box that is yellow",
+ "split": "train",
+ "behind": false,
+ "index": 275,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.65,
+  "target_bearing_deg": 0.7,
+  "facing_object": "yellow box",
+  "nearest_object": "yellow box",
+  "nearest_edge_m": 0.65,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 206,
+  "stop_point": [
+   4.001,
+   1.97
+  ],
+  "as_recorded": {
+   "success": true,
+   "wrong_object": false,
+   "success_nearest": true,
+   "target_edge_m": 0.65,
+   "target_bearing_deg": 0.7,
+   "facing_object": "yellow box",
+   "nearest_object": "yellow box",
+   "nearest_edge_m": 0.65,
+   "expert_reached": true,
+   "collision": false,
+   "steps": 206,
+   "stop_point": [
+    4.001,
+    1.97
+   ]
+  },
+  "scored_from": "final recorded pose (data.npz)"
+ },
+ "frames": 206,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 44.2
+}

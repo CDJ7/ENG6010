@@ -1,0 +1,64 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 50029,
+ "objects": [
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 6.6850000000000005,
+   "y": 2.335,
+   "yaw": -1.3074554984053175,
+   "size": 0.9537298742818977
+  },
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 1.585,
+   "y": 2.2350000000000003,
+   "yaw": -1.699165853398004,
+   "size": 0.9790661903649466
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 0.835,
+   "y": 1.2850000000000001,
+   "yaw": -0.17085562409641408,
+   "size": 0.9230059210172125
+  }
+ ],
+ "target": 1,
+ "start": [
+  4.885000000000001,
+  2.285,
+  -2.3014374170277847
+ ],
+ "instruction": "find the black trash can",
+ "split": "val",
+ "behind": false,
+ "index": 29,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.653,
+  "target_bearing_deg": 0.3,
+  "facing_object": "black trash can",
+  "nearest_object": "black trash can",
+  "nearest_edge_m": 0.653,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 128,
+  "stop_point": [
+   2.328,
+   2.3
+  ]
+ },
+ "frames": 128,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 22.2
+}
