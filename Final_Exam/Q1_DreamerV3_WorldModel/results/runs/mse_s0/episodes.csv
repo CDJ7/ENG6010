@@ -1,0 +1,2 @@
+episode,env_steps,return,success,collision,length,world
+0,148,-12.2471,0,1,148,corridor
