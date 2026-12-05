@@ -139,7 +139,62 @@ Q2_VLA_Navigation/
 
 ## 7. Results
 
-*Pending.*
+### 7.1 Data and the expert
+
+| Split | episodes | frames (10 Hz) | buildings | expert success | expert collisions |
+|---|---|---|---|---|---|
+| train | 300 | 52,968 (88 min) | csi_simple_room, csi_apartment, scenesmith_house_185 (100 each) | 95.3 % | 0 |
+| val | 30 | 4,896 | same three | 90 % | 0 |
+| test_place | 30 | 4,917 | same three, new placements | 93 % | 0 |
+| test_phrase | 30 | 5,604 | same three, held-out phrasings | 100 % | 0 |
+| test_scene | 30 | 4,895 | **held-out** csi_office, scenesmith_house_186 (15 each) | 60 % | 0 |
+
+(`training_data/stats.json`, `results/eval/expert_<split>.json`.) The LeRobot dataset keeps the successful,
+collision-free training demos: **286 episodes, 48,118 frames** (`training_data/lerobot/go2_vla_nav_sim.summary.json`);
+93 distinct instructions; in 121 of the 300 the target starts behind the dog.
+
+**The expert is not perfect on the held-out buildings, and that is a property of the expert, not of the task.** All
+12 of its test_scene failures are in `scenesmith_house_186` (3 of 15 succeed there; csi_office 15 of 15). Re-running
+the expert with its verbose log (same specs) shows the causes: in **10 of the 12** Phase 2's Navigator reports
+"no path" on all three planning attempts (its inflated occupancy grid closes a passage that the episode sampler's
+geodesic uses; the same planner symptom as in Q1), so the expert barely moves (< 0.9 m); in #15 it reaches 0.25 m
+from the target's edge but ends 54° off its heading (the facing test needs ±35°); #7 fails without a "no path"
+message (3.9 m short; not investigated further). The VLA rows below are
+therefore reported on all 30 test_scene episodes **and** on the 18 the expert solves.
+
+### 7.2 Cost of SmolVLA on this CPU
+
+| | value | source |
+|---|---|---|
+| training step, batch 4 / 8 | 12.98 s / 24.32 s (0.31 / 0.33 samples/s) | `results/train/timing_cpu.json` (2 threads, load ≈ 7) |
+| one chunk prediction (50 actions) | 4.99 s mean, 5.15 s max | same |
+| 500 steps, batch 8 | 2.7 h (9,833 s) | `results/train/sim_only_cpu/done.json` |
+
+At 0.33 samples/s a single pass over the 48,118 training frames would take about 40 h; the SmolVLA paper's
+fine-tunes (~20k steps at batch 64, 1.3 M samples) are about 1,000 × more than the CPU runs here. The CPU runs are
+therefore a test of the pipeline and a first data point, not a converged model. A chunk takes 5 s or more, so on a CPU
+the dog must stop and think between chunks (section 9).
+
+### 7.3 First fine-tune: 500 steps (4,000 samples, 8 % of one epoch)
+
+`results/train/sim_only_cpu/` (loss 0.394 at step 500). Diagnostic closed-loop run on 4 episodes of test_scene and
+4 of train (600-step limit; `results/eval/sim_only_<split>.json`):
+
+| split | success | final distance to target edge | safety-layer interventions / episode | chunk latency |
+|---|---|---|---|---|
+| test_scene (4) | 0 / 4 | 3.0–4.4 m | 420 | 7.1 s |
+| train (4) | 0 / 4 | 0.9–2.5 m | 415 | 18.4 s (the CPU was shared with a second evaluation) |
+
+All 8 episodes run to the time limit. The dog walks (2.0–8.3 m per episode) but does not stop at the target, and the
+safety layer changes its command on about 70 % of the ticks: the model has learned "walk forward", not yet
+"find the named object and stop". This is the expected result of 8 % of one epoch and is reported as a diagnostic.
+
+### 7.4 Continued fine-tune: 1,500 steps in total
+
+*Running:* `sim_only_cpu2` continues from the 500-step weights for 1,000 more steps (batch 8; fresh optimiser and LR
+schedule), then is evaluated on test_scene (20), train (10), test_place (10), test_phrase (10) and with blank and
+shuffled instructions (10 each), with a 400-step (40 s) limit (the expert needs 16 s on average). Filled in from
+`results/eval/sim2*_<split>.json`.
 
 ## 8. Discussion: what the VLA learned, failure modes
 

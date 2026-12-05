@@ -127,10 +127,18 @@ def main():
 
     rep.h1("5. Closed-loop evaluation in simulation")
     ev = {}
+    sys.path.insert(0, str(Q2 / "scripts"))
+    from evaluate import summarize                               # same summary as scripts/evaluate.py
+    ex = load(R / "eval" / "expert_test_scene.json")
+    feasible = {e["index"] for e in ex["episodes"] if e["success"]} if ex else set()
     for p in sorted((R / "eval").glob("*.json")):
         z = load(p)
         if z and "summary" in z:
             ev[p.stem] = z["summary"]
+            if p.stem.endswith("_test_scene") and not p.stem.startswith("expert") and feasible:   # episodes the expert solves
+                sub = [e for e in z["episodes"] if e["index"] in feasible]
+                if sub and len(sub) < len(z["episodes"]):
+                    ev[p.stem + " (expert-solvable)"] = summarize(sub)
     if ev:
         rep.table(["Policy / split", "episodes", "success (±95 %)", "wrong object", "collision", "SPL", "interventions / ep",
                    "chunk latency (s)"],
@@ -138,7 +146,8 @@ def main():
                     f(v.get("wrong_object"), pct=True), f(v.get("collision"), pct=True), f(v.get("spl")),
                     f(v.get("interventions"), 1), f((v.get("latency_chunk_ms_mean") or 0) / 1000, 2)
                     if v.get("latency_chunk_ms_mean") else "–"] for k, v in ev.items()],
-                  caption="Closed-loop results (`results/eval/<tag>_<split>.json`). The expert knows the target position.",
+                  caption="Closed-loop results (`results/eval/<tag>_<split>.json`). The expert knows the target position. "
+                          "*expert-solvable*: only the test_scene episodes the expert solves.",
                   font=8)
     else:
         rep.p("[Evaluation not run yet.]", italic=True)
