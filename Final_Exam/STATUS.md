@@ -1,16 +1,18 @@
 # Status (updated as work progresses)
 
-Last update: 5 Dec 2026, 11:45 UTC. Everything below runs unattended (job scripts chain each step when its inputs exist). Compute: cloud container, 4 CPU cores, no GPU.
+Last update: 5 Dec 2026, 14:45 UTC. Everything below runs unattended (job scripts chain each step when its inputs exist). Compute: cloud container, 4 CPU cores, no GPU.
 
 ## Q1: DreamerV3
 | Item | State |
 |---|---|
 | DreamerV3 code, 2-D twin, MuJoCo evaluation env, tests (20 pass) | done |
 | Training data: sim_prefill (49 episodes, 5,073 steps), floor maps, data README | done |
-| Main runs, 3 seeds × 60k steps | **running** (relaunched 05:45 after the actor fix; at 15k steps 2-D success 73 / 83 / 63 %, `results/runs/main_s*/eval.csv`; ETA ~11:45) |
-| Ablations (latent, symlog, horizon; 2 seeds × 25k; H=200 1 seed × 2k) | queued after the main runs (~11 h at 3 in parallel; ETA ~23:00) |
-| MuJoCo held-out evaluation, open-loop tests, videos, plots | after training |
-| README sections 7–9, 11; report docx | after evaluation |
+| Main runs, 3 seeds × 60k steps | done 13:20: 2-D success 93 / 93 / 90 % at 60k steps (7.6 h each) |
+| Ablations (latent, symlog, horizon; 2 seeds × 25k; H=200 1 seed × 2k) | **running** since 13:17, 3 in parallel; 14 runs of ~3.2 h each → ETA ~06:00 on 6 Dec (later if Q2 evaluation competes for the CPU) |
+| MuJoCo held-out evaluation (standard set) | done: DreamerV3 98 / 95 / 100 % success, planner 95 %, random 10 % (60 episodes each) |
+| Harder held-out set (goals 4–10 m) | **running** |
+| Open-loop tests (with hold-last / mean-scan baselines), dream video, mission + progress videos | done (videos now replay evaluated episodes exactly) |
+| README sections 7 and 9 | written (7.3 hard set pending); sections 8, 11 and the report docx after the ablations |
 | Real dog: record_teleop / convert / deploy scripts (sim-tested), LAB_CHECKLIST | done; **lab session needed** |
 
 ## Q2: SmolVLA
@@ -21,7 +23,8 @@ Last update: 5 Dec 2026, 11:45 UTC. Everything below runs unattended (job script
 | LeRobot dataset `go2_vla_nav_sim` | done: 286 episodes (expert successes without collision), 48,118 frames; files < 42 MB |
 | LeRobot v3 converter, SmolVLA train wrapper, closed-loop evaluator, deploy, record_demos, tests (12 pass) | done (smoke-tested end to end) |
 | SmolVLA CPU fine-tune `sim_only_cpu` | done: 500 steps at batch 8 in 2.7 h, final loss 0.394 (`results/train/sim_only_cpu/`). In 4 test_scene episodes it never reached the target (all 60 s time-outs, many safety-layer interventions): undertrained. |
-| Continuation `sim_only_cpu2` (from the 500-step weights, fresh LR schedule) | **running** since 11:15: 1,000 steps at batch 8, ~46 s/step on the shared CPU, ETA ~00:00; then the full evaluation (~6 h) |
+| Continuation `sim_only_cpu2` (from the 500-step weights, fresh LR schedule) | **running**: step 450 / 1,000 at 14:37 (16–46 s/step depending on load), ETA ~19:00; then evaluation with a 40 s limit, 2 in parallel (70 episodes, several hours) |
+| 500-step model, diagnostic | 0 / 4 on test_scene and 0 / 4 on the training split (ends 0.9–2.5 m from the target there) |
 | Expert on test_scene | 18/30 success: all 12 failures are in `scenesmith_house_186`, where Phase 2's Navigator reports *no path* (its inflated grid closes doorways that the episode sampler's geodesic, with a smaller margin, accepted). VLA results will be reported on all 30 and on the 18 expert-feasible episodes. Test_scene episode 29 crashed the sampler (approach point off the map); fixed (resample), other episodes unchanged. |
 | Evaluation (expert, VLA, blank / shuffled instruction) | queued after the test demos: 20 episodes per condition on test_scene / test_place / test_phrase (+ train split as a memorisation check); sim+real needs the lab |
 | README, report docx | after evaluation |
