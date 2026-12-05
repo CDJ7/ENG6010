@@ -1,0 +1,64 @@
+{
+ "scene": "scenesmith_house_186",
+ "seed": 200003,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 4.535,
+   "y": 1.835,
+   "yaw": 1.8313245554950734,
+   "size": 1.0885841922910149
+  },
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 6.785,
+   "y": 4.085,
+   "yaw": 0.9916958307635202,
+   "size": 0.9423022452556157
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 0.885,
+   "y": 3.035,
+   "yaw": -1.1608581523551902,
+   "size": 1.023718897595079
+  }
+ ],
+ "target": 2,
+ "start": [
+  5.785,
+  2.435,
+  -0.7572654407064059
+ ],
+ "instruction": "turn around and stop at the orange cone",
+ "split": "test_scene",
+ "behind": true,
+ "index": 3,
+ "expert": {
+  "success": false,
+  "wrong_object": false,
+  "success_nearest": false,
+  "target_edge_m": 4.714,
+  "target_bearing_deg": 8.5,
+  "facing_object": "red box",
+  "nearest_object": "red box",
+  "nearest_edge_m": 1.039,
+  "expert_reached": false,
+  "collision": false,
+  "steps": 58,
+  "stop_point": [
+   1.37,
+   2.457
+  ]
+ },
+ "frames": 58,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 18.3
+}

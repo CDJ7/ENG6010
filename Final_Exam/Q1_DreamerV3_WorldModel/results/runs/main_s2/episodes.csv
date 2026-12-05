@@ -168,3 +168,4 @@ episode,env_steps,return,success,collision,length,world
 166,17981,10.9743,1,0,51,corridor
 167,18027,-8.9472,0,1,46,house
 168,18072,11.1543,1,0,45,corridor
+169,18181,12.0627,1,0,109,room

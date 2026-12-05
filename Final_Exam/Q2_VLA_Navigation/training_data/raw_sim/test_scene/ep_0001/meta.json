@@ -1,0 +1,64 @@
+{
+ "scene": "scenesmith_house_186",
+ "seed": 200001,
+ "objects": [
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 5.885000000000001,
+   "y": 2.2350000000000003,
+   "yaw": 0.2238347937047167,
+   "size": 1.0164217969808613
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 0.7350000000000001,
+   "y": 2.535,
+   "yaw": 0.7064271972902776,
+   "size": 0.953094202804039
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 4.335,
+   "y": 2.8850000000000002,
+   "yaw": -2.197347071704474,
+   "size": 0.9706443676277043
+  }
+ ],
+ "target": 1,
+ "start": [
+  4.535,
+  1.8850000000000002,
+  -2.34254658678933
+ ],
+ "instruction": "navigate to the brown chair",
+ "split": "test_scene",
+ "behind": false,
+ "index": 1,
+ "expert": {
+  "success": false,
+  "wrong_object": false,
+  "success_nearest": false,
+  "target_edge_m": 3.082,
+  "target_bearing_deg": 2.2,
+  "facing_object": "brown chair",
+  "nearest_object": "black chair",
+  "nearest_edge_m": 0.616,
+  "expert_reached": false,
+  "collision": false,
+  "steps": 69,
+  "stop_point": [
+   1.5,
+   2.977
+  ]
+ },
+ "frames": 69,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 23.3
+}
