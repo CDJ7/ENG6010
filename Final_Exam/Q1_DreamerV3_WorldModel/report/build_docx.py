@@ -110,20 +110,28 @@ def main():
         rep.figure(Q1 / m["plot"], "Learning curves of the three main seeds.")
         if m.get("wm_plot"):
             rep.figure(Q1 / m["wm_plot"], "World-model losses and actor entropy during training.")
-    mj = S.get("mujoco", {}).get("table", {})
-    if mj:
-        order = ["random", "planner", "dreamer_main_s0", "dreamer_main_s1", "dreamer_main_s2", "dreamer_safety_main_s0",
-                 "dreamer2d_main_s0"]
+    for slot, cap, figcap in (
+            ("mujoco", "Held-out MuJoCo evaluation, standard set: 20 episodes in each of csi_office, csi_apartment, "
+                       "csi_warehouse (`results/eval_mujoco/<policy>.json`). dreamer2d = the same episodes in the 2-D twin.",
+             "Held-out MuJoCo evaluation (standard set) against the baselines."),
+            ("mujoco_hard", "Harder held-out set (`scripts/evaluate.py --hard`): goals 4–10 m away (training used 1.5–6 m), "
+                            "0.55 m start / goal clearance; same buildings, different episodes (`results/eval_mujoco/*_hard.json`).",
+             "Harder held-out set (goals 4–10 m).")):
+        mj = S.get(slot, {}).get("table", {})
+        if not mj:
+            if slot == "mujoco":
+                rep.p("[MuJoCo evaluation not run yet.]", italic=True)
+            continue
+        suf = "_hard" if slot == "mujoco_hard" else ""
+        order = [k + suf for k in ("random", "planner", "dreamer_main_s0", "dreamer_main_s1", "dreamer_main_s2",
+                                   "dreamer_safety_main_s0", "dreamer2d_main_s0")]
         ks = [k for k in order if k in mj] + [k for k in mj if k not in order]
-        rep.table(["Policy", "episodes", "success", "collision", "SPL", "time to goal (s)", "safety interventions / ep"],
+        rep.table(["Policy", "episodes", "success", "collision", "SPL", "time to goal (s)", "interventions / ep",
+                   "median shortest path (m)"],
                   [[k, mj[k]["episodes"], f(mj[k]["success_rate"], pct=True), f(mj[k]["collision_rate"], pct=True),
-                    f(mj[k]["spl"]), f(mj[k]["time_to_goal_s"], 1), f(mj[k].get("interventions_per_episode"), 1)]
-                   for k in ks],
-                  caption="Held-out MuJoCo evaluation (csi_office, csi_apartment, csi_warehouse; `results/eval_mujoco/`). "
-                          "dreamer2d = the same episodes in the 2-D twin.")
-        rep.figure(Q1 / S["mujoco"]["plot"], "Held-out MuJoCo evaluation against the baselines.")
-    else:
-        rep.p("[MuJoCo evaluation not run yet.]", italic=True)
+                    f(mj[k]["spl"]), f(mj[k]["time_to_goal_s"], 1), f(mj[k].get("interventions_per_episode"), 1),
+                    f(mj[k].get("shortest_m_median"), 2)] for k in ks], caption=cap, font=8)
+        rep.figure(Q1 / S[slot]["plot"], figcap)
     rep.p(text(D, "results"))
 
     rep.h1("6. Ablations")

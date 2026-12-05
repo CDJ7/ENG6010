@@ -73,7 +73,8 @@ def mission(a):
     import torch
     from scripts.evaluate import episode_seed
     torch.manual_seed(episode_seed(a.seed, a.env, a.episode))      # same random stream as scripts/evaluate.py
-    world, start, yaw, goal, shortest = episode_world(a.env, a.episode)
+    from scripts.evaluate import hard_or_normal
+    world, start, yaw, goal, shortest = hard_or_normal(a.env, a.episode, a.hard)
     scene = MujocoNavScene(a.env, world.prims, start, yaw, goal)
     frames, traj = FrameStore(), []
     label = {"dreamer": "DreamerV3 actor", "planner": "Phase 2 planner + safety", "random": "random actions"}[a.policy]
@@ -120,7 +121,7 @@ def mission(a):
         f = frames[-1].copy()
         put_text(f, [f"{outcome}: {res['time_s']} s, path {res['path_m']} m"], (8, 460), 0.7, (255, 255, 0))
         frames.append(f)
-    name = a.name or f"q1_mission_{a.policy}{'_safety' if a.safety else ''}_{a.env}_ep{a.episode}"
+    name = a.name or f"q1_mission_{a.policy}{'_safety' if a.safety else ''}_{a.env}{'_hard' if a.hard else ''}_ep{a.episode}"
     write_mp4(frames, MEDIA / f"{name}.mp4")
     write_gif(frames, MEDIA / f"{name}.gif", every=3, width=560)
     write_json(MEDIA / f"{name}.json", {"result": res, "env": a.env, "episode": a.episode, "policy": a.policy,
@@ -202,6 +203,7 @@ def main():
     m.add_argument("--env", default="csi_office")
     m.add_argument("--episode", type=int, default=0)
     m.add_argument("--max-steps", type=int, default=600)
+    m.add_argument("--hard", action="store_true", help="episode from the harder set (scripts/evaluate.py --hard)")
     m.add_argument("--name")
     m.add_argument("--seed", type=int, default=0)
     p = sub.add_parser("progress")

@@ -88,3 +88,5 @@ episode,env_steps,return,success,collision,length,world
 86,18229,-9.8479,0,1,61,room
 87,18461,10.7299,1,0,232,room
 88,18786,11.2149,1,0,325,room
+89,19178,10.8492,1,0,392,room
+90,19181,-10.015,0,1,3,house

@@ -7,7 +7,8 @@
 
 Episodes: for each held-out building (csi_office, csi_apartment, csi_warehouse) `--per-env` episodes with seeds
 0.., each with 2-5 random boxes / cylinders, a random start pose and a goal 2-6 m away (geodesic). Identical for
-every policy. The robot runs through RealGo2Session(SimLink(sim)) at 10 Hz, 60 s limit.
+every policy. --hard: a second set with goals 4-10 m away and 0.55 m start / goal clearance (beyond the 1.5-6 m
+training distances). The robot runs through RealGo2Session(SimLink(sim)) at 10 Hz, 60 s limit.
 
 Policies:
   random     uniform actions in [-1, 1]^3 (same action mapping)
@@ -51,6 +52,14 @@ def episode_seed(seed, env_id, i):
     names = list(HELDOUT_ENVS)
     k = names.index(env_id) if env_id in names else 99
     return int(seed) * 1_000_003 + k * 1000 + int(i)
+
+
+HARD = dict(dist=(4.0, 10.0), min_clear=0.55)
+
+
+def hard_or_normal(env_id, i, hard=False):
+    """The standard held-out episode i, or (hard) the i-th episode of the harder set (seed 1000 + i)."""
+    return episode_world(env_id, 1000 + i, **HARD) if hard else episode_world(env_id, i)
 
 
 def episodes(per_env, envs=HELDOUT_ENVS):
@@ -129,10 +138,13 @@ def main():
     ap.add_argument("--max-steps", type=int, default=600)
     ap.add_argument("--seed", type=int, default=0, help="policy sampling seed (episodes are fixed)")
     ap.add_argument("--tag", default=None)
+    ap.add_argument("--hard", action="store_true",
+                    help="harder held-out set: goals 4-10 m away (geodesic; training used 1.5-6 m), start / goal "
+                         "clearance 0.55 m instead of 0.75 m (so narrower passages), episode seeds 1000+")
     a = ap.parse_args()
     seed_all(a.seed)
     tag = a.tag or (a.policy + ("_safety" if a.safety else "") +
-                    (f"_{Path(a.ckpt).parent.name}" if a.ckpt else ""))
+                    (f"_{Path(a.ckpt).parent.name}" if a.ckpt else "") + ("_hard" if a.hard else ""))
     OUT.mkdir(parents=True, exist_ok=True)
     rows = []
     log = CsvLog(OUT / f"{tag}.csv")
@@ -141,7 +153,7 @@ def main():
     t0 = time.time()
     for env_id, i in episodes(a.per_env):
         torch.manual_seed(episode_seed(a.seed, env_id, i))
-        world, start, yaw, goal, shortest = episode_world(env_id, i)
+        world, start, yaw, goal, shortest = hard_or_normal(env_id, i, a.hard)
         if a.policy == "dreamer2d":
             from envs.go2_nav_2d import Go2Nav2D, NavConfig
             from scripts.rollout import AgentPolicy, run_episode

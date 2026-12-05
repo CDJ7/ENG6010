@@ -317,39 +317,51 @@ def horizon(S):
 
 # ======================================================================================== MuJoCo eval
 def mujoco(S):
+    """Standard held-out set -> S["mujoco"]; the harder set (evaluate.py --hard, files *_hard.json) -> S["mujoco_hard"]."""
     D = RESULTS / "eval_mujoco"
     if not D.exists():
         return
-    order = ["random", "planner", "dreamer_main_s0", "dreamer_main_s1", "dreamer_main_s2",
-             "dreamer_safety_main_s0", "dreamer2d_main_s0"]
-    tab = {}
-    for f in sorted(D.glob("*.json")):
-        z = json.loads(f.read_text())["summary"]
-        tab[f.stem] = {k: z[k] for k in ("episodes", "success_rate", "collision_rate", "spl", "time_to_goal_s",
-                                         "path_over_shortest", "interventions_per_episode", "per_env", "timeout_rate")}
-    S["mujoco"] = {"table": tab}
-    ks = [k for k in order if k in tab] + [k for k in tab if k not in order]
-    if not ks:
-        return
-    fig, ax = plt.subplots(1, 3, figsize=(13, 3.4))
-    x = np.arange(len(ks))
-    nice = {"random": "random", "planner": "Phase 2 planner\n+ safety", "dreamer2d_main_s0": "DreamerV3 s0\n(2-D twin)",
-            "dreamer_safety_main_s0": "DreamerV3 s0\n+ safety layer"}
-    lab = [nice.get(k, k.replace("dreamer_main_", "DreamerV3 ")) for k in ks]
-    cl = ["#a0aec0" if "random" in k else "#2f855a" if "planner" in k else "#805ad5" if "safety" in k else
-          "#d69e2e" if "2d" in k else "#2b6cb0" for k in ks]
-    for a, k, t in zip(ax, ("success_rate", "collision_rate", "spl"), ("success rate", "collision rate", "SPL")):
-        a.bar(x, [tab[q][k] for q in ks], color=cl)
-        a.set_xticks(x, lab, fontsize=7)
-        a.set(ylim=(0, 1), title=t + " (held-out MuJoCo scenes)")
-    S["mujoco"]["plot"] = save(fig, "q1_mujoco_eval")
-    ms = [k for k in ("dreamer_main_s0", "dreamer_main_s1", "dreamer_main_s2") if k in tab]
-    if ms:
-        S["mujoco"]["dreamer_mean_success"] = float(np.mean([tab[k]["success_rate"] for k in ms]))
-        S["mujoco"]["dreamer_seeds"] = len(ms)
-    if "dreamer2d_main_s0" in tab and "dreamer_main_s0" in tab:
-        S["mujoco"]["sim_gap_success"] = {"twin_2d": tab["dreamer2d_main_s0"]["success_rate"],
-                                          "mujoco": tab["dreamer_main_s0"]["success_rate"]}
+    for suffix, slot, title in (("", "mujoco", "held-out MuJoCo, goals 2-6 m"),
+                                ("_hard", "mujoco_hard", "held-out MuJoCo, goals 4-10 m")):
+        order = [k + suffix for k in ("random", "planner", "dreamer_main_s0", "dreamer_main_s1", "dreamer_main_s2",
+                                      "dreamer_safety_main_s0", "dreamer2d_main_s0")]
+        tab = {}
+        for f in sorted(D.glob("*.json")):
+            if f.stem.endswith("_hard") != bool(suffix):
+                continue
+            z = json.loads(f.read_text())["summary"]
+            tab[f.stem] = {k: z[k] for k in ("episodes", "success_rate", "collision_rate", "spl", "time_to_goal_s",
+                                             "path_over_shortest", "interventions_per_episode", "per_env",
+                                             "timeout_rate")}
+            ep = json.loads(f.read_text())["episodes"]
+            sh = [e["shortest_m"] for e in ep]
+            tab[f.stem]["shortest_m_median"] = float(np.median(sh))
+            tab[f.stem]["shortest_m_range"] = [float(min(sh)), float(max(sh))]
+        if not tab:
+            continue
+        S[slot] = {"table": tab}
+        ks = [k for k in order if k in tab] + [k for k in tab if k not in order]
+        fig, ax = plt.subplots(1, 3, figsize=(13, 3.4))
+        x = np.arange(len(ks))
+        nice = {"random": "random", "planner": "Phase 2 planner\n+ safety", "dreamer2d_main_s0": "DreamerV3 s0\n(2-D twin)",
+                "dreamer_safety_main_s0": "DreamerV3 s0\n+ safety layer"}
+        lab = [nice.get(k[:len(k) - len(suffix)] if suffix else k,
+                        (k[:len(k) - len(suffix)] if suffix else k).replace("dreamer_main_", "DreamerV3 ")) for k in ks]
+        cl = ["#a0aec0" if "random" in k else "#2f855a" if "planner" in k else "#805ad5" if "safety" in k else
+              "#d69e2e" if "2d" in k else "#2b6cb0" for k in ks]
+        for a, k, t in zip(ax, ("success_rate", "collision_rate", "spl"), ("success rate", "collision rate", "SPL")):
+            a.bar(x, [tab[q][k] for q in ks], color=cl)
+            a.set_xticks(x, lab, fontsize=7)
+            a.set(ylim=(0, 1), title=f"{t} ({title})")
+            a.title.set_fontsize(9)
+        S[slot]["plot"] = save(fig, f"q1_mujoco_eval{suffix}")
+        ms = [k + suffix for k in ("dreamer_main_s0", "dreamer_main_s1", "dreamer_main_s2") if k + suffix in tab]
+        if ms:
+            S[slot]["dreamer_mean_success"] = float(np.mean([tab[k]["success_rate"] for k in ms]))
+            S[slot]["dreamer_seeds"] = len(ms)
+        if "dreamer2d_main_s0" + suffix in tab and "dreamer_main_s0" + suffix in tab:
+            S[slot]["sim_gap_success"] = {"twin_2d": tab["dreamer2d_main_s0" + suffix]["success_rate"],
+                                          "mujoco": tab["dreamer_main_s0" + suffix]["success_rate"]}
 
 
 def real_openloop(S):
