@@ -1,0 +1,7 @@
+{
+  "env_steps": 25000,
+  "updates": 12500,
+  "episodes": 153,
+  "wall_s": 3448.9,
+  "replay_steps": 30226
+}
