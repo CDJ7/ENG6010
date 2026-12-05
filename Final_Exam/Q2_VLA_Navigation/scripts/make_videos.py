@@ -76,63 +76,71 @@ def topdown(scene, objects, target, poses, k, size=480):
 
 def compose(frames, poses, scene, objects, target, lines_fn):
     import cv2
-    out = []
     for k, f in enumerate(frames):
         cam = cv2.resize(f, (640, 480), interpolation=cv2.INTER_LINEAR)
         put_text(cam, lines_fn(k), (8, 22), 0.55)
-        out.append(np.hstack([cam, topdown(scene, objects, target, poses, k)]))
-    return out
+        yield np.hstack([cam, topdown(scene, objects, target, poses, k)])
 
 
 def title_card(text_lines, n=15):
     img = np.zeros((480, 1120, 3), np.uint8)
     put_text(img, text_lines, (40, 200), 0.8)
-    return [img] * n
+    for _ in range(n):
+        yield img
+
+
+def _reader(path):
+    import imageio.v2 as imageio
+    r = imageio.get_reader(str(path))
+    try:
+        for f in r:
+            yield f
+    finally:
+        r.close()
 
 
 def expert(a):
-    import imageio.v2 as imageio
-    clips = []
     for i in a.episodes:
         d = Q2 / "training_data" / "raw_sim" / a.split / f"ep_{i:04d}"
         m = json.loads((d / "meta.json").read_text())
         z = np.load(d / "data.npz")
-        fr = imageio.mimread(d / "frames.mp4", memtest=False)
         objs = [Obj(**o) for o in m["objects"]]
-        e = m["expert"]
-        clips += title_card([f"Expert demonstration ({m['scene']})", f"'{m['instruction']}'"])
-        clips += compose(fr, z["pose"], m["scene"], objs, m["target"],
-                         lambda k: [f"'{m['instruction']}'", f"t = {k / 10:4.1f} s   expert (knows the target position)"])
-        clips += [clips[-1]] * 10
-        print(i, m["instruction"], "success" if e["success"] else "failure")
-    return clips
+        yield from title_card([f"Expert demonstration ({m['scene']})", f"'{m['instruction']}'"])
+        last = None
+        for last in compose(_reader(d / "frames.mp4"), z["pose"], m["scene"], objs, m["target"],
+                            lambda k, m=m: [f"'{m['instruction']}'", f"t = {k / 10:4.1f} s   expert (knows the target position)"]):
+            yield last
+        for _ in range(10):
+            yield last
+        print(i, m["instruction"], "success" if m["expert"]["success"] else "failure", flush=True)
 
 
 def evaluation(a):
-    import imageio.v2 as imageio
     vd = Q2 / "results" / "videos" / a.tag
-    clips = []
+    n = 0
     for v in sorted(vd.glob(f"{a.split}_ep*.mp4")):
         z = np.load(v.with_suffix(".npz"))
         spec, r = json.loads(str(z["spec"])), json.loads(str(z["result"]))
         if a.only_failures and r["success"]:
             continue
         task = str(z["task"])
-        fr = imageio.mimread(v, memtest=False)
         objs = [Obj(**o) for o in spec["objects"]]
         verdict = "SUCCESS" if r["success"] else ("WRONG OBJECT" if r["wrong_object"] else
                                                   ("COLLISION" if r["collision"] else "FAILURE"))
-        clips += title_card([f"SmolVLA ({a.tag}), {spec['scene']}", f"instruction: '{task}'" if task else "blank instruction",
-                             f"target: {objs[spec['target']].name}"])
-        clips += compose(fr, z["pose"], spec["scene"], objs, spec["target"],
-                         lambda k: [f"t = {k / 10:4.1f} s   SmolVLA"])
-        end = clips[-1].copy()
+        yield from title_card([f"SmolVLA ({a.tag}), {spec['scene']}", f"instruction: '{task}'" if task else "blank instruction",
+                               f"target: {objs[spec['target']].name}"])
+        last = None
+        for last in compose(_reader(v), z["pose"], spec["scene"], objs, spec["target"],
+                            lambda k: [f"t = {k / 10:4.1f} s   SmolVLA"]):
+            yield last
+        end = last.copy()
         put_text(end, [f"{verdict}: {r['target_edge_m']:.2f} m from the target's edge"], (8, 450), 0.7)
-        clips += [end] * 15
-        print(v.name, verdict)
-        if a.max_clips and sum(1 for c in clips if c is end) >= a.max_clips:
+        for _ in range(15):
+            yield end
+        print(v.name, verdict, flush=True)
+        n += 1
+        if a.max_clips and n >= a.max_clips:
             break
-    return clips
 
 
 def main():
@@ -151,13 +159,21 @@ def main():
     for p in (e, v):
         p.add_argument("--seed", type=int, default=0, help="unused (deterministic)")
     a = ap.parse_args()
-    clips = expert(a) if a.cmd == "expert" else evaluation(a)
-    if not clips:
-        raise SystemExit("no clips")
+    import cv2
+    gif, count = [], [0]
+
+    def stream():
+        for f in (expert(a) if a.cmd == "expert" else evaluation(a)):
+            if count[0] % 3 == 0 and len(gif) < 120:                # small GIF preview, frames kept downscaled
+                gif.append(cv2.resize(f, (560, 240), interpolation=cv2.INTER_AREA))
+            count[0] += 1
+            yield f
     MEDIA.mkdir(exist_ok=True)
-    write_mp4(clips, MEDIA / f"{a.name}.mp4", fps=10)
-    write_gif(clips[:300], MEDIA / f"{a.name}.gif", fps=10, every=3, width=560)
-    print("wrote", MEDIA / f"{a.name}.mp4", len(clips), "frames")
+    write_mp4(stream(), MEDIA / f"{a.name}.mp4", fps=10)            # streamed: never holds the whole video
+    if not count[0]:
+        raise SystemExit("no clips")
+    write_gif(gif, MEDIA / f"{a.name}.gif", fps=10, every=1, width=560)
+    print("wrote", MEDIA / f"{a.name}.mp4", count[0], "frames")
 
 
 if __name__ == "__main__":

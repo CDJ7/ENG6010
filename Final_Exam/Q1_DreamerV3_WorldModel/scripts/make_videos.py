@@ -22,7 +22,7 @@ cap_threads()
 import cv2  # noqa: E402
 import numpy as np  # noqa: E402
 
-from common.video import put_text, write_gif, write_mp4  # noqa: E402
+from common.video import FrameStore, put_text, write_gif, write_mp4  # noqa: E402
 
 MEDIA = Q1 / "media"
 
@@ -75,7 +75,7 @@ def mission(a):
     torch.manual_seed(episode_seed(a.seed, a.env, a.episode))      # same random stream as scripts/evaluate.py
     world, start, yaw, goal, shortest = episode_world(a.env, a.episode)
     scene = MujocoNavScene(a.env, world.prims, start, yaw, goal)
-    frames, traj = [], []
+    frames, traj = FrameStore(), []
     label = {"dreamer": "DreamerV3 actor", "planner": "Phase 2 planner + safety", "random": "random actions"}[a.policy]
     if a.safety:
         label += " + safety layer"
@@ -128,6 +128,13 @@ def mission(a):
     print(name, res)
 
 
+def list_store(it):
+    st = FrameStore()
+    for f in it:
+        st.append(f)
+    return st
+
+
 def progress(a):
     """Early vs final checkpoints of one run in the same 2-D twin episodes, side by side."""
     import torch
@@ -143,7 +150,7 @@ def progress(a):
         ag = Agent(AgentConfig(**ck["cfg"]))
         ag.load_state_dict(ck["state"])
         agents.append((ck["env_steps"], ag))
-    frames = []
+    frames = FrameStore()
     results = []
     for e in range(a.episodes):
         seed = EVAL2D_SEED + a.first + e
@@ -175,8 +182,9 @@ def progress(a):
                 panels.append(fit(img, 360))
             frames.append(np.hstack(panels))
     name = a.name or f"q1_training_progress_{run.name}"
-    w = max(f.shape[1] for f in frames)
-    frames = [np.pad(f, ((0, 0), (0, w - f.shape[1]), (0, 0)), constant_values=255) for f in frames]
+    w = max(frames[k].shape[1] for k in range(len(frames)))
+    frames = (np.pad(f, ((0, 0), (0, w - f.shape[1]), (0, 0)), constant_values=255) for f in frames)
+    frames = list_store(frames)
     write_mp4(frames, MEDIA / f"{name}.mp4", fps=15)
     write_gif(frames, MEDIA / f"{name}.gif", fps=15, every=2, width=720)
     write_json(MEDIA / f"{name}.json", {"run": str(run), "checkpoints": [str(p.name) for p in picks],
