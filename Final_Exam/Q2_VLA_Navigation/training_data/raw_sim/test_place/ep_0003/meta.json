@@ -1,0 +1,72 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 100003,
+ "objects": [
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 2.625,
+   "y": 3.375,
+   "yaw": 0.9904809103213781,
+   "size": 1.064251335517326
+  },
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 2.125,
+   "y": 1.525,
+   "yaw": 1.5976790063782174,
+   "size": 0.94613196788579
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 4.4750000000000005,
+   "y": 0.9750000000000001,
+   "yaw": -0.3283750478457015,
+   "size": 0.9954686090935155
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 3.8750000000000004,
+   "y": 2.075,
+   "yaw": -3.103605906822122,
+   "size": 0.931222579502381
+  }
+ ],
+ "target": 3,
+ "start": [
+  1.125,
+  1.025,
+  2.8632800441295823
+ ],
+ "instruction": "turn around and stop at the black chair",
+ "split": "test_place",
+ "behind": true,
+ "index": 3,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "success_nearest": true,
+  "target_edge_m": 0.609,
+  "target_bearing_deg": 7.1,
+  "facing_object": "black chair",
+  "nearest_object": "black chair",
+  "nearest_edge_m": 0.609,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 162,
+  "stop_point": [
+   3.029,
+   1.848
+  ]
+ },
+ "frames": 162,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 22.2
+}
