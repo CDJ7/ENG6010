@@ -1,0 +1,61 @@
+{
+ "scene": "csi_apartment",
+ "seed": 100,
+ "objects": [
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 3.625,
+   "y": 5.375000000000001,
+   "yaw": 0.4722349410282627,
+   "size": 1.0498805761766261
+  },
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 4.175000000000001,
+   "y": 2.375,
+   "yaw": 1.0228523676587358,
+   "size": 0.9383594693096475
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 1.675,
+   "y": 2.9750000000000005,
+   "yaw": 1.0753373876094487,
+   "size": 0.9660664142711531
+  }
+ ],
+ "target": 2,
+ "start": [
+  7.4750000000000005,
+  3.875,
+  -0.3912441263688726
+ ],
+ "instruction": "find the black chair",
+ "split": "train",
+ "behind": true,
+ "index": 100,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.598,
+  "nearest_object": "black chair",
+  "nearest_edge_m": 0.598,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 284,
+  "stop_point": [
+   2.533,
+   2.745
+  ]
+ },
+ "frames": 284,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 37.2
+}

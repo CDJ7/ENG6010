@@ -22,3 +22,6 @@ episode,env_steps,return,success,collision,length,world
 20,1985,-8.8529,0,1,92,house
 21,2003,-10.235,0,1,18,house
 22,2057,-9.2008,0,1,54,house
+23,2123,11.0564,1,0,66,room
+24,2289,-8.08,0,1,166,room
+25,2538,-11.9142,0,1,249,room

@@ -1,0 +1,77 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 101,
+ "objects": [
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 4.1850000000000005,
+   "y": 1.435,
+   "yaw": 1.9194871487700524,
+   "size": 1.036179246256169
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 7.135000000000001,
+   "y": 0.385,
+   "yaw": -2.794742892754302,
+   "size": 0.9500818400659401
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 1.4849999999999999,
+   "y": 3.3850000000000002,
+   "yaw": 1.999023143388274,
+   "size": 1.0334650852471738
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 0.885,
+   "y": 2.085,
+   "yaw": -2.9480361736429357,
+   "size": 1.0789596406165596
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 5.085,
+   "y": 2.335,
+   "yaw": -0.6892135438324849,
+   "size": 0.9709358074429807
+  }
+ ],
+ "target": 0,
+ "start": [
+  7.1850000000000005,
+  2.335,
+  2.9521200132901857
+ ],
+ "instruction": "find the blue chair",
+ "split": "train",
+ "behind": false,
+ "index": 101,
+ "expert": {
+  "success": false,
+  "wrong_object": true,
+  "target_edge_m": 0.598,
+  "nearest_object": "green trash can",
+  "nearest_edge_m": 0.49,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 121,
+  "stop_point": [
+   5.067,
+   1.671
+  ]
+ },
+ "frames": 121,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 25.2
+}
