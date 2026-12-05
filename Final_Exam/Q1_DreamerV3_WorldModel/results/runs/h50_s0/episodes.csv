@@ -108,3 +108,4 @@ episode,env_steps,return,success,collision,length,world
 106,12299,-10.0022,0,1,17,corridor
 107,12341,10.99,1,0,42,house
 108,12444,12.2678,1,0,103,corridor
+109,12488,10.9821,1,0,44,house
