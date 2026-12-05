@@ -9,3 +9,6 @@ __pycache__/
 **/scratch/
 **/outputs/
 *.log
+# pilot runs are not part of the results
+**/results/runs/pilot_*/
+**/results/runs/_logs/

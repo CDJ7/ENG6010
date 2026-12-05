@@ -186,9 +186,10 @@ class MujocoNavScene:
         self.session.close() if hasattr(self.session, "link") else self.sim.close()
 
 
-def episode_world(env_id, seed, n_prims=(2, 6), dist=(2.0, 6.0)):
+def episode_world(env_id, seed, n_prims=(2, 6), dist=(2.0, 6.0), min_clear=0.75):
     """Held-out evaluation episode: (World, start_xy, yaw, goal_xy, shortest m). Deterministic in (env_id, seed).
-    The base map is rasterised from the empty MuJoCo scene (cached in training_data/floor_maps/)."""
+    Start and goal are in open space (>= 0.75 m from any obstacle), so every policy can stop within 0.35 m
+    without the safety layer holding it back. The base map is rasterised from the empty MuJoCo scene (cached in training_data/floor_maps/)."""
     from .world import MAP_DIR, draw_prims, random_prims
     blocked0, origin = load_or_build_map(env_id)
     rng = np.random.default_rng(seed)
@@ -197,7 +198,7 @@ def episode_world(env_id, seed, n_prims=(2, 6), dist=(2.0, 6.0)):
     for _ in range(50):
         prims = random_prims(rng, int(rng.integers(*n_prims)), free_xy, box=(0.25, 0.8), cyl=(0.12, 0.35))
         w = World(draw_prims(blocked0.copy(), origin, prims), origin, "heldout", env_id, prims)
-        sg = sample_start_goal(w, rng, dist)
+        sg = sample_start_goal(w, rng, dist, min_clear=min_clear)
         if sg is not None:
             return w, sg[0], sg[1], sg[2], sg[4]
     raise RuntimeError(f"no episode for {env_id} seed {seed}")

@@ -15,7 +15,8 @@ Writes results/runs/<name>_s<seed>/:
     grads.csv            per-update gradient norms (world model, actor, critic) and losses (Q1.2 ablation)
     episodes.csv         every training episode: return, success, collision, length
     final.pt             agent weights (no optimiser), small enough for git
-    ckpt_full/latest.pt  weights + optimisers for --resume (gitignored); episodes/ (gitignored) replay episodes
+    ckpt_full/latest.pt  weights + optimisers for --resume (gitignored); episodes/ (gitignored) replay episodes;
+                         snap_<steps>.pt weights at every evaluation (training-progress videos)
 """
 from __future__ import annotations
 
@@ -113,6 +114,8 @@ def main():
         row = {"env_steps": state["env_steps"], "updates": agent.updates, "wall_s": round(time.time() - t_start, 1),
                **{k: round(v, 4) for k, v in e.items()}}
         ev_log.write(row)
+        torch.save({"cfg": agent.cfg.to_dict(), "state": agent.state_dict(), "updates": agent.updates,
+                    "env_steps": state["env_steps"]}, run / "ckpt_full" / f"snap_{state['env_steps']:06d}.pt")
         print(f"[{run.name}] eval {row}", flush=True)
 
     def save_ckpt():

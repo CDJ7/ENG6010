@@ -93,6 +93,7 @@ class EpisodeRecorder:
             ep["map_shape"] = np.asarray(self.world.blocked.shape, np.int32)
             ep["map_origin"] = np.asarray(self.world.origin, np.float32)
             ep["map_res"] = np.float32(self.world.res)
+            ep["meta_world"] = np.asarray(self.world.kind + (f":{self.world.base}" if self.world.base else ""))
         for k, v in self.meta.items():
             ep[f"meta_{k}"] = np.asarray(v)
         return ep

@@ -31,7 +31,8 @@ def run_episode(env, act_fn, reset_kw=None, record=True, meta=None):
     succ = bool(info["arrived"])
     summ = {"return": ret, "success": succ, "collision": bool(info["collided"]), "steps": info["t"],
             "time_s": info["t"] * env.cfg.dt, "path_m": info["path_m"], "shortest_m": info["shortest"],
-            "spl": (info["shortest"] / max(info["path_m"], info["shortest"])) if succ else 0.0,
+            "spl": (max(info["shortest"] - env.cfg.arrive_m, 0.05) /
+                    max(info["path_m"], info["shortest"] - env.cfg.arrive_m, 0.05)) if succ else 0.0,
             "world": info["world"]}
     return (rec.finish() if rec is not None else None), summ
 

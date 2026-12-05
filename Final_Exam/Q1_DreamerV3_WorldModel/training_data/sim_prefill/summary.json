@@ -1,8 +1,8 @@
 {
   "episodes": 49,
-  "steps": 5234,
-  "successes": 0,
-  "collisions": 49,
+  "steps": 5073,
+  "successes": 1,
+  "collisions": 46,
   "seed": 0,
   "args": {
     "steps": 5000,

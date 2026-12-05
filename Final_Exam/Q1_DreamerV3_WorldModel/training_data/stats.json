@@ -1,0 +1,37 @@
+{
+  "sim_prefill": {
+    "episodes": 49,
+    "steps": 5234,
+    "minutes": 8.7,
+    "length_mean": 106.8,
+    "length_min": 2,
+    "length_max": 326,
+    "successes": 0,
+    "collisions": 49,
+    "time_limits": 0,
+    "reward_min": -10.055,
+    "reward_max": 0.066,
+    "reward_mean": -0.1029,
+    "dense_reward_abs_median": 0.005,
+    "action_mean": [
+      0.0,
+      -0.00800000037997961,
+      -0.0
+    ],
+    "action_std": [
+      0.5789999961853027,
+      0.5799999833106995,
+      0.574999988079071
+    ],
+    "size_mb": 1.0
+  },
+  "sim_replay": {
+    "episodes": 0,
+    "steps": 0
+  },
+  "real_teleop": {
+    "episodes": 0,
+    "steps": 0
+  },
+  "replay_run": "(none yet)"
+}

@@ -165,11 +165,11 @@ def random_world(rng, mix=(0.45, 0.25, 0.30)):
     return room_world(rng) if k == 0 else corridor_world(rng)
 
 
-def sample_start_goal(world, rng, dist=(1.5, 6.0), tries=60):
+def sample_start_goal(world, rng, dist=(1.5, 6.0), tries=60, min_clear=BODY[0] / 2 + 0.05):
     """(start_xy, start_yaw, goal_xy, geodesic field, shortest path length) or None.
-    Start and goal need room to turn on the spot (clearance >= half length + 5 cm)."""
+    Start and goal need room to turn on the spot (clearance >= min_clear, default half length + 5 cm)."""
     clear = world.clearance()
-    ok = clear >= BODY[0] / 2 + 0.05
+    ok = clear >= min_clear
     lab, n = ndimage.label(ok)
     if n == 0:
         return None
