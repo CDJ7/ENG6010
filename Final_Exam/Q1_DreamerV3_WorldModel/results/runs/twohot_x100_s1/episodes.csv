@@ -138,3 +138,4 @@ episode,env_steps,return,success,collision,length,world
 136,13956,-9.9014,0,1,21,house
 137,14025,10.7671,1,0,69,room
 138,14100,11.7685,1,0,75,room
+139,14169,11.4535,1,0,69,room
