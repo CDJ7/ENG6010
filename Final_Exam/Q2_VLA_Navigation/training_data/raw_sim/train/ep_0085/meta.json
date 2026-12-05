@@ -1,0 +1,77 @@
+{
+ "scene": "csi_apartment",
+ "seed": 85,
+ "objects": [
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 8.525,
+   "y": 1.675,
+   "yaw": -2.3435330261780516,
+   "size": 1.0206681808368676
+  },
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 1.7249999999999999,
+   "y": 2.875,
+   "yaw": 0.28010592036938853,
+   "size": 1.0159819277602644
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 8.525,
+   "y": 3.9250000000000007,
+   "yaw": 1.28295020909378,
+   "size": 0.9796665734886175
+  },
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 3.7250000000000005,
+   "y": 1.7249999999999999,
+   "yaw": 2.661347066916229,
+   "size": 1.0755412295065108
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 3.2250000000000005,
+   "y": 3.325,
+   "yaw": 0.4622012607083734,
+   "size": 1.0315196256378465
+  }
+ ],
+ "target": 4,
+ "start": [
+  0.7250000000000001,
+  1.325,
+  -0.40096158248928315
+ ],
+ "instruction": "move to the brown chair",
+ "split": "train",
+ "behind": false,
+ "index": 85,
+ "expert": {
+  "success": false,
+  "wrong_object": true,
+  "target_edge_m": 0.6,
+  "nearest_object": "blue box",
+  "nearest_edge_m": 0.542,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 137,
+  "stop_point": [
+   2.479,
+   2.802
+  ]
+ },
+ "frames": 137,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 17.0
+}

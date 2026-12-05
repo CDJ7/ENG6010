@@ -1,0 +1,61 @@
+{
+ "scene": "csi_apartment",
+ "seed": 97,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 4.375000000000001,
+   "y": 1.5250000000000001,
+   "yaw": 1.5493134166226339,
+   "size": 0.9066638540568417
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 2.875,
+   "y": 2.4750000000000005,
+   "yaw": -2.0795610654503056,
+   "size": 0.9816918028053659
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 3.125,
+   "y": 5.275,
+   "yaw": -0.9421391296353856,
+   "size": 1.0374084889878112
+  }
+ ],
+ "target": 0,
+ "start": [
+  6.125000000000001,
+  5.575,
+  2.144898268038906
+ ],
+ "instruction": "turn around and stop at the green box",
+ "split": "train",
+ "behind": true,
+ "index": 97,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.631,
+  "nearest_object": "green box",
+  "nearest_edge_m": 0.631,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 234,
+  "stop_point": [
+   5.005,
+   2.053
+  ]
+ },
+ "frames": 234,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 28.7
+}

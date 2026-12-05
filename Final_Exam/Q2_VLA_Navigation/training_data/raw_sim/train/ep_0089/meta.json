@@ -1,0 +1,77 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 89,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "blue",
+   "x": 0.7850000000000001,
+   "y": 0.935,
+   "yaw": -1.9570329629893557,
+   "size": 1.0231367165798528
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 1.0350000000000001,
+   "y": 3.635,
+   "yaw": 2.1382696363630362,
+   "size": 1.0444899704597703
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 5.035,
+   "y": 1.135,
+   "yaw": -1.7796133151697622,
+   "size": 1.0435439009606051
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 1.235,
+   "y": 2.435,
+   "yaw": 0.7245300635355822,
+   "size": 0.9447346447350523
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 6.735,
+   "y": 0.235,
+   "yaw": -0.07269611016362143,
+   "size": 1.098752481548258
+  }
+ ],
+ "target": 3,
+ "start": [
+  5.485,
+  2.285,
+  1.1683108428177285
+ ],
+ "instruction": "turn around and stop at the orange cone",
+ "split": "train",
+ "behind": true,
+ "index": 89,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.597,
+  "nearest_object": "orange cone",
+  "nearest_edge_m": 0.597,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 186,
+  "stop_point": [
+   1.963,
+   2.307
+  ]
+ },
+ "frames": 186,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 36.1
+}
