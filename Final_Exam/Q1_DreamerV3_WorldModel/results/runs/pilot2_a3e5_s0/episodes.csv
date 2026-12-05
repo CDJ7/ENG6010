@@ -1,0 +1,6 @@
+episode,env_steps,return,success,collision,length,world
+0,53,-9.9014,0,1,53,corridor
+1,89,-10.8043,0,1,36,house
+2,137,-9.5036,0,1,48,corridor
+3,179,-10.7307,0,1,42,house
+4,206,-10.13,0,1,27,corridor

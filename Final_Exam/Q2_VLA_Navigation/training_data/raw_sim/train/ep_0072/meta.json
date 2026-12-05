@@ -1,0 +1,69 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 72,
+ "objects": [
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 1.4249999999999998,
+   "y": 1.025,
+   "yaw": 1.7106002844908375,
+   "size": 1.0037370084241721
+  },
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 5.025,
+   "y": 2.375,
+   "yaw": -0.29680609325285046,
+   "size": 1.0017244730330586
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 3.8249999999999997,
+   "y": 2.825,
+   "yaw": -1.3111944673930425,
+   "size": 1.0907180994872365
+  },
+  {
+   "kind": "trash can",
+   "color": "grey",
+   "x": 4.525,
+   "y": 0.7250000000000001,
+   "yaw": 2.560847736694888,
+   "size": 0.9696527460241811
+  }
+ ],
+ "target": 2,
+ "start": [
+  0.8750000000000001,
+  1.875,
+  -2.0779003119769532
+ ],
+ "instruction": "turn around and go to the green trash can",
+ "split": "train",
+ "behind": true,
+ "index": 72,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.68,
+  "nearest_object": "green trash can",
+  "nearest_edge_m": 0.68,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 147,
+  "stop_point": [
+   3.196,
+   2.384
+  ]
+ },
+ "frames": 147,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 19.4
+}

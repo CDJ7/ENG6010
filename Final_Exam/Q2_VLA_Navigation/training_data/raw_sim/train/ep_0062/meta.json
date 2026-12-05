@@ -1,0 +1,69 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 62,
+ "objects": [
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 0.935,
+   "y": 1.4849999999999999,
+   "yaw": -1.7893323189797812,
+   "size": 0.961573084922279
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 4.585,
+   "y": 2.085,
+   "yaw": 2.0546516586420953,
+   "size": 0.9042319936920005
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 2.085,
+   "y": 2.4850000000000003,
+   "yaw": 2.20339581646083,
+   "size": 0.9644487504701845
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 1.335,
+   "y": 3.835,
+   "yaw": 0.8335522703212233,
+   "size": 0.986561158695926
+  }
+ ],
+ "target": 1,
+ "start": [
+  0.935,
+  2.335,
+  -2.982043723269399
+ ],
+ "instruction": "find the brown chair",
+ "split": "train",
+ "behind": true,
+ "index": 62,
+ "expert": {
+  "success": false,
+  "wrong_object": true,
+  "target_edge_m": 2.295,
+  "nearest_object": "blue chair",
+  "nearest_edge_m": 0.311,
+  "expert_reached": false,
+  "collision": false,
+  "steps": 172,
+  "stop_point": [
+   3.722,
+   2.009
+  ]
+ },
+ "frames": 172,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 39.0
+}

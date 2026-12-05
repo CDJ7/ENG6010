@@ -146,9 +146,11 @@ class Agent(nn.Module):
             for _ in range(horizon):
                 d = self.actor(feats[-1].detach())
                 a = d.rsample() if grad else d.sample()
-                a = a.clamp(-1, 1) if not grad else a
+                # The REINFORCE score must use the *unclipped* sample: log p of a sample clipped to +-1 pushes the
+                # mean toward the bounds whatever the advantage (this collapsed the actor to tanh-saturated corners
+                # in the first runs). The world model only ever saw actions in [-1, 1], so it gets the clipped one.
                 acts.append(a)
-                s = self.rssm.img_step(s, a)
+                s = self.rssm.img_step(s, a.clamp(-1, 1))
                 feats.append(self.rssm.feat(s))
             acts.append(torch.zeros_like(acts[-1]))
         return torch.stack(feats), torch.stack(acts)
@@ -245,6 +247,8 @@ class Agent(nn.Module):
 
         self.updates += 1
         m.update({"actor/loss": actor_loss.item(), "actor/entropy": ent.mean().item(),
+                  "actor/mean_abs": dist.mean.detach().abs().mean().item(), "actor/std": dist.std.detach().mean().item(),
+                  "actor/adv_abs": (adv.abs().mean().item() if not backprop else 0.0),
                   "critic/loss": critic_loss.item(), "ret/mean": ret.mean().item(),
                   "ret/scale": float(self.ret_scale.item()), "value/mean": value.mean().item(),
                   "imag/reward_mean": rew[1:].mean().item(), "time/update_s": time.time() - t0})

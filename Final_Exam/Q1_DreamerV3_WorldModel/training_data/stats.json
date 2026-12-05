@@ -1,25 +1,25 @@
 {
   "sim_prefill": {
     "episodes": 49,
-    "steps": 5234,
-    "minutes": 8.7,
-    "length_mean": 106.8,
-    "length_min": 2,
-    "length_max": 326,
-    "successes": 0,
-    "collisions": 49,
-    "time_limits": 0,
-    "reward_min": -10.055,
-    "reward_max": 0.066,
-    "reward_mean": -0.1029,
+    "steps": 5073,
+    "minutes": 8.5,
+    "length_mean": 103.5,
+    "length_min": 4,
+    "length_max": 401,
+    "successes": 1,
+    "collisions": 46,
+    "time_limits": 2,
+    "reward_min": -10.076,
+    "reward_max": 9.995,
+    "reward_mean": -0.0961,
     "dense_reward_abs_median": 0.005,
     "action_mean": [
-      0.0,
-      -0.00800000037997961,
-      -0.0
+      0.0010000000474974513,
+      -0.006000000052154064,
+      0.0010000000474974513
     ],
     "action_std": [
-      0.5789999961853027,
+      0.5799999833106995,
       0.5799999833106995,
       0.574999988079071
     ],

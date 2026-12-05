@@ -149,9 +149,10 @@ steps (resumable).
 | Imagination starts | all B × T = 1,024 | 256 random | 4× cheaper actor-critic update |
 | Env steps | 10⁵–10⁷ | 60k (main) / 25k (ablations) | compute budget, see section 6 |
 
-**Actor gradient choice.** A pilot compared REINFORCE (paper) with back-propagation through the learned dynamics
-(DreamerV1/V2 style) after 2,500 env steps: 2-D evaluation collision rate 0.50 vs 0.967 (30 episodes), and 715 s vs
-899 s of wall time for those steps (`results/runs/pilot_reinforce_s0/eval.csv`, `pilot_backprop_s0/eval.csv`). REINFORCE is used everywhere.
+**Actor gradient.** REINFORCE, as in the published DreamerV3. A first pilot comparing it with back-propagation through
+the learned dynamics was invalidated by a bug (imagined actions were clipped before the REINFORCE log-probability,
+which drove the actor's mean into saturation; details and the discarded runs in
+`results/invalid_actor_clip_bug/NOTE.md`). The fixed actor is checked in section 7.
 
 ## 6. Compute and runs
 

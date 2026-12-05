@@ -64,6 +64,8 @@ def parse():
     ap.add_argument("--deter", type=int, default=256)
     ap.add_argument("--imag-starts", type=int, default=256)
     ap.add_argument("--actor-grad", choices=["reinforce", "backprop"], default="reinforce")
+    ap.add_argument("--actor-lr", type=float, default=3e-5)
+    ap.add_argument("--critic-lr", type=float, default=3e-5)
     ap.add_argument("--vy-off", action="store_true", help="fix vy = 0")
     return ap.parse_args()
 
@@ -79,7 +81,7 @@ def main():
     epdir.mkdir(exist_ok=True)
     acfg = AgentConfig(latent=a.latent, use_deter=not a.no_deter, head_mode=a.head_mode, reward_scale=a.reward_scale,
                        horizon=a.horizon, units=a.units, deter=a.deter, imag_starts=a.imag_starts,
-                       actor_grad=a.actor_grad)
+                       actor_grad=a.actor_grad, actor_lr=a.actor_lr, critic_lr=a.critic_lr)
     ncfg = NavConfig(vy_enabled=not a.vy_off)
     latest = run / "ckpt_full" / "latest.pt"
     resume = a.resume and latest.exists()

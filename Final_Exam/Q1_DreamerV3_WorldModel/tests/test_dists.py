@@ -84,3 +84,20 @@ def test_bounded_normal_range():
     d = BoundedNormal(torch.randn(1000, 6) * 5)
     assert (d.mean.abs() <= 1).all()
     assert (d.std >= 0.1 - 1e-6).all() and (d.std <= 1.0 + 1e-6).all()
+
+
+def test_imagination_keeps_unclipped_actions_for_reinforce():
+    """Regression: the REINFORCE log-prob must see the raw sample (clipping it to +-1 biased the actor's mean
+    toward the bounds until tanh saturated). The dynamics still get the clipped action."""
+    import torch
+    from dreamer.agent import Agent, AgentConfig
+    from dreamer.rssm import State
+    torch.manual_seed(0)
+    ag = Agent(AgentConfig(units=32, deter=32, groups=4, classes=4, imag_starts=64))
+    N = 256
+    start = ag.rssm.initial(N) if hasattr(ag.rssm, "initial") else None
+    if start is None:
+        import pytest
+        pytest.skip("RSSM has no initial()")
+    feats, acts = ag.imagine(start, 5, grad=False)
+    assert acts[:-1].abs().max() > 1.0            # raw samples kept (std ~0.9 at init)

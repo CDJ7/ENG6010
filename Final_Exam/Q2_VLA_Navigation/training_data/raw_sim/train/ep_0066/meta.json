@@ -1,0 +1,61 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 66,
+ "objects": [
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 3.8249999999999997,
+   "y": 2.875,
+   "yaw": 2.19294951700473,
+   "size": 0.9205656532021479
+  },
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 4.925000000000001,
+   "y": 1.875,
+   "yaw": -0.39254274136368394,
+   "size": 0.9920089357461158
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 1.1750000000000003,
+   "y": 1.975,
+   "yaw": 1.833290175455753,
+   "size": 1.0059445808317222
+  }
+ ],
+ "target": 0,
+ "start": [
+  1.8250000000000002,
+  0.875,
+  1.4555793065877305
+ ],
+ "instruction": "walk to the green trash can",
+ "split": "train",
+ "behind": false,
+ "index": 66,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.646,
+  "nearest_object": "green trash can",
+  "nearest_edge_m": 0.646,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 110,
+  "stop_point": [
+   3.306,
+   2.356
+  ]
+ },
+ "frames": 110,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 15.7
+}
