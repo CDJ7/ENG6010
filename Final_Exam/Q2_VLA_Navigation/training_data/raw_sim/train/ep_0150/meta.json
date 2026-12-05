@@ -1,0 +1,61 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 150,
+ "objects": [
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 4.325000000000001,
+   "y": 2.6750000000000003,
+   "yaw": -2.466436500844304,
+   "size": 0.9617983373840665
+  },
+  {
+   "kind": "box",
+   "color": "green",
+   "x": 2.575,
+   "y": 2.575,
+   "yaw": -0.7698736677315599,
+   "size": 1.0589906636761917
+  },
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 2.4250000000000003,
+   "y": 0.9750000000000001,
+   "yaw": 0.5910762849656059,
+   "size": 1.022110127746938
+  }
+ ],
+ "target": 0,
+ "start": [
+  1.1750000000000003,
+  1.4249999999999998,
+  0.4956893325848797
+ ],
+ "instruction": "walk to the orange cone",
+ "split": "train",
+ "behind": false,
+ "index": 150,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.59,
+  "nearest_object": "orange cone",
+  "nearest_edge_m": 0.59,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 138,
+  "stop_point": [
+   3.594,
+   2.546
+  ]
+ },
+ "frames": 138,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 20.4
+}

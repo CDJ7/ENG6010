@@ -1,0 +1,61 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 144,
+ "objects": [
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 5.325000000000001,
+   "y": 2.775,
+   "yaw": -2.010847321202135,
+   "size": 1.068079909927641
+  },
+  {
+   "kind": "chair",
+   "color": "blue",
+   "x": 1.475,
+   "y": 1.8250000000000002,
+   "yaw": -2.171760461751016,
+   "size": 0.9368597953842359
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 3.275,
+   "y": 1.725,
+   "yaw": -2.102311204464552,
+   "size": 0.9131025392506711
+  }
+ ],
+ "target": 1,
+ "start": [
+  4.4750000000000005,
+  1.275,
+  0.9909102694549725
+ ],
+ "instruction": "move to the blue chair",
+ "split": "train",
+ "behind": true,
+ "index": 144,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.593,
+  "nearest_object": "blue chair",
+  "nearest_edge_m": 0.593,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 157,
+  "stop_point": [
+   2.323,
+   1.598
+  ]
+ },
+ "frames": 157,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 26.0
+}

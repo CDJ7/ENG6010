@@ -1,0 +1,77 @@
+{
+ "scene": "scenesmith_house_185",
+ "seed": 149,
+ "objects": [
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 1.7850000000000001,
+   "y": 2.1350000000000002,
+   "yaw": 2.625746025015717,
+   "size": 1.005711413690547
+  },
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 7.735,
+   "y": 4.1850000000000005,
+   "yaw": -1.8026715806707243,
+   "size": 1.0610630150850264
+  },
+  {
+   "kind": "chair",
+   "color": "brown",
+   "x": 0.9850000000000001,
+   "y": 3.1350000000000002,
+   "yaw": 1.503264805394597,
+   "size": 0.9216232071627531
+  },
+  {
+   "kind": "chair",
+   "color": "black",
+   "x": 5.135000000000001,
+   "y": 2.2350000000000003,
+   "yaw": 2.213212582540005,
+   "size": 0.9283602390298423
+  },
+  {
+   "kind": "trash can",
+   "color": "black",
+   "x": 0.7850000000000001,
+   "y": 1.335,
+   "yaw": 0.6004486502551067,
+   "size": 0.901003964877926
+  }
+ ],
+ "target": 3,
+ "start": [
+  3.9350000000000005,
+  1.935,
+  0.887932763327985
+ ],
+ "instruction": "navigate to the black chair",
+ "split": "train",
+ "behind": false,
+ "index": 149,
+ "expert": {
+  "success": true,
+  "wrong_object": false,
+  "target_edge_m": 0.601,
+  "nearest_object": "black chair",
+  "nearest_edge_m": 0.601,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 59,
+  "stop_point": [
+   4.29,
+   2.009
+  ]
+ },
+ "frames": 59,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 17.9
+}

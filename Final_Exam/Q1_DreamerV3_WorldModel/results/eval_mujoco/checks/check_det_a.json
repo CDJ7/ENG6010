@@ -1,0 +1,115 @@
+{
+  "summary": {
+    "policy": "check_det_a",
+    "episodes": 6,
+    "success_rate": 0.8333333333333334,
+    "collision_rate": 0.16666666666666666,
+    "collisions_per_episode": 0.16666666666666666,
+    "timeout_rate": 0.0,
+    "spl": 0.5502999999999999,
+    "time_to_goal_s": 20.060000000000002,
+    "path_over_shortest": 2.12236716618666,
+    "interventions_per_episode": 0.0,
+    "per_env": {
+      "csi_office": 1.0,
+      "csi_apartment": 1.0,
+      "csi_warehouse": 0.5
+    },
+    "wall_s": 54.4,
+    "args": {
+      "policy": "dreamer",
+      "ckpt": "results/runs/pilot2_a3e5_s1/final.pt",
+      "safety": false,
+      "per_env": 2,
+      "max_steps": 600,
+      "seed": 0,
+      "tag": "check_det_a"
+    }
+  },
+  "episodes": [
+    {
+      "success": true,
+      "collision": false,
+      "timeout": false,
+      "steps": 75,
+      "time_s": 7.5,
+      "path_m": 2.089,
+      "interventions": 0,
+      "final_dist": 0.331,
+      "env": "csi_office",
+      "episode": 0,
+      "shortest_m": 1.695,
+      "spl": 0.8114
+    },
+    {
+      "success": true,
+      "collision": false,
+      "timeout": false,
+      "steps": 253,
+      "time_s": 25.3,
+      "path_m": 4.7,
+      "interventions": 0,
+      "final_dist": 0.349,
+      "env": "csi_office",
+      "episode": 1,
+      "shortest_m": 1.673,
+      "spl": 0.3559
+    },
+    {
+      "success": true,
+      "collision": false,
+      "timeout": false,
+      "steps": 436,
+      "time_s": 43.6,
+      "path_m": 8.253,
+      "interventions": 0,
+      "final_dist": 0.349,
+      "env": "csi_apartment",
+      "episode": 0,
+      "shortest_m": 1.845,
+      "spl": 0.2236
+    },
+    {
+      "success": true,
+      "collision": false,
+      "timeout": false,
+      "steps": 87,
+      "time_s": 8.7,
+      "path_m": 2.323,
+      "interventions": 0,
+      "final_dist": 0.326,
+      "env": "csi_apartment",
+      "episode": 1,
+      "shortest_m": 2.309,
+      "spl": 0.9941
+    },
+    {
+      "success": false,
+      "collision": true,
+      "timeout": false,
+      "steps": 75,
+      "time_s": 7.5,
+      "path_m": 1.266,
+      "interventions": 0,
+      "final_dist": 1.702,
+      "env": "csi_warehouse",
+      "episode": 0,
+      "shortest_m": 1.84,
+      "spl": 0.0
+    },
+    {
+      "success": true,
+      "collision": false,
+      "timeout": false,
+      "steps": 152,
+      "time_s": 15.2,
+      "path_m": 3.711,
+      "interventions": 0,
+      "final_dist": 0.326,
+      "env": "csi_warehouse",
+      "episode": 1,
+      "shortest_m": 3.402,
+      "spl": 0.9168
+    }
+  ]
+}

@@ -36,11 +36,21 @@ from scripts.common import RESULTS, CsvLog, cap_threads, seed_all, write_json  #
 
 cap_threads()
 import numpy as np  # noqa: E402
+import torch  # noqa: E402
 
 from envs.go2_nav_mujoco import (HELDOUT_ENVS, MujocoNavScene, collided, episode_world,  # noqa: E402
                                  run_mujoco_episode)
 
 OUT = RESULTS / "eval_mujoco"
+
+
+def episode_seed(seed, env_id, i):
+    """Torch seed of one evaluation episode. The agent samples its posterior latent z while acting (as DreamerV3
+    does), so an episode's outcome depends on the random stream; seeding per episode makes every episode
+    reproducible on its own (and lets make_videos.py replay exactly an evaluated episode)."""
+    names = list(HELDOUT_ENVS)
+    k = names.index(env_id) if env_id in names else 99
+    return int(seed) * 1_000_003 + k * 1000 + int(i)
 
 
 def episodes(per_env, envs=HELDOUT_ENVS):
@@ -130,6 +140,7 @@ def main():
     rng = np.random.default_rng(a.seed)
     t0 = time.time()
     for env_id, i in episodes(a.per_env):
+        torch.manual_seed(episode_seed(a.seed, env_id, i))
         world, start, yaw, goal, shortest = episode_world(env_id, i)
         if a.policy == "dreamer2d":
             from envs.go2_nav_2d import Go2Nav2D, NavConfig
@@ -150,7 +161,8 @@ def main():
                         from real_robot.session import real_safety_config
                         safety = SafetyLayer(real_safety_config())
                     if a.policy == "random":
-                        act = lambda o, f: rng.uniform(-1, 1, 3)
+                        erng = np.random.default_rng(episode_seed(a.seed, env_id, i))
+                        act = lambda o, f, erng=erng: erng.uniform(-1, 1, 3)
                     else:
                         from scripts.rollout import AgentPolicy
                         act = AgentPolicy(agent, explore=False)

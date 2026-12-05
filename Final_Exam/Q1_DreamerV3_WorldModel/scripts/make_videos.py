@@ -70,6 +70,9 @@ def fit(img, h):
 
 def mission(a):
     from envs.go2_nav_mujoco import MujocoNavScene, episode_world, run_mujoco_episode
+    import torch
+    from scripts.evaluate import episode_seed
+    torch.manual_seed(episode_seed(a.seed, a.env, a.episode))      # same random stream as scripts/evaluate.py
     world, start, yaw, goal, shortest = episode_world(a.env, a.episode)
     scene = MujocoNavScene(a.env, world.prims, start, yaw, goal)
     frames, traj = [], []
@@ -103,7 +106,7 @@ def mission(a):
                 from real_robot.session import real_safety_config
                 safety = SafetyLayer(real_safety_config())
             if a.policy == "random":
-                rng = np.random.default_rng(a.seed)
+                rng = np.random.default_rng(episode_seed(a.seed, a.env, a.episode))
                 act = lambda o, f: rng.uniform(-1, 1, 3)
             else:
                 from scripts.evaluate import load_actor

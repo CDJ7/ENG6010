@@ -1,0 +1,3 @@
+env_steps,updates,wall_s,wm/loss,wm/dec,wm/reward,wm/cont,wm/kl_dyn,wm/kl_rep,wm/reward_mae,grad/wm,grad/actor,grad/critic,actor/loss,actor/entropy,actor/mean_abs,actor/std,actor/adv_abs,critic/loss,ret/mean,ret/scale,value/mean,imag/reward_mean,time/update_s
+500,250,206.7,13.7988,9.13822,3.79479,0.09518,1.16565,1.16565,0.11073,25.19955,0.03895,8.08089,-0.25191,3.98975,0.30422,0.91514,0.07239,7.31301,-0.07304,0.05081,-0.00065,-0.0127,0.78063
+1000,500,448.2,6.52305,4.48129,1.17433,0.05767,1.23095,1.23095,0.12527,9.5102,0.07275,9.5187,-0.55754,4.04131,0.3738,0.9308,0.1508,6.63456,-0.15773,0.18599,-0.00693,-0.02541,0.95111

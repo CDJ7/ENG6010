@@ -1,0 +1,69 @@
+{
+ "scene": "csi_simple_room",
+ "seed": 147,
+ "objects": [
+  {
+   "kind": "cone",
+   "color": "orange",
+   "x": 2.825,
+   "y": 2.525,
+   "yaw": -2.8363853550463913,
+   "size": 1.0837144862388524
+  },
+  {
+   "kind": "box",
+   "color": "yellow",
+   "x": 1.5750000000000002,
+   "y": 1.725,
+   "yaw": -2.619456683658096,
+   "size": 1.0160749695692648
+  },
+  {
+   "kind": "box",
+   "color": "red",
+   "x": 3.375,
+   "y": 0.675,
+   "yaw": 2.8613876677605834,
+   "size": 0.9108385744919825
+  },
+  {
+   "kind": "trash can",
+   "color": "green",
+   "x": 4.675000000000001,
+   "y": 0.925,
+   "yaw": -3.1126940707054445,
+   "size": 0.9002389409609026
+  }
+ ],
+ "target": 1,
+ "start": [
+  3.275,
+  3.475,
+  1.1646237867166844
+ ],
+ "instruction": "move to the yellow box",
+ "split": "train",
+ "behind": true,
+ "index": 147,
+ "expert": {
+  "success": false,
+  "wrong_object": true,
+  "target_edge_m": 0.616,
+  "nearest_object": "orange cone",
+  "nearest_edge_m": 0.509,
+  "expert_reached": true,
+  "collision": false,
+  "steps": 129,
+  "stop_point": [
+   2.124,
+   2.38
+  ]
+ },
+ "frames": 129,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "wall_s": 18.0
+}
