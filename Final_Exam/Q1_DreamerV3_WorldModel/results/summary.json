@@ -1,15 +1,24 @@
 {
   "found_runs": [
     "cat_noh_s0",
+    "cat_noh_s1",
     "gauss_s0",
+    "gauss_s1",
+    "h200_s0",
+    "h50_s0",
+    "h5_s0",
     "main_s0",
     "main_s1",
     "main_s2",
     "mse_s0",
+    "mse_s1",
+    "mse_x100_s0",
+    "mse_x100_s1",
     "pilot2_a1e4_s0",
     "pilot2_a3e5_s0",
     "pilot2_a3e5_s1",
-    "twohot_x100_s0"
+    "twohot_x100_s0",
+    "twohot_x100_s1"
   ],
   "main": {
     "seeds": {
@@ -65,14 +74,26 @@
         "update_s": 0.8901867222222221
       },
       "gauss": {
-        "seeds": 1,
-        "success": 0.0,
+        "seeds": 2,
+        "success": 0.38335,
         "success_per_seed": [
-          0.0
+          0.0,
+          0.7667
         ],
-        "collision": 0.1667,
-        "spl": 0.0,
-        "update_s": 0.455938
+        "collision": 0.15,
+        "spl": 0.34715,
+        "update_s": 0.3608622
+      },
+      "cat_noh": {
+        "seeds": 2,
+        "success": 0.48334999999999995,
+        "success_per_seed": [
+          0.3,
+          0.6667
+        ],
+        "collision": 0.44999999999999996,
+        "spl": 0.37315,
+        "update_s": 0.8254621
       }
     },
     "openloop_lidar_mae": {
@@ -87,6 +108,12 @@
         "step10": 0.47632023840362486,
         "step50": 0.6634834888391197,
         "mean": 0.5463663713430562
+      },
+      "cat_noh": {
+        "step1": 0.40577899013618823,
+        "step10": 0.5038195250078021,
+        "step50": 0.7364206677302718,
+        "mean": 0.6163644008680383
       }
     },
     "plot": "results/plots/q1_ablation_latent.png",
@@ -106,12 +133,125 @@
         "collision": 0.16663333333333333,
         "spl": 0.7700333333333335,
         "update_s": 0.8901867222222221
+      },
+      "mse": {
+        "seeds": 2,
+        "success": 0.3167,
+        "success_per_seed": [
+          0.3667,
+          0.2667
+        ],
+        "collision": 0.5166999999999999,
+        "spl": 0.19115,
+        "update_s": 0.9057121
+      },
+      "twohot_x100": {
+        "seeds": 1,
+        "success": 0.7333,
+        "success_per_seed": [
+          0.7333
+        ],
+        "collision": 0.2667,
+        "spl": 0.7032,
+        "update_s": 0.9155526
+      },
+      "mse_x100": {
+        "seeds": 1,
+        "success": 0.2667,
+        "success_per_seed": [
+          0.2667
+        ],
+        "collision": 0.3,
+        "spl": 0.1747,
+        "update_s": 0.7677510000000002
       }
-    }
+    },
+    "grad_norms_seed0": {
+      "main": {
+        "grad_wm": {
+          "median": 5.26823,
+          "p99": 14.78111740000001,
+          "max": 91.67152
+        },
+        "grad_critic": {
+          "median": 1.92728,
+          "p99": 9.9836603,
+          "max": 10.21876
+        },
+        "grad_actor": {
+          "median": 0.179145,
+          "p99": 0.8113153000000004,
+          "max": 2.0567
+        }
+      },
+      "mse": {
+        "grad_wm": {
+          "median": 18.635155,
+          "p99": 81.29152520000012,
+          "max": 178.46233
+        },
+        "grad_critic": {
+          "median": 3.74328,
+          "p99": 12.558167900000006,
+          "max": 31.47261
+        },
+        "grad_actor": {
+          "median": 0.13069999999999998,
+          "p99": 0.4723901,
+          "max": 1.18503
+        }
+      },
+      "twohot_x100": {
+        "grad_wm": {
+          "median": 5.592505,
+          "p99": 14.735373100000023,
+          "max": 91.63384
+        },
+        "grad_critic": {
+          "median": 3.236975,
+          "p99": 7.5036437,
+          "max": 10.17521
+        },
+        "grad_actor": {
+          "median": 0.219335,
+          "p99": 1.0961818000000005,
+          "max": 7.29044
+        }
+      },
+      "mse_x100": {
+        "grad_wm": {
+          "median": 1689.472475,
+          "p99": 79651.38164310022,
+          "max": 323250.90625
+        },
+        "grad_critic": {
+          "median": 173.15118,
+          "p99": 1082.8293334000007,
+          "max": 2342.37158
+        },
+        "grad_actor": {
+          "median": 0.17256,
+          "p99": 0.8823914000000003,
+          "max": 2.16606
+        }
+      }
+    },
+    "plot": "results/plots/q1_ablation_symlog_grads.png",
+    "bar_plot": "results/plots/q1_ablation_symlog_success.png"
   },
   "horizon": {
     "at_env_steps": 25000,
     "table": {
+      "h5": {
+        "seeds": 1,
+        "success": 0.7333,
+        "success_per_seed": [
+          0.7333
+        ],
+        "collision": 0.2,
+        "spl": 0.5736,
+        "update_s": 0.5581356000000001
+      },
       "main": {
         "seeds": 3,
         "success": 0.8222333333333335,
@@ -126,11 +266,23 @@
       }
     },
     "cost": {
+      "h5": {
+        "update_s": 0.5581356000000001,
+        "env_steps": 25000,
+        "last_eval_success": 0.7333,
+        "last_eval_steps": 25000
+      },
       "main": {
         "update_s": 0.8874134999999999,
         "env_steps": 60000,
         "last_eval_success": 0.9333,
         "last_eval_steps": 60000
+      },
+      "h50": {
+        "update_s": 2.109113,
+        "env_steps": 20000,
+        "last_eval_success": 0.8333,
+        "last_eval_steps": 20000
       }
     },
     "timing": {

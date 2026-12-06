@@ -293,7 +293,37 @@ path 1.558 m, as in `results/eval_mujoco/dreamer_main_s0.csv`; `results/eval_muj
 ## 8. Ablations (the theory questions)
 
 ### 8.1 Why a categorical latent plus a deterministic state?
-*Pending (runs `gauss`, `cat_noh` vs `main`).*
+
+Three world models, everything else identical, 25k env steps each (2-D evaluation, 30 episodes every 5k steps;
+`results/runs/<run>/eval.csv`, `train.csv`; `results/summary.json` → `latent`):
+
+| Variant | seeds | 2-D success at 25k (per seed) | decoder loss (22.5–25k) | KL dyn (nats) | actor entropy |
+|---|---|---|---|---|---|
+| **main**: 32 × 32 categorical z + GRU h (256) | 3 | **82 %** (87, 83, 77) | 0.56–0.58 | 1.8 | 0.6–1.4 |
+| `gauss`: one diagonal Gaussian z, no GRU h | 2 | 38 % (0, 77) | 1.34–1.35 | 8.1–8.6 | 2.3–2.8 |
+| `cat_noh`: categorical z, no GRU h | 2 | 48 % (30, 67) | 1.28–1.30 | 2.6–2.8 | 1.4–2.6 |
+
+Success over training (every 5k steps, 0k → 25k): main 0.57 / 0.73 / 0.73 / 0.73 / 0.87 (s0); gauss_s0 never
+exceeds 7 % while gauss_s1 reaches 80 % at 20k; cat_noh_s0 is at 0 % until 15k.
+
+* **Without the deterministic path the model cannot remember.** Both variants without h have a decoder loss more than
+  twice main's: a single LiDAR scan does not show what is behind the dog or how fast it is turning, and with no
+  recurrent state the model has to squeeze all history into one stochastic sample per step.
+* **The Gaussian latent is the least stable.** Its KL is 4–5 × main's (the free-bits floor is 1 nat), and one seed
+  never learns to drive (0 % at 25k: 17 % collisions, the rest run out of time; mean episode 371 of 400 steps) while the other ends at 77 %. The
+  categorical variant without h learns in both seeds, slowly.
+* **Open-loop prediction shows the same thing from another angle** (`results/openloop/<run>_h50.json`; main at its
+  60k weights, the ablations at 25k, so main has more training): the Gaussian model's 1-step LiDAR error is 0.46 m,
+  barely below its posterior reconstruction floor of 0.44 m, and it then grows only to 0.66 m at step 50, because it
+  predicts a blurred, nearly constant scan; main's error starts at 0.26 m and grows to 1.05 m. Main's model is
+  sharper but compounds error; the Gaussian one is uniformly vague, and a vague model gives the actor little to plan
+  with.
+* **Cost:** one update takes 0.89 s for main, 0.83 s for cat_noh and 0.36 s for gauss (on this CPU). The
+  categorical latent and the GRU make main 2.5 × slower per update than the Gaussian model, which here is worth it:
+  at the same number of env steps main is the only variant that learns reliably.
+
+With 2 seeds per ablation the spread is large (gauss: 0 % and 77 %); the ranking main > cat_noh ≈ gauss in
+success and the 2 × decoder loss without h are the robust findings.
 
 ### 8.2 Why symlog and two-hot?
 *Pending (runs `mse`, `twohot_x100`, `mse_x100` vs `main`; gradient norms in `grads.csv`).*
