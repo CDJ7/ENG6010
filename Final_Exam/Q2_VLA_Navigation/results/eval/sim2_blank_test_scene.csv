@@ -1,0 +1,11 @@
+calls,chunk_calls,chunk_ms_mean,chunk_ms_p95,collision,facing_object,index,instruction,interventions,nearest_edge_m,nearest_object,path_m,scene,shortest_m,spl,step_ms_mean,steps,success,success_nearest,target,target_bearing_deg,target_edge_m,task_given,time_s,timeout,wall_s,wrong_object
+400,40,14316.5,25728.5,False,,0,walk to the green trash can,180,3.112,green trash can,4.97,csi_office,3.569,0.0,1449.4,400,False,False,green trash can,121.6,3.112,,40.0,True,647.3,False
+800,40,17300.5,38450.2,False,,1,navigate to the brown chair,377,1.323,black chair,2.659,scenesmith_house_186,3.886,0.0,1746.9,400,False,False,brown chair,48.3,3.001,,40.0,True,851.5,False
+1200,40,18119.8,40238.8,False,black chair,2,find the orange cone,294,2.607,blue chair,2.079,csi_office,4.785,0.0,1828.9,400,False,False,orange cone,42.2,3.218,,40.0,True,804.2,False
+1600,40,13779.1,30910.2,False,,3,turn around and stop at the orange cone,400,1.139,red box,1.83,scenesmith_house_186,4.814,0.0,1394.7,400,False,False,orange cone,136.4,4.933,,40.0,True,673.1,False
+2000,40,14589.4,27892.7,False,,4,turn around and go to the green trash can,209,2.926,yellow box,6.402,csi_office,1.899,0.0,1476.6,400,False,False,green trash can,165.7,6.612,,40.0,True,657.9,False
+2400,40,14557.6,26268.7,False,,5,turn around and stop at the grey trash can,0,2.118,black trash can,0.63,scenesmith_house_186,5.326,0.0,1472.3,400,False,False,grey trash can,170.0,3.771,,40.0,True,717.6,False
+2800,40,17917.6,40252.9,False,,6,head to the trash can that is black,364,3.94,black trash can,2.463,csi_office,2.602,0.0,1808.4,400,False,False,black trash can,57.3,3.94,,40.0,True,786.2,False
+3200,40,13198.6,24614.6,False,black trash can,7,walk over to the green trash can and stop in front of it,0,2.198,grey trash can,0.579,scenesmith_house_186,5.464,0.0,1335.3,400,False,False,green trash can,122.5,3.755,,40.0,True,654.3,False
+3600,40,16439.7,47776.9,False,,8,go to the yellow box and stop,324,2.032,yellow box,2.596,csi_office,2.607,0.0,1660.6,400,False,False,yellow box,156.4,2.032,,40.0,True,725.4,False
+4000,40,14677.3,32974.3,False,orange cone,9,turn around and go to the brown chair,383,0.639,brown chair,1.229,scenesmith_house_186,0.1,0.0,1483.8,400,False,True,brown chair,40.9,0.639,,40.0,True,701.7,False

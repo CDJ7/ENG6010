@@ -1,8 +1,8 @@
 # Q2: Language-instructed navigation to objects with a VLA (SmolVLA) on the Unitree Go2
 
-> **Status:** sections 1–6 and 9–12 describe what is built and tested; **sections 7–8 (results) are written once
-> the demos, the fine-tune and the evaluation finish** (progress in [`../STATUS.md`](../STATUS.md)). Every number
-> comes from a file a script wrote, named next to it.
+> **Status:** simulation work complete (CPU only). Result: the pipeline works end to end, but the CPU fine-tune (1,500
+> steps) is far too short: 2 / 70 closed-loop successes (section 7). Real-dog runs need a lab session; a useful model
+> needs a GPU run. Every number comes from a file a script wrote, named next to it.
 
 ## 0. Summary
 
@@ -189,16 +189,90 @@ All 8 episodes run to the time limit. The dog walks (2.0–8.3 m per episode) bu
 safety layer changes its command on about 70 % of the ticks: the model has learned "walk forward", not yet
 "find the named object and stop". This is the expected result of 8 % of one epoch and is reported as a diagnostic.
 
-### 7.4 Continued fine-tune: 1,500 steps in total
+### 7.4 Continued fine-tune: 1,500 steps in total (12,000 samples, 25 % of one epoch)
 
-*Running:* `sim_only_cpu2` continues from the 500-step weights for 1,000 more steps (batch 8; fresh optimiser and LR
-schedule), then is evaluated on test_scene (20), train (10), test_place (10), test_phrase (10) and with blank and
-shuffled instructions (10 each), with a 400-step (40 s) limit (the expert needs 16 s on average). Filled in from
-`results/eval/sim2*_<split>.json`.
+`sim_only_cpu2` continues from the 500-step weights for 1,000 steps (batch 8, fresh optimiser and LR schedule; 6.4 h,
+loss 0.322 at the end: `results/train/sim_only_cpu2/done.json`, `train.csv`). Closed loop, safety layer on, 400-tick
+(40 s) limit; the expert needs 16 s on average (`results/eval/sim2*_<split>.json`):
+
+| Policy / split | episodes | success | wrong object | collision | final distance to target edge (mean) | interventions / ep (of 400 ticks) |
+|---|---|---|---|---|---|---|
+| expert, test_scene | 30 | 60 % | 3 % | 0 % | 1.79 m | – |
+| expert, test_place / test_phrase / val | 30 each | 93 % / 100 % / 90 % | 0 % | 0 % | 0.73 / 0.61 / 0.81 m | – |
+| **SmolVLA 1.5k, test_scene** (held-out buildings) | 20 | **0 %** | 10 % | 0 % | 3.31 m | 283 |
+| … only the 12 episodes the expert solves | 12 | 0 % | | | 3.11 m | |
+| SmolVLA 1.5k, train (memorisation check) | 10 | 0 % | 20 % | 0 % | 2.42 m | 317 |
+| SmolVLA 1.5k, test_place | 10 | 10 % | 10 % | 0 % | 2.86 m | 277 |
+| SmolVLA 1.5k, test_phrase | 10 | 10 % | 0 % | 0 % | 1.97 m | 317 |
+| SmolVLA 1.5k, test_scene, **blank** instruction | 10 | 0 % | 0 % | 0 % | 3.50 m | 253 |
+| SmolVLA 1.5k, test_scene, **shuffled** instruction | 10 | 0 % | 0 % | 0 % | 2.95 m | 264 |
+
+**2 successes in 70 episodes** (test_place #3 "turn around and stop at the black chair", test_phrase #1 "make your
+way to the blue chair"; both ended 0.72–0.73 m from the edge, just inside the 0.75 m threshold, and neither stopped
+on its own: all 70 episodes ran to the 40 s limit). No collisions: the safety layer changed the command on about
+70 % of the ticks. With 0–10 % success the blank / shuffled controls cannot show whether the model uses the
+language (same-episode comparison, first 10 test_scene episodes: final distance 3.18 m normal, 3.50 m blank,
+2.95 m shuffled: no difference at this sample size).
+
+Chunk latency: 3.0 s when the evaluation ran alone (test_scene #10–19), 8–16 s when it shared the 4 cores with a
+second evaluation and the Q1 runs.
+
+### 7.5 Offline: does it predict the expert's command?
+
+`scripts/offline_actions.py`: on every 15th frame of 6 demos, the model gets the recorded image, state and
+instruction and its first predicted command is compared with the expert's (`results/eval/offline_actions_<split>.json`).
+
+| | val: MAE vx (m/s) | val: MAE wz (rad/s) | val: turns the right way | train: MAE vx | train: MAE wz | train: right way |
+|---|---|---|---|---|---|---|
+| zero command | 0.121 | 0.300 | 0 % | 0.172 | 0.174 | 0 % |
+| mean training command | 0.121 | 0.300 | 73 % | 0.114 | 0.174 | 81 % |
+| **repeat the previous command** (it is in the state input) | **0.009** | **0.056** | 88 % | **0.017** | **0.066** | 81 % |
+| SmolVLA 500 steps | 0.042 | 0.084 | 92 % | 0.034 | 0.086 | 94 % |
+| SmolVLA 1,500 steps | 0.024 | 0.067 | **94 %** | 0.029 | 0.076 | **97 %** |
+
+(73 val frames, 52 of them turning; 64 train frames, 31 turning. "Turns the right way": frames where the expert turns
+faster than 0.1 rad/s.)
+
+Training helps offline (every error drops from 500 to 1,500 steps), and the model is far better than a constant
+command. **But simply repeating the previous command is better still**, except on the turn direction, where the model
+is ahead (94 % vs 88 %). At 10 Hz the expert's command changes little from one tick to the next, so the previous
+command, which the state contains, nearly gives the answer. This is the "copycat" shortcut of behaviour cloning
+with action history (Wen et al., 2020; de Haan et al., 2019). It fits the closed-loop behaviour: a policy that
+continues what it was doing never decides to stop.
+
+### 7.6 Videos
+
+`media/` (YouTube links in `media/YOUTUBE.md`): `expert_demos.mp4` (4 expert demonstrations), `vla_test_scene.mp4`
+(the 1.5k model on test_scene #0–2), `vla_test_scene_blank.mp4` (blank instruction, test_scene #0). Each shows the
+front camera the model sees next to a top-down map with the target ringed.
 
 ## 8. Discussion: what the VLA learned, failure modes
 
-*Pending.*
+* **The pipeline works end to end; the model is not trained enough to do the task.** Data collection, conversion to
+  LeRobot, fine-tuning SmolVLA, closed-loop evaluation behind the safety layer and the real-dog deploy script are
+  all exercised. The model, after 12,000 samples (25 % of one pass over the data, about 1 % of the SmolVLA paper's
+  fine-tuning budget), succeeds in 2 of 70 episodes. This is a statement about this training budget, not about
+  SmolVLA.
+* **What it does learn:** to walk and turn in the expert's style, and offline its turn direction is right 94–97 % of
+  the time. What it does not learn: when to stop. Every episode ran to the time limit.
+* **Why closed loop is so much worse than offline:** two known effects, both visible here. (1) Copycat: the state
+  contains the previous command, and repeating it scores better offline than the model (7.5), so a short fine-tune
+  can lean on it; in closed loop the dog then keeps doing what it did. (2) Covariate shift: the demos are clean
+  expert trajectories; once the dog drifts towards a wall, the safety layer slows it (about 70 % of ticks) and the
+  images look unlike anything in the training data, with no demonstrations of recovering.
+* **Language:** with ~0 % success the blank and shuffled controls are inconclusive (7.4). They are built and should
+  be rerun with a trained model.
+* **Safety:** 0 collisions in 70 episodes despite a poor policy: the separation of a learned high level and a
+  geometric safety layer does what it is meant to do.
+* **The expert is the ceiling.** Phase 2's planner fails 10 of the 15 scenesmith_house_186 episodes ("no path"), so
+  test_scene is partly limited by the expert itself, and demonstrations from that kind of building would be missing
+  if it were a training building.
+
+**What would most likely fix it, in order:** (1) train on a GPU for the planned budget (20k steps at batch 64:
+`scripts/train_smolvla.py --steps 20000 --batch-size 64 --device cuda`); (2) remove the previous command from the
+state (or add noise to it) to break the copycat shortcut; (3) add recovery data (DAgger: run the model, let the expert
+label the states it visits), so the model sees off-course images; (4) only then compare blank / shuffled
+instructions and add real demos.
 
 ## 9. The real Go2
 
@@ -225,8 +299,10 @@ python scripts/collect_sim_demos.py --split train --episodes 300
 for s in val test_place test_phrase test_scene; do python scripts/collect_sim_demos.py --split $s --episodes 30; done
 python scripts/to_lerobot.py --name go2_vla_nav_sim --splits train
 python scripts/make_data_readme.py
-# CPU (short):
-python scripts/train_smolvla.py --dataset go2_vla_nav_sim --name sim_only_cpu --steps 1500 --batch-size 4 --threads 4
+# CPU (what was run here: 500 steps, then 1,000 more from those weights):
+python scripts/train_smolvla.py --dataset go2_vla_nav_sim --name sim_only_cpu --steps 500 --batch-size 8 --threads 2
+python scripts/train_smolvla.py --dataset go2_vla_nav_sim --name sim_only_cpu2 --steps 1000 --batch-size 8 --threads 2 \
+    --init results/train/sim_only_cpu/checkpoints/last/pretrained_model
 # GPU (full):
 python scripts/train_smolvla.py --dataset go2_vla_nav_sim --name sim_only --steps 20000 --batch-size 64 --device cuda
 CK=results/train/sim_only/checkpoints/last/pretrained_model
@@ -234,8 +310,14 @@ python scripts/evaluate.py --policy expert --split test_scene
 python scripts/evaluate.py --policy vla --ckpt $CK --tag sim_only --split test_scene
 python scripts/evaluate.py --policy vla --ckpt $CK --tag sim_only_blank --instruction blank --split test_scene
 python scripts/evaluate.py --policy vla --ckpt $CK --tag sim_only_shuffled --instruction shuffled --split test_scene
-python report/build_docx.py
+python scripts/evaluate.py --policy vla --ckpt $CK --tag sim_only --split test_scene --max-steps 400 --video 3   # as run here
+python scripts/offline_actions.py --ckpt $CK --split val --episodes 6 --every 15
+python scripts/make_videos.py eval --tag sim_only --split test_scene --name vla_test_scene
+python report/build_docx.py --render
 ```
+
+Checkpoints (~1.3 GB each) are not in git (`.gitignore`); to share them, upload `results/train/<run>/checkpoints/last/pretrained_model`
+to the Hugging Face Hub (needs your OK and account).
 
 ## 12. References
 
@@ -244,3 +326,6 @@ python report/build_docx.py
 2. LeRobot: https://github.com/huggingface/lerobot (v0.7.0)
 3. A.-C. Cheng et al., "NaVILA: Legged robot vision-language-action model for navigation," 2024 (arXiv:2412.04453).
 4. The Go2 simulation, Phase 2 navigation stack and real-robot session: https://github.com/CDJ7/Unitree-Dog-Claude-Dog-
+5. C. Wen, J. Lin, T. Darrell, D. Jayaraman, Y. Gao, "Fighting copycat agents in behavioral cloning from observation histories," NeurIPS 2020.
+6. P. de Haan, D. Jayaraman, S. Levine, "Causal confusion in imitation learning," NeurIPS 2019.
+7. S. Ross, G. Gordon, D. Bagnell, "A reduction of imitation learning and structured prediction to no-regret online learning" (DAgger), AISTATS 2011.

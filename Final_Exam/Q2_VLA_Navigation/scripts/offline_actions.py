@@ -6,7 +6,9 @@
 For every --every-th frame of the first --episodes demos of the split, the policy gets the recorded front image,
 state and instruction, predicts a fresh chunk (n_action_steps=1 and a reset before each frame, so no queued
 actions) and its first command is compared with the expert's recorded command at that frame. Baselines on the same
-frames: zero command, and the mean command of the training set (training_data/stats.json).
+frames: zero command, the mean command of the training set (training_data/stats.json), and repeating the previous
+command (which is part of the state input: a policy could score well offline by copying it).
+--baselines-only recomputes the baselines into an existing result file without loading any model.
 Metrics: mean absolute error per axis [vx, vy, wz], and for frames where the expert turns (|wz| > 0.1 rad/s) the
 fraction where the model turns the same way. Commands are clamped like the controller's.
 Writes results/eval/offline_actions_<split>.json.
@@ -69,6 +71,7 @@ def main():
     ap.add_argument("--every", type=int, default=15)
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--baselines-only", action="store_true")
     a = ap.parse_args()
     import torch
     torch.manual_seed(a.seed)
@@ -78,9 +81,18 @@ def main():
     true = np.array([s["action"] for s in S])
     st = json.loads((Q2 / "training_data" / "stats.json").read_text())["raw_sim"]["train"]
     mean = clamp_cmd(st["action_mean"])
+    base = {"zero": metrics(np.zeros_like(true), true), "train_mean": metrics(np.tile(mean, (len(S), 1)), true),
+            "repeat_previous_command": metrics(np.array([clamp_cmd(s["state"][3:6]) for s in S]), true)}
+    out = Q2 / "results" / "eval" / f"offline_actions_{a.split}.json"
+    if a.baselines_only:
+        res = json.loads(out.read_text())
+        assert res["true"] == np.round(true, 4).tolist(), "frames differ from the saved run"
+        res["baselines"] = base
+        out.write_text(json.dumps(res, indent=1))
+        print("baselines", base)
+        return
     res = {"config": {**vars(a), "frames": len(S), "started": time.strftime("%Y-%m-%d %H:%M:%S")},
-           "baselines": {"zero": metrics(np.zeros_like(true), true), "train_mean": metrics(np.tile(mean, (len(S), 1)), true)},
-           "checkpoints": {}}
+           "baselines": base, "checkpoints": {}}
     for ck in a.ckpt:
         ctl = SmolVLAController(ck, n_action_steps=1)
         pred, t0 = [], time.time()
@@ -95,7 +107,6 @@ def main():
     res["true"] = np.round(true, 4).tolist()
     res["frames_index"] = [[s["episode"], s["t"]] for s in S]
     print("baselines", res["baselines"])
-    out = Q2 / "results" / "eval" / f"offline_actions_{a.split}.json"
     out.write_text(json.dumps(res, indent=1))
     print("wrote", out)
 

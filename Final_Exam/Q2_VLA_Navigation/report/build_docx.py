@@ -78,7 +78,7 @@ def main():
 
     rep.h1("2. Task and design")
     rep.p("The Go2 receives an instruction such as *go to the red box* and must stop in front of that object (centre within "
-          "**0.75 m** of its edge, and closer to it than to any other object) among 3–5 objects that often share its colour or "
+          "**0.75 m** of its edge, facing it: of the objects within ±35° of its heading, the target is the closest) among 3–5 objects that often share its colour or "
           "type. Following NaVILA's two-level split, the VLA is the high level (body-velocity commands at 10 Hz from the front "
           "camera, the state and the instruction) and the Go2's own locomotion controller is the low level; Phase 2's LiDAR "
           "safety layer filters every command (stop at a 0.40 m nose gap).")
@@ -139,8 +139,27 @@ def main():
                 sub = [e for e in z["episodes"] if e["index"] in feasible]
                 if sub and len(sub) < len(z["episodes"]):
                     ev[p.stem + " (expert-solvable)"] = summarize(sub)
+    ev = {k: v for k, v in ev.items() if "clip" not in k}                 # single re-runs for videos are not results
+    tags = [("expert_", "expert"), ("sim2_blank_", "SmolVLA 1.5k, blank instr."), ("sim2_shuffled_", "SmolVLA 1.5k, shuffled instr."),
+            ("sim2_", "SmolVLA 1.5k"), ("sim_only_", "SmolVLA 0.5k (diagnostic)")]
+    splits = ["test_scene", "test_place", "test_phrase", "val", "train"]
+
+    def label(k):
+        for pre, name in tags:
+            if k.startswith(pre):
+                rest = k[len(pre):]
+                return name + ", " + rest.replace(" (expert-solvable)", " (expert-solvable)")
+        return k
+
+    def order(k):
+        for i, (pre, _) in enumerate(tags):
+            if k.startswith(pre):
+                rest = k[len(pre):].split(" ")[0]
+                return (i, splits.index(rest) if rest in splits else 9, k)
+        return (99, 0, k)
+    ev = {label(k): ev[k] for k in sorted(ev, key=order)}
     if ev:
-        rep.table(["Policy / split", "episodes", "success (±95 %)", "wrong object", "collision", "SPL", "interventions / ep",
+        rep.table(["Policy, split", "episodes", "success (±95 %)", "wrong object", "collision", "SPL", "interventions / ep",
                    "chunk latency (s)"],
                   [[k, v["episodes"], f"{f(v['success'], pct=True)} ± {f(v.get('success_ci95'), pct=True)}",
                     f(v.get("wrong_object"), pct=True), f(v.get("collision"), pct=True), f(v.get("spl")),
@@ -148,10 +167,27 @@ def main():
                     if v.get("latency_chunk_ms_mean") else "–"] for k, v in ev.items()],
                   caption="Closed-loop results (`results/eval/<tag>_<split>.json`). The expert knows the target position. "
                           "*expert-solvable*: only the test_scene episodes the expert solves.",
-                  font=8)
+                  font=8, widths=[2.1, 0.6, 0.9, 0.6, 0.6, 0.45, 0.8, 0.7])
     else:
         rep.p("[Evaluation not run yet.]", italic=True)
     rep.p(text(D, "results"))
+
+    rep.h2("5.1 Offline: does the model predict the expert's command?")
+    orow = []
+    for split in ("val", "train"):
+        z = load(R / "eval" / f"offline_actions_{split}.json")
+        if not z:
+            continue
+        named = [(k.replace("_", " "), v) for k, v in z["baselines"].items()] + \
+                [(("SmolVLA " + ("500" if "sim_only_cpu/" in k else "1,500") + " steps"), v) for k, v in z["checkpoints"].items()]
+        for k, v in named:
+            orow.append([split, k, f(v["mae_vx"], 3), f(v["mae_wz"], 3), f(v["turn_direction_agree"], pct=True)])
+    if orow:
+        rep.table(["split", "predictor", "MAE vx (m/s)", "MAE wz (rad/s)", "turns the right way"], orow,
+                  caption="First predicted command vs the expert's on demo frames (every 15th frame of 6 demos; "
+                          "`scripts/offline_actions.py`, `results/eval/offline_actions_<split>.json`). The previous "
+                          "command is part of the model's state input.", widths=[0.7, 2.6, 1.1, 1.1, 1.2], font=8)
+        rep.p(text(D, "offline"))
 
     rep.h1("6. Real Go2")
     rep.p(text(D, "real", "No real-dog runs yet. `real/record_demos.py` (sensors only) and `real/deploy.py` (VLA + safety layer, "
@@ -163,6 +199,9 @@ def main():
     rep.bullets(["M. Shukor et al., SmolVLA: A vision-language-action model for affordable and efficient robotics, "
                  "arXiv:2506.01844, 2025.", "LeRobot, github.com/huggingface/lerobot (v0.7.0).",
                  "A.-C. Cheng et al., NaVILA: Legged robot vision-language-action model for navigation, arXiv:2412.04453, 2024.",
+                 "C. Wen et al., Fighting copycat agents in behavioral cloning from observation histories, NeurIPS 2020.",
+                 "P. de Haan, D. Jayaraman, S. Levine, Causal confusion in imitation learning, NeurIPS 2019.",
+                 "S. Ross, G. Gordon, D. Bagnell, A reduction of imitation learning and structured prediction to no-regret online learning (DAgger), AISTATS 2011.",
                  "Go2 simulation, Phase 2 navigation stack and real-robot session: github.com/CDJ7/Unitree-Dog-Claude-Dog-."])
     out = rep.save(Q2 / "report" / "Q2_report.docx")
     print("wrote", out)
