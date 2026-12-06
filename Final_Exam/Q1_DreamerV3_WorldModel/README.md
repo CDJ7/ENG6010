@@ -431,7 +431,46 @@ What this shows, honestly:
 
 ## 11. Discussion and limitations
 
-*Written with the results.*
+**What the results support.**
+
+* A DreamerV3 agent trained only in a cheap 2-D twin of the Go2 (60k env steps, 7.6 h per seed on one CPU core)
+  drives the legged MuJoCo Go2 to goals in three buildings it never saw: 95–100 % success on the standard set and
+  78–93 % on goals 4–10 m away (sections 7.2, 7.3). The twin's domain randomisation is what made this transfer
+  work without any MuJoCo training; it was not ablated, so that is an engineering judgement, not a measured result.
+* On short routes it matches the Phase 2 map-and-plan stack (98 % vs 95 %). On long routes it is much better
+  (93 % vs 37 %), because the planner usually finds no path on its inflated map and never starts, while the learned
+  policy needs no map. The planner never collides; DreamerV3 alone collides in 2–6 of 60 long episodes, and with
+  the Phase 2 safety layer in front of it s0 had 0.
+* The three design choices the questions ask about each matter here (section 8):
+  * the categorical latent plus the GRU state is the only variant that learns reliably in 25k steps;
+  * symlog and two-hot make the agent indifferent to a 100× change of the reward scale, where plain MSE lets that
+    scale into the gradients;
+  * the imagination horizon trades how far ahead the actor can see against cost and model error (8.3).
+
+**Limitations.**
+
+* **Statistics.** Each training condition has 2–3 seeds and each 2-D evaluation 30 episodes (±15 points at 80 %);
+  the MuJoCo sets have 60 episodes (±8 points at 90 %). Single-seed comparisons are flagged as hints in the text.
+  Differences of a few points between seeds or variants are not resolved. The seed spread can be large (gauss: 0 %
+  and 77 %).
+* **Compute.** Everything is smaller than the paper (128-unit MLPs, 256 imagination starts, 25–60k env steps
+  instead of 10⁵–10⁷) because the work ran on a 4-core CPU (section 5.4). The H = 200 run got 2k steps, which only
+  measures its cost. The ablation ranking could change with a larger budget.
+* **The world model is a coarse predictor.** Its imagined LiDAR is worse than simply holding the last scan at
+  every horizon (section 9). It is still good enough for 15-step imagination and control, but it would not serve
+  as a simulator or for long-horizon planning without more capacity or data.
+* **Short standard episodes.** The standard MuJoCo set has a median shortest path of 1.85 m, which is why the
+  harder set was added.
+* **The safety layer is not a guarantee.** It missed the one standard-set collision (0 interventions in that
+  episode), and on long routes it turns two successes into time-outs.
+* **No real-dog results.** The deployment and teleop-recording scripts are tested only on the simulated link. The
+  real run is in `real/LAB_CHECKLIST.md`, and the sim-to-real gap (real LiDAR noise, glass, people, slip) is
+  unmeasured.
+
+**What would come next.** Run the lab checklist (teleop recording to test the world model on real data, then
+supervised deployment with the safety layer). Fine-tune the world model on that real data before deploying. Use a
+GPU for the paper's model size and 10⁵–10⁶ env steps with 5 seeds per ablation. Train or fine-tune directly in
+MuJoCo to close the remaining gait gap (MuJoCo episodes take ~20 % longer than in the twin).
 
 ## 12. Reproduce
 
