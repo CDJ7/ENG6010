@@ -1,18 +1,18 @@
 # Status (updated as work progresses)
 
-Last update: 6 Dec 2026, 00:15 UTC. Everything below runs unattended (job scripts chain each step when its inputs exist). Compute: cloud container, 4 CPU cores, no GPU.
+Last update: 6 Dec 2026, 06:30 UTC. **All simulation work for Q1 and Q2 is finished**; nothing is running. Compute: cloud container, 4 CPU cores, no GPU.
 
 ## Q1: DreamerV3
 | Item | State |
 |---|---|
-| DreamerV3 code, 2-D twin, MuJoCo evaluation env, tests (20 pass) | done |
+| DreamerV3 code, 2-D twin, MuJoCo evaluation env, tests (21 pass) | done |
 | Training data: sim_prefill (49 episodes, 5,073 steps), floor maps, data README | done |
 | Main runs, 3 seeds × 60k steps | done 13:20: 2-D success 93 / 93 / 90 % at 60k steps (7.6 h each) |
-| Ablations (latent, symlog, horizon; 2 seeds × 25k; H=200 1 seed × 2k) | **running**: 12 of 19 runs done, 4 running, 2 queued; the last (h50 seed 1, ~7 h) starts ~01:30 → ETA ~09:00 on 6 Dec. Then plots, README sections 8 and 11, final report. |
+| Ablations (latent, symlog, horizon; 2 seeds × 25k; H=200 1 seed × 2k) | done 06:04: 2-D success at 25k: main 82 %; latent gauss 38 %, cat_noh 48 %; symlog mse 32 %, twohot_x100 72 %, mse_x100 28 %; horizon H=5 78 %, H=50 90 %, H=200 cost only (10.7 s / update) |
 | MuJoCo held-out evaluation (standard set) | done: DreamerV3 98 / 95 / 100 % success, planner 95 %, random 10 % (60 episodes each) |
 | Harder held-out set (goals 4–10 m) | done: DreamerV3 93 / 90 / 78 % (s0/s1/s2), with safety layer 93 % and 0 collisions, planner 37 % (37 of its 38 failures: never moves), random 0 % (README 7.3) |
 | Open-loop tests (with hold-last / mean-scan baselines), dream video, mission + progress videos | done (videos now replay evaluated episodes exactly) |
-| README sections 7 and 9 | written; sections 8, 11 and the final report docx after the ablations (draft docx rendered) |
+| README sections 7–11, report `report/Q1_report.docx` (9 pages, rendered and checked) | done |
 | Real dog: record_teleop / convert / deploy scripts (sim-tested), LAB_CHECKLIST | done; **lab session needed** |
 
 ## Q2: SmolVLA

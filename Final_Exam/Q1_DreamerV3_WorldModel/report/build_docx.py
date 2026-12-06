@@ -129,7 +129,7 @@ def main():
         rep.table(["Policy", "episodes", "success", "collision", "SPL", "time to goal (s)", "interventions / ep",
                    "median shortest path (m)"],
                   [[k, mj[k]["episodes"], f(mj[k]["success_rate"], pct=True), f(mj[k]["collision_rate"], pct=True),
-                    f(mj[k]["spl"]), f(mj[k]["time_to_goal_s"], 1), f(mj[k].get("interventions_per_episode"), 1),
+                    f(mj[k]["spl"]), f(mj[k]["time_to_goal_s"], 1), f(mj[k].get("interventions_per_episode"), 1) if ("safety" in k or "planner" in k) else "–",
                     f(mj[k].get("shortest_m_median"), 2)] for k in ks], caption=cap, font=8,
                   widths=[1.9, 0.6, 0.6, 0.65, 0.5, 0.7, 0.8, 0.8])
         rep.figure(Q1 / S[slot]["plot"], figcap)
@@ -146,7 +146,9 @@ def main():
             rep.table(["Variant", "seeds", "success", "per seed", "collision", "SPL", "s / update"],
                       [[k, v["seeds"], f(v["success"], pct=True), ", ".join(f(x, pct=True) for x in v["success_per_seed"]),
                         f(v["collision"], pct=True), f(v["spl"]), f(v.get("update_s"), 3)] for k, v in tab.items()],
-                      caption=f"2-D evaluation at {A.get('at_env_steps', 25000):,} env steps.")
+                      caption=f"2-D evaluation at {A.get('at_env_steps', 25000):,} env steps (30 episodes per seed). s / update is the "
+                              "training average with 3 runs sharing the CPU (`train.csv`); idle-machine costs are in section 4."
+                              + (" H = 200 ran 2,000 steps only (cost measurement)." if key == "horizon" else ""))
         for pk in ("plot", "bar_plot"):
             if A.get(pk):
                 rep.figure(Q1 / A[pk], f"{title.split(' ', 1)[1]}.")

@@ -1,7 +1,7 @@
 # Q1: A DreamerV3 world model for goal-reaching navigation on the Unitree Go2
 
-> **Status:** sections 1–6 and 10–13 are final; **sections 7–9 (results) are written once the training grid finishes**
-> (live progress in [`../STATUS.md`](../STATUS.md)). Every number in this README is copied from a file that a
+> **Status:** complete in simulation (all runs finished on 6 Dec 2026); the real-dog part waits for a lab session
+> (`real/LAB_CHECKLIST.md`). Every number in this README is copied from a file that a
 > script wrote; the file is named next to the number.
 
 ## 0. Summary
@@ -366,12 +366,33 @@ no other job running, 2 threads; `results/summary.json` → `horizon`):
 |---|---|---|---|---|---|---|
 | 5 | 78 % (73, 83) | 7, 17 % | 0.5–0.9 | 0.53–0.64 | 0.33 | 177 MB |
 | **15 (main)** | **82 %** (87, 83, 77) | 57, 50, 17 % | 0.6–1.4 | 0.17–0.31 | 0.46 | 200 MB |
-| 50 | H50_ROW
+| 50 | **90 %** (90, 90) | 60, 30 % | 1.9–2.1 | 0.07–0.15 | 0.93 | 372 MB |
 | 200 | 0 % after 2k steps (1 seed) | – | 4.0 | 0.014 | 10.7 | 1,057 MB |
 
 ![horizon](results/plots/q1_ablation_horizon.png)
 
-H50_NOTES
+Collision at 25k: 18 % (H = 5), 17 % (main), 10 % (H = 50).
+
+* **Longer imagination helped up to H = 50.** Mean success rises 78 % → 82 % → 90 % from H = 5 to 50. H = 50 is
+  the only setting where both seeds agree (90 % and 90 %), and it learned fastest early (60 % and 30 % at 5k steps,
+  against 7 % and 17 % for H = 5). With 30 evaluation episodes per seed (±11–15 points), the step from 15 to 50 is
+  a trend, not a resolved difference. At equal env steps H = 50 also matches main's 60k result (90–93 %).
+* **Why a short horizon hurts.** With H = 5 (0.5 s) the actor sees a collision or the goal only through the
+  critic's bootstrap value at the end of the rollout. A long rollout lets the λ-return carry the real reward
+  through the model. The H = 5 actor ends with a lower entropy on average (0.5–0.9 vs 0.6–1.4 for main), but it does not collide less (18 % vs 17 %) and its paths are less direct (SPL 0.65 vs 0.77).
+* **A long horizon works despite a model that is bad at 50 steps.** The imagined LiDAR at step 50 is about 1 m off,
+  worse than a mean scan (section 9 and the right panel). The actor still learned well with H = 50. Two things
+  help: the λ-return weights later steps by λᵏ (0.95⁵⁰ ≈ 0.08), so most of the signal comes from the first tens of
+  steps; and the actor needs reward and value, not a sharp scan. This experiment does not separate the two.
+* **Cost.** One update costs 0.93 s at H = 50 against 0.46 s at H = 15 (idle CPU), so H = 50 doubles the
+  training time for the same env steps. H = 200 costs 10.7 s per update and 1 GB extra RAM: 23 × main. After
+  2k steps it is at 0 %, but that says nothing about H. Main has no evaluation at 2k, and at 2k every run looks the
+  same: decoder loss 2.0–2.2 and actor entropy still at its initial ≈ 4.0 (main_s0 4.07, H = 5 4.05, H = 50 4.03,
+  H = 200 4.02; `train.csv`). **The H = 200 run measures cost only, not quality.**
+* **Answer.** Here the useful horizon is long enough for collisions and arrival to appear inside the rollout
+  (H = 15–50, 1.5–5 s at walking speed), and not so long that cost explodes and the rollout leaves the region
+  where the model is accurate. The paper's H = 15 is a reasonable default; H = 50 was better at twice the cost.
+
 ## 9. How good is the world model? (open-loop prediction and dreams)
 
 **Test.** 40 episodes in held-out 2-D worlds (seeds 20000–20039, 5,031 steps, driven by main_s0's actor with
@@ -445,7 +466,8 @@ What this shows, honestly:
   * the categorical latent plus the GRU state is the only variant that learns reliably in 25k steps;
   * symlog and two-hot make the agent indifferent to a 100× change of the reward scale, where plain MSE lets that
     scale into the gradients;
-  * the imagination horizon trades how far ahead the actor can see against cost and model error (8.3).
+  * a longer imagination horizon helped up to H = 50 (90 % vs 82 % at H = 15), at twice the cost per update; H = 200
+    costs 23 × main per update and could not be trained to a useful point here (8.3).
 
 **Limitations.**
 
@@ -476,7 +498,7 @@ MuJoCo to close the remaining gait gap (MuJoCo episodes take ~20 % longer than i
 
 ```bash
 cd Final_Exam/Q1_DreamerV3_WorldModel
-python -m pytest -q tests                                              # 20 tests
+python -m pytest -q tests                                              # 21 tests
 python scripts/build_floor_maps.py                                     # MuJoCo scenes -> 5 cm maps
 python scripts/collect_prefill.py --steps 5000 --seed 0                # 5k random steps
 python scripts/ablations.py --parallel 3 --extra --threads 1           # the whole training grid (resumable)
