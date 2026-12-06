@@ -1,0 +1,2 @@
+calls,chunk_calls,chunk_ms_mean,chunk_ms_p95,collision,facing_object,index,instruction,interventions,nearest_edge_m,nearest_object,path_m,scene,shortest_m,spl,step_ms_mean,steps,success,success_nearest,target,target_bearing_deg,target_edge_m,task_given,time_s,timeout,wall_s,wrong_object
+400,40,3196.7,3972.9,False,blue chair,3,turn around and stop at the black chair,250,0.319,black chair,4.639,csi_simple_room,2.231,0.0,328.4,400,False,True,black chair,105.8,0.319,turn around and stop at the black chair,40.0,True,171.7,False

@@ -1,12 +1,13 @@
 # Q2 videos
 
-Local files: `results/videos/<tag>/` (front camera with the instruction, made by `scripts/evaluate.py --video N`)
-and this folder. Upload and replace each `YOUTUBE_LINK_TODO`.
+Made by `scripts/make_videos.py` from `training_data/raw_sim/` (expert) and `results/videos/<tag>/` (written by
+`scripts/evaluate.py --video N`): front camera with the instruction, next to a top-down map with the target ringed
+and the path walked. Upload and replace each `YOUTUBE_LINK_TODO` (unlisted is fine). Each `.mp4` has a `.gif` preview.
 
-| # | Video | Local file | YouTube |
-|---|---|---|---|
-| 1 | Expert demonstrations (front camera + top-down), 4 instructions | `expert_demos.mp4` | YOUTUBE_LINK_TODO |
-| 2 | SmolVLA (sim-only fine-tune), held-out building, 4 episodes | `vla_test_scene.mp4` | YOUTUBE_LINK_TODO |
-| 3 | Same scene, two instructions ("go to the red box" / "go to the blue box"): does it read? | `vla_two_instructions.mp4` | YOUTUBE_LINK_TODO |
-| 4 | Failure cases (wrong object, stopping early) | `vla_failures.mp4` | YOUTUBE_LINK_TODO |
-| 5 | **Real Go2**, Room 101, instructed runs (phone video, after the lab session) | (lab) | YOUTUBE_LINK_TODO |
+| # | Video | Local file | Result | YouTube |
+|---|---|---|---|---|
+| 1 | Expert demonstrations, 4 instructions (train split #0, 7, 21, 40) | `expert_demos.mp4` | 4 successes | YOUTUBE_LINK_TODO |
+| 2 | SmolVLA 1.5k steps, held-out buildings (test_scene #0–2) | `vla_test_scene.mp4` | 3 failures (time limit) | YOUTUBE_LINK_TODO |
+| 3 | Same model, blank instruction (test_scene #0) | `vla_test_scene_blank.mp4` | failure | YOUTUBE_LINK_TODO |
+| 4 | Re-run of the test_place #3 success ("turn around and stop at the black chair") | `vla_test_place_ep3_rerun.mp4` | failure: ends next to the chair, facing another object | YOUTUBE_LINK_TODO |
+| 5 | **Real Go2**, lab room, instructed runs (phone video, after the lab session and a GPU fine-tune) | (lab) | | YOUTUBE_LINK_TODO |

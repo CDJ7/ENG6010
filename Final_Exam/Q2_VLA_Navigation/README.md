@@ -214,6 +214,10 @@ on its own: all 70 episodes ran to the 40 s limit). No collisions: the safety la
 language (same-episode comparison, first 10 test_scene episodes: final distance 3.18 m normal, 3.50 m blank,
 2.95 m shuffled: no difference at this sample size).
 
+**The successes are not robust.** Re-running test_place #3 alone (same weights and seed, but the flow-matching noise
+draws differ because the earlier episodes of the split no longer precede it; `results/eval/sim2_clip_test_place.json`)
+ended 0.32 m from the black chair's edge but turned 106° away from it, facing the blue chair: a failure.
+
 Chunk latency: 3.0 s when the evaluation ran alone (test_scene #10–19), 8–16 s when it shared the 4 cores with a
 second evaluation and the Q1 runs.
 
@@ -243,7 +247,8 @@ continues what it was doing never decides to stop.
 ### 7.6 Videos
 
 `media/` (YouTube links in `media/YOUTUBE.md`): `expert_demos.mp4` (4 expert demonstrations), `vla_test_scene.mp4`
-(the 1.5k model on test_scene #0–2), `vla_test_scene_blank.mp4` (blank instruction, test_scene #0). Each shows the
+(the 1.5k model on test_scene #0–2), `vla_test_scene_blank.mp4` (blank instruction, test_scene #0), `vla_test_place_ep3_rerun.mp4` (the re-run of
+the test_place success, which fails). Each shows the
 front camera the model sees next to a top-down map with the target ringed.
 
 ## 8. Discussion: what the VLA learned, failure modes
