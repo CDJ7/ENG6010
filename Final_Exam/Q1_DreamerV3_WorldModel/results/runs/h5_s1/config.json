@@ -1,0 +1,108 @@
+{
+  "args": {
+    "name": "h5",
+    "seed": 1,
+    "steps": 25000,
+    "train_every": 2,
+    "batch": 16,
+    "seq": 64,
+    "eval_every": 5000,
+    "eval_episodes": 30,
+    "log_every": 250,
+    "ckpt_every": 1000,
+    "prefill": "/home/user/ENG6010/Final_Exam/Q1_DreamerV3_WorldModel/training_data/sim_prefill",
+    "threads": 1,
+    "resume": true,
+    "max_hours": 0,
+    "latent": "cat",
+    "no_deter": false,
+    "head_mode": "twohot",
+    "reward_scale": 1.0,
+    "horizon": 5,
+    "units": 128,
+    "deter": 256,
+    "imag_starts": 256,
+    "actor_grad": "reinforce",
+    "actor_lr": 3e-05,
+    "critic_lr": 3e-05,
+    "vy_off": false
+  },
+  "agent": {
+    "obs_dim": 45,
+    "act_dim": 3,
+    "deter": 256,
+    "groups": 32,
+    "classes": 32,
+    "gauss_dim": 64,
+    "units": 128,
+    "layers": 2,
+    "latent": "cat",
+    "use_deter": true,
+    "head_mode": "twohot",
+    "reward_scale": 1.0,
+    "dyn_scale": 0.5,
+    "rep_scale": 0.1,
+    "free_bits": 1.0,
+    "unimix": 0.01,
+    "horizon": 5,
+    "gamma": 0.997,
+    "lam": 0.95,
+    "entropy": 0.0003,
+    "retnorm_decay": 0.99,
+    "retnorm_low": 5.0,
+    "retnorm_high": 95.0,
+    "slow_mix": 0.02,
+    "slow_reg": 1.0,
+    "actor_grad": "reinforce",
+    "imag_starts": 256,
+    "wm_lr": 0.0001,
+    "actor_lr": 3e-05,
+    "critic_lr": 3e-05,
+    "wm_clip": 1000.0,
+    "ac_clip": 100.0,
+    "eps": 1e-08
+  },
+  "env": {
+    "dt": 0.1,
+    "substeps": 2,
+    "n_rays": 36,
+    "d_max": 3.0,
+    "vy_enabled": true,
+    "lag": [
+      0.08,
+      0.3
+    ],
+    "gain": [
+      0.85,
+      1.1
+    ],
+    "cmd_noise": 0.03,
+    "lidar_noise": [
+      0.0,
+      0.03
+    ],
+    "ray_dropout": [
+      0.0,
+      0.05
+    ],
+    "vel_noise": 0.02,
+    "goal_dist": [
+      1.5,
+      6.0
+    ],
+    "arrive_m": 0.35,
+    "max_steps": 400,
+    "w_progress": 1.0,
+    "r_collision": -10.0,
+    "r_time": -0.005,
+    "r_arrive": 10.0,
+    "world_mix": [
+      0.45,
+      0.25,
+      0.3
+    ],
+    "randomize": true
+  },
+  "torch": "2.15.0+cu132",
+  "threads": 1
+}

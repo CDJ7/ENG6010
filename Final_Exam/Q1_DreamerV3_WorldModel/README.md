@@ -326,7 +326,34 @@ With 2 seeds per ablation the spread is large (gauss: 0 % and 77 %); the ranking
 success and the 2 × decoder loss without h are the robust findings.
 
 ### 8.2 Why symlog and two-hot?
-*Pending (runs `mse`, `twohot_x100`, `mse_x100` vs `main`; gradient norms in `grads.csv`).*
+
+`mse` replaces the two-hot heads (reward, critic) by plain regression and turns off symlog on inputs and targets;
+`_x100` multiplies every reward by 100 (same task, different scale). 25k env steps, 2 seeds each
+(`results/runs/<run>/eval.csv`, `grads.csv`; `results/summary.json` → `symlog`):
+
+| Variant | 2-D success at 25k (per seed) | collision | median gradient norm, world model / critic (seed 0) | largest | updates over the clip (WM 1000 / critic 100) |
+|---|---|---|---|---|---|
+| **main** (symlog + two-hot) | **82 %** (87, 83, 77; 3 seeds) | 17 % | 5.3 / 1.9 | 92 / 10 | 0 % / 0 % |
+| twohot_x100 | 72 % (73, 70) | 28 % | 5.6 / 3.2 | 92 / 10 | 0 % / 0 % |
+| mse | 32 % (37, 27) | 52 % | 18.6 / 3.7 | 178 / 31 | 0 % / 0 % |
+| mse_x100 | 28 % (27, 30) | 40 % | **1,689 / 173** | **323,251 / 2,342** | **59 % / 87 %** (s0), 54 % / 94 % (s1) |
+
+![symlog gradients](results/plots/q1_ablation_symlog_grads.png)
+
+* **Symlog + two-hot makes the agent insensitive to the reward scale.** Multiplying rewards by 100 leaves the world
+  model's gradient norms unchanged (median 5.3 → 5.6, same maximum) and success within seed noise (82 % → 72 %; the
+  x100 runs also learn fastest early: 83 % and 57 % at 5k steps). This is the property DreamerV3 claims: one set of
+  hyperparameters for any reward scale.
+* **Without it, the scale leaks into the gradients.** With plain MSE the world-model gradient is 3.5 × larger at the
+  normal scale and 320 × larger at ×100 (largest norm 323,251); more than half of the world-model updates and nearly
+  all critic updates then hit the clipping threshold, so clipping, not the loss, decides the step.
+* **MSE also learns worse at the normal scale** (32 % vs 82 %, more than half of the episodes end in a collision).
+  The rewards span a large range (±10 at collision or arrival, about +0.03 per step of progress, −0.005 time cost), and squared error on raw
+  values is dominated by the rare large ones; two-hot in symlog space predicts both ends without one swamping
+  the other.
+* **The actor is protected either way:** its gradient norm is the same in all four (median 0.13–0.22) because returns
+  are divided by their running 5–95 % percentile range before the actor update (`dreamer/agent.py`), the other
+  DreamerV3 robustness trick; what breaks without symlog is the world model and the critic it relies on.
 
 ### 8.3 How long should the imagination horizon be?
 *Pending (runs `h5`, `h50`, `h200` vs `main`).*
