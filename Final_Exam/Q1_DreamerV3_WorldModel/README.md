@@ -356,8 +356,22 @@ success and the 2 × decoder loss without h are the robust findings.
   DreamerV3 robustness trick; what breaks without symlog is the world model and the critic it relies on.
 
 ### 8.3 How long should the imagination horizon be?
-*Pending (runs `h5`, `h50`, `h200` vs `main`).*
 
+The actor and critic train only on imagined rollouts of H steps from replayed states (main: H = 15, 1.5 s).
+`h5` and `h50` change only H; 25k env steps, 2 seeds; `h200` (H = 200, 20 s) ran 2k steps only, because one
+update takes 10.7 s (`results/runs/<run>/eval.csv`, `train.csv`; cost from `results/timing.json`, measured with
+no other job running, 2 threads; `results/summary.json` → `horizon`):
+
+| H | 2-D success at 25k (per seed) | success at 5k (per seed) | actor entropy (last 2.5k) | actor gradient norm | s / update (idle CPU) | extra RAM / update |
+|---|---|---|---|---|---|---|
+| 5 | 78 % (73, 83) | 7, 17 % | 0.5–0.9 | 0.53–0.64 | 0.33 | 177 MB |
+| **15 (main)** | **82 %** (87, 83, 77) | 57, 50, 17 % | 0.6–1.4 | 0.17–0.31 | 0.46 | 200 MB |
+| 50 | H50_ROW
+| 200 | 0 % after 2k steps (1 seed) | – | 4.0 | 0.014 | 10.7 | 1,057 MB |
+
+![horizon](results/plots/q1_ablation_horizon.png)
+
+H50_NOTES
 ## 9. How good is the world model? (open-loop prediction and dreams)
 
 **Test.** 40 episodes in held-out 2-D worlds (seeds 20000–20039, 5,031 steps, driven by main_s0's actor with
