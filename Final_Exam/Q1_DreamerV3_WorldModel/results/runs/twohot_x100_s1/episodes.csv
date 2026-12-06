@@ -188,3 +188,5 @@ episode,env_steps,return,success,collision,length,world
 186,18018,-9.8807,0,1,22,house
 187,18025,-10.0057,0,1,7,house
 188,18052,-9.8522,0,1,27,corridor
+189,18160,13.1328,1,0,108,room
+190,18194,-9.775,0,1,34,corridor

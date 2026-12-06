@@ -172,3 +172,4 @@ episode,env_steps,return,success,collision,length,world
 170,20008,11.2064,1,0,77,room
 171,20028,-9.9672,0,1,20,house
 172,20172,11.7007,1,0,144,house
+173,20350,10.8485,1,0,178,room
