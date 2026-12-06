@@ -1,6 +1,6 @@
 # Status (updated as work progresses)
 
-Last update: 5 Dec 2026, 17:00 UTC. Everything below runs unattended (job scripts chain each step when its inputs exist). Compute: cloud container, 4 CPU cores, no GPU.
+Last update: 6 Dec 2026, 00:15 UTC. Everything below runs unattended (job scripts chain each step when its inputs exist). Compute: cloud container, 4 CPU cores, no GPU.
 
 ## Q1: DreamerV3
 | Item | State |
@@ -8,7 +8,7 @@ Last update: 5 Dec 2026, 17:00 UTC. Everything below runs unattended (job script
 | DreamerV3 code, 2-D twin, MuJoCo evaluation env, tests (20 pass) | done |
 | Training data: sim_prefill (49 episodes, 5,073 steps), floor maps, data README | done |
 | Main runs, 3 seeds × 60k steps | done 13:20: 2-D success 93 / 93 / 90 % at 60k steps (7.6 h each) |
-| Ablations (latent, symlog, horizon; 2 seeds × 25k; H=200 1 seed × 2k) | **running** since 13:17, 3 in parallel; 14 runs of ~3.2 h each → ETA ~06:00 on 6 Dec (later if Q2 evaluation competes for the CPU) |
+| Ablations (latent, symlog, horizon; 2 seeds × 25k; H=200 1 seed × 2k) | **running**: 15 of 18 done or nearly done; the last (h50 seed 1, ~7 h) starts ~01:30 → ETA ~09:00 on 6 Dec. Then plots, README sections 8 and 11, final report. |
 | MuJoCo held-out evaluation (standard set) | done: DreamerV3 98 / 95 / 100 % success, planner 95 %, random 10 % (60 episodes each) |
 | Harder held-out set (goals 4–10 m) | done: DreamerV3 93 / 90 / 78 % (s0/s1/s2), with safety layer 93 % and 0 collisions, planner 37 % (37 of its 38 failures: never moves), random 0 % (README 7.3) |
 | Open-loop tests (with hold-last / mean-scan baselines), dream video, mission + progress videos | done (videos now replay evaluated episodes exactly) |
@@ -18,17 +18,12 @@ Last update: 5 Dec 2026, 17:00 UTC. Everything below runs unattended (job script
 ## Q2: SmolVLA
 | Item | State |
 |---|---|
-| Object scenes, Phase 2 expert, recorder, splits (train / val / test_place / test_phrase / test_scene) | done |
-| Sim demos: 300 train + 4 × 30 test/val | done (`training_data/README.md` regenerated) |
-| LeRobot dataset `go2_vla_nav_sim` | done: 286 episodes (expert successes without collision), 48,118 frames; files < 42 MB |
-| LeRobot v3 converter, SmolVLA train wrapper, closed-loop evaluator, deploy, record_demos, tests (12 pass) | done (smoke-tested end to end) |
-| SmolVLA CPU fine-tune `sim_only_cpu` | done: 500 steps at batch 8 in 2.7 h, final loss 0.394 (`results/train/sim_only_cpu/`). In 4 test_scene episodes it never reached the target (all 60 s time-outs, many safety-layer interventions): undertrained. |
-| Continuation `sim_only_cpu2` (from the 500-step weights, fresh LR schedule) | **running**: step ~700 / 1,000 at 16:30 (~24 s/step), ETA ~18:30; then evaluation with a 40 s limit, 2 in parallel (70 episodes, several hours) |
-| 500-step model, diagnostic | 0 / 4 on test_scene and 0 / 4 on the training split (ends 0.9–2.5 m from the target there) |
-| Expert on test_scene | 18/30 success: all 12 failures are in `scenesmith_house_186`, 10 of them because Phase 2's Navigator reports *no path* (re-checked with its verbose log: `Q2_VLA_Navigation/results/eval/checks/`). VLA results will be reported on all 30 and on the 18 expert-feasible episodes. Test_scene episode 29 crashed the sampler (approach point off the map); fixed (resample), other episodes unchanged. |
-| Evaluation (expert, VLA, blank / shuffled instruction) | queued after the test demos: 20 episodes per condition on test_scene / test_place / test_phrase (+ train split as a memorisation check); sim+real needs the lab |
-| README | sections 7.1–7.3 written (data, expert, CPU cost, 500-step diagnostic); 7.4 and 8 after evaluation |
-| Real dog: LAB_CHECKLIST, demos | **lab session needed**; a GPU is needed for responsive real-time control |
+| Scenes, expert, splits, 300 train + 4 × 30 test/val demos, LeRobot dataset (286 episodes, 48,118 frames) | done |
+| Fine-tune on CPU: 500 steps (2.7 h) + 1,000 more from those weights (6.4 h), loss 0.39 → 0.32 | done |
+| Closed-loop evaluation of the 1.5k-step model (70 episodes, 40 s limit) | done: **2 / 70 successes** (0 / 20 on held-out buildings), 0 collisions, every episode hits the time limit; blank / shuffled controls inconclusive at ~0 % |
+| Offline action test | done: the model is close to the expert's command but no better than repeating the previous command (copycat shortcut); only its turn direction is better (94 % vs 88 %) |
+| README sections 7–8, report `report/Q2_report.docx` (rendered), videos | done |
+| Real dog | **lab session needed**, and first a GPU fine-tune (with the current model a real run would only repeat the sim failure) |
 
 ## Waiting on the user
 1. Exam due date. 2. Which objects are in Room 101 (Q2 sim objects can be changed to match).
