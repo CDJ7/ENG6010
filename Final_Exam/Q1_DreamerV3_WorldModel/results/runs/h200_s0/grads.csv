@@ -1,0 +1,2 @@
+update,grad_wm,grad_actor,grad_critic,wm_loss,reward_loss,critic_loss,actor_loss
+1,90.4706,1e-05,0.07732,60.56813,5.54126,0.11388,-1.9e-05

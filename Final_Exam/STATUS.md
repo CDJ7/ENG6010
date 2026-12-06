@@ -8,7 +8,7 @@ Last update: 6 Dec 2026, 00:15 UTC. Everything below runs unattended (job script
 | DreamerV3 code, 2-D twin, MuJoCo evaluation env, tests (20 pass) | done |
 | Training data: sim_prefill (49 episodes, 5,073 steps), floor maps, data README | done |
 | Main runs, 3 seeds × 60k steps | done 13:20: 2-D success 93 / 93 / 90 % at 60k steps (7.6 h each) |
-| Ablations (latent, symlog, horizon; 2 seeds × 25k; H=200 1 seed × 2k) | **running**: 15 of 18 done or nearly done; the last (h50 seed 1, ~7 h) starts ~01:30 → ETA ~09:00 on 6 Dec. Then plots, README sections 8 and 11, final report. |
+| Ablations (latent, symlog, horizon; 2 seeds × 25k; H=200 1 seed × 2k) | **running**: 12 of 19 runs done, 4 running, 2 queued; the last (h50 seed 1, ~7 h) starts ~01:30 → ETA ~09:00 on 6 Dec. Then plots, README sections 8 and 11, final report. |
 | MuJoCo held-out evaluation (standard set) | done: DreamerV3 98 / 95 / 100 % success, planner 95 %, random 10 % (60 episodes each) |
 | Harder held-out set (goals 4–10 m) | done: DreamerV3 93 / 90 / 78 % (s0/s1/s2), with safety layer 93 % and 0 collisions, planner 37 % (37 of its 38 failures: never moves), random 0 % (README 7.3) |
 | Open-loop tests (with hold-last / mean-scan baselines), dream video, mission + progress videos | done (videos now replay evaluated episodes exactly) |
