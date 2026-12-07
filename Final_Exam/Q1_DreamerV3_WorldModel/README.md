@@ -289,7 +289,8 @@ interval on a 90 % success rate is about ±8 points.)
 on the same warehouse episode (where it times out), the one collision (with and without the safety layer), and
 `q1_training_progress_main_s0.mp4` (the 5k, 30k and 60k checkpoints on the same three 2-D episodes; in the second
 episode, seed 10001, both the 5k and the 60k actor collide within 3 steps while the 30k one succeeds:
-`media/q1_training_progress_main_s0.json`). Videos re-run an
+`media/q1_training_progress_main_s0.json`). Real-dog runs: `media/q1_real_G1.mp4` … `q1_real_G4.mp4`, log replays of the
+counted runs per goal (section 10.2). Videos re-run an
 evaluated episode with the same seeds and reproduce it exactly (e.g. the csi_apartment #12 collision: step 53,
 path 1.558 m, as in `results/eval_mujoco/dreamer_main_s0.csv`; `results/eval_mujoco/checks/README.md`).
 
@@ -507,6 +508,15 @@ Runs that count (aimed at the taped mark; G2–G4 with every fix of 10.3 in plac
 Excluded runs (kept in `results/deploy/` and the sheet, listed in `results/deploy/NOTES.md`): G4_try1–2 (stand-up
 bug, the dog never walked), G2_try1–4 and G4_try3–5 (sent to the checklist's default goal offsets, not the taped mark,
 and/or before the floor fix).
+
+![real runs](media/q1_real_runs.png)
+
+*Paths of the 13 counted runs in the start frame (S at the origin, x forward, y left; grid 0.5 m), from the dog's
+odometry. Circle: the 0.35 m success radius around the taped mark. Red dots: steps where the safety layer changed
+the command. Obstacles are not drawn (their positions were not measured); in G2 and G4 the paths bend left round
+them, in G1 and G3 they stay on the line. G3_try1 is the path that stops at 1.95 m. Replays in real time, one video
+per goal: `media/q1_real_G1.mp4` … `media/q1_real_G4.mp4` (with `.gif` previews; made by
+`scripts/real_run_videos.py`, results in `media/q1_real_runs.json`). Phone videos of the same runs: `media/YOUTUBE.md`.*
 
 ### 10.3 What had to be fixed on the real dog
 

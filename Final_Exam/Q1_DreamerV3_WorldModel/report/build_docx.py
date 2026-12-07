@@ -171,9 +171,35 @@ def main():
     rep.p(text(D, "openloop"))
 
     rep.h1("8. Real Go2")
-    rep.p(text(D, "real", "No real-dog runs yet. The deployment code (`real/deploy.py`: actor → action scaling → Phase 2 "
-                          "safety layer with a 0.40 m nose gap → velocity command, operator stops) is tested in simulation; "
-                          "`real/LAB_CHECKLIST.md` lists the lab session (teleop data, then 4 goals × 3 tries)."))
+    RR = load(Q1 / "media" / "q1_real_runs.json")
+    if RR:
+        rows, tot = [], [0, 0, 0]
+        for g, runs in RR.items():
+            tape = [float(r["tape_dist_to_goal_m"]) for r in runs if r.get("tape_dist_to_goal_m")]
+            arr = sum(r["result"] == "arrived" for r in runs)
+            ok = sum(t <= 0.35 for t in tape)
+            tot = [tot[0] + len(runs), tot[1] + arr, tot[2] + ok]
+            rows.append([g, len(runs), f"{arr}/{len(runs)}", f"{ok}/{len(runs)}", ", ".join(f(t) for t in tape),
+                         ", ".join(f"{r['seconds']:.0f}" for r in runs if r["result"] == "arrived")])
+        rows.append(["total", tot[0], f"{tot[1]}/{tot[0]}", f"{tot[2]}/{tot[0]}", "", ""])
+        rep.table(["Goal", "runs", "arrived (odometry)", "within 0.35 m (tape)", "tape distance (m)", "time to arrive (s)"], rows,
+                  caption="DreamerV3 (main_s0) + Phase 2 safety layer on the real Go2, session s1 (6 Dec 2026). Goal mark 3.0 m "
+                          "ahead of S; G1 no obstacles, G2 a box on the line, G3 a ~1 m gap between two boxes, G4 a chair and a "
+                          "bin. No contact, no take-over (`media/q1_real_runs.json`, `real/lab_sheet_s1.csv`, `results/deploy/`).")
+        rep.figure(Q1 / "media" / "q1_real_runs.png", "Paths of the counted runs from the dog's odometry (S at the origin, "
+                   "grid 0.5 m; circle = 0.35 m success radius; red dots = the safety layer changed the command). Obstacles "
+                   "are not drawn (not measured). Replay videos: `media/q1_real_G1.mp4`–`G4.mp4`.", width_in=4.0)
+    OR = load(R / "openloop" / "main_s0_real_h50_h50.json")
+    if OR:
+        idx = [0, 9, 24, 49]
+        rows = [["world model on real episodes", *[f(OR["lidar_mae_m"][k], 3) for k in idx]],
+                ["baseline: hold the last real scan", *[f(OR["baseline_hold_last_lidar_mae_m"][k], 3) for k in idx]],
+                ["baseline: mean scan", *[f(OR["baseline_mean_scan_lidar_mae_m"][k], 3) for k in idx]]]
+        rep.table(["LiDAR MAE (m) at imagined step", "1", "10", "25", "50"], rows,
+                  caption=f"Open-loop prediction of main_s0 on the {OR['episodes']} real teleop episodes (10 steps of context, "
+                          f"real actions; `results/openloop/main_s0_real_h50_h50.json`). Reconstruction floor: "
+                          f"{f(OR['posterior_recon_lidar_mae_m'], 3)} m.")
+    rep.p(text(D, "real", "No real-dog runs yet."))
 
     rep.h1("9. Discussion and limitations")
     rep.p(text(D, "discussion"))

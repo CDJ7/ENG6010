@@ -1,0 +1,114 @@
+{
+  "G1": [
+    {
+      "run": "G1_try1",
+      "result": "arrived",
+      "final_dist_odometry_m": 0.342,
+      "seconds": 11.4,
+      "tape_dist_to_goal_m": "0",
+      "policy": "raw"
+    },
+    {
+      "run": "G1_try2",
+      "result": "arrived",
+      "final_dist_odometry_m": 0.343,
+      "seconds": 11.5,
+      "tape_dist_to_goal_m": ".37",
+      "policy": "raw"
+    },
+    {
+      "run": "G1_try3",
+      "result": "arrived",
+      "final_dist_odometry_m": 0.324,
+      "seconds": 11.9,
+      "tape_dist_to_goal_m": ".18",
+      "policy": "raw"
+    }
+  ],
+  "G2": [
+    {
+      "run": "G2_try5",
+      "result": "arrived",
+      "final_dist_odometry_m": 0.337,
+      "seconds": 20.7,
+      "tape_dist_to_goal_m": "0.25",
+      "policy": "mirror-symmetric"
+    },
+    {
+      "run": "G2_try6",
+      "result": "arrived",
+      "final_dist_odometry_m": 0.342,
+      "seconds": 43.4,
+      "tape_dist_to_goal_m": ".07",
+      "policy": "mirror-symmetric"
+    },
+    {
+      "run": "G2_try7",
+      "result": "arrived",
+      "final_dist_odometry_m": 0.338,
+      "seconds": 14.8,
+      "tape_dist_to_goal_m": "0.30",
+      "policy": "mirror-symmetric"
+    }
+  ],
+  "G3": [
+    {
+      "run": "G3_try1",
+      "result": "time limit",
+      "final_dist_odometry_m": 1.054,
+      "seconds": 60.0,
+      "tape_dist_to_goal_m": "1.0",
+      "policy": "mirror-symmetric"
+    },
+    {
+      "run": "G3_try2",
+      "result": "arrived",
+      "final_dist_odometry_m": 0.349,
+      "seconds": 11.9,
+      "tape_dist_to_goal_m": "0.20",
+      "policy": "mirror-symmetric"
+    },
+    {
+      "run": "G3_try3",
+      "result": "arrived",
+      "final_dist_odometry_m": 0.332,
+      "seconds": 12.6,
+      "tape_dist_to_goal_m": "0.07",
+      "policy": "mirror-symmetric"
+    },
+    {
+      "run": "G3_try4",
+      "result": "arrived",
+      "final_dist_odometry_m": 0.338,
+      "seconds": 12.8,
+      "tape_dist_to_goal_m": "0.17",
+      "policy": "mirror-symmetric"
+    }
+  ],
+  "G4": [
+    {
+      "run": "G4_try6",
+      "result": "arrived",
+      "final_dist_odometry_m": 0.332,
+      "seconds": 12.9,
+      "tape_dist_to_goal_m": "0.20",
+      "policy": "mirror-symmetric"
+    },
+    {
+      "run": "G4_try7",
+      "result": "arrived",
+      "final_dist_odometry_m": 0.34,
+      "seconds": 18.2,
+      "tape_dist_to_goal_m": "0.34",
+      "policy": "mirror-symmetric"
+    },
+    {
+      "run": "G4_try8",
+      "result": "arrived",
+      "final_dist_odometry_m": 0.347,
+      "seconds": 15.1,
+      "tape_dist_to_goal_m": "0.08",
+      "policy": "mirror-symmetric"
+    }
+  ]
+}

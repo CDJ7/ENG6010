@@ -2,7 +2,7 @@
 
 | Question | Folder | What | Report |
 |---|---|---|---|
-| **Q1** | [`Q1_DreamerV3_WorldModel/`](Q1_DreamerV3_WorldModel/) | A DreamerV3 world model (RSSM, symlog / two-hot, KL balancing, imagination actor-critic) that learns goal-reaching with obstacle avoidance; trained in a 2-D Go2 twin, tested in MuJoCo on held-out buildings; three ablation studies | `Q1_DreamerV3_WorldModel/report/Q1_report.docx` |
+| **Q1** | [`Q1_DreamerV3_WorldModel/`](Q1_DreamerV3_WorldModel/) | A DreamerV3 world model (RSSM, symlog / two-hot, KL balancing, imagination actor-critic) that learns goal-reaching with obstacle avoidance; trained in a 2-D Go2 twin, tested in MuJoCo on held-out buildings and on the real Go2 (11/13 runs reached the goal; videos in `media/`); three ablation studies | `Q1_DreamerV3_WorldModel/report/Q1_report.docx` |
 | **Q2** | [`Q2_VLA_Navigation/`](Q2_VLA_Navigation/) | SmolVLA (`lerobot/smolvla_base`, LeRobot 0.7.0) fine-tuned on expert demos in MuJoCo to walk to the object an instruction names ("go to the red box"); held-out scenes, placements and phrasings | `Q2_VLA_Navigation/report/Q2_report.docx` |
 
 * **Progress and what is still running:** [`STATUS.md`](STATUS.md). **Plan and measured budgets:** [`PLAN.md`](PLAN.md).
