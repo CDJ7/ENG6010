@@ -91,7 +91,7 @@ date,run,goal,fwd_m,left_m,obstacles,result_printed,tape_dist_to_goal_m,contact(
 
 ## Send back (commit to the repo or upload)
 
-- [ ] `training_data/real_teleop/raw/` (Part A) and `results/deploy/` (Part B: `log.jsonl`, `summary.json`)
+- [ ] `training_data/real_teleop/raw/` (Part A) and `results/deploy/` (Part B: `log.jsonl`, `summary.json`, `front.mp4` = the dog's camera)
 - [ ] `real/lab_sheet_s1.csv` and `logs_s1.txt`
 - [ ] the phone videos (or YouTube links for `media/YOUTUBE.md`)
 

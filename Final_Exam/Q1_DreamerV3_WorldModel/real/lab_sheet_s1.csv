@@ -19,3 +19,6 @@ date,run,goal,fwd_m,left_m,obstacles,result_printed,tape_dist_to_goal_m,contact(
 2026-12-06,G4_try6,G4,3.0,0.0,"a chair + a bin, path must go round them",arrived,0.20,n,n,G4_try6.mp4,
 2026-12-06,G4_try7,G4,3.0,0.0,"a chair + a bin, path must go round them",arrived,0.34,n,n,G4_try7.mp4,
 2026-12-06,G4_try8,G4,3.0,0.0,"a chair + a bin, path must go round them",arrived,0.08,n,n,G4_try8.mp4,
+2026-12-06,G1_try5,G1,3.0,0.0,none (straight line),arrived,.05,n,n,front.mp4 (dog) + G1_try5.mp4 (phone),
+2026-12-06,G2_try8,G2,3.0,0.0,one box on the straight line at 1.5 m forward,arrived,.05,n,n,front.mp4 (dog) + G2_try8.mp4 (phone),
+2026-12-06,G3_try5,G3,3.0,0.0,two boxes forming a gap ~1.0 m wide,arrived,0.0,n,n,front.mp4 (dog) + G3_try5.mp4 (phone),

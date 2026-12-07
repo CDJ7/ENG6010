@@ -23,6 +23,14 @@
       "seconds": 11.9,
       "tape_dist_to_goal_m": ".18",
       "policy": "raw"
+    },
+    {
+      "run": "G1_try5",
+      "result": "arrived",
+      "final_dist_odometry_m": 0.347,
+      "seconds": 12.2,
+      "tape_dist_to_goal_m": ".05",
+      "policy": "mirror-symmetric"
     }
   ],
   "G2": [
@@ -48,6 +56,14 @@
       "final_dist_odometry_m": 0.338,
       "seconds": 14.8,
       "tape_dist_to_goal_m": "0.30",
+      "policy": "mirror-symmetric"
+    },
+    {
+      "run": "G2_try8",
+      "result": "arrived",
+      "final_dist_odometry_m": 0.326,
+      "seconds": 17.9,
+      "tape_dist_to_goal_m": ".05",
       "policy": "mirror-symmetric"
     }
   ],
@@ -82,6 +98,14 @@
       "final_dist_odometry_m": 0.338,
       "seconds": 12.8,
       "tape_dist_to_goal_m": "0.17",
+      "policy": "mirror-symmetric"
+    },
+    {
+      "run": "G3_try5",
+      "result": "arrived",
+      "final_dist_odometry_m": 0.33,
+      "seconds": 13.7,
+      "tape_dist_to_goal_m": "0.0",
       "policy": "mirror-symmetric"
     }
   ],

@@ -1,0 +1,24 @@
+{
+ "run": "G1_try4",
+ "link": "wifi",
+ "ckpt": "results/runs/main_s0/final.pt",
+ "policy": "mirror-symmetric",
+ "goal_odom": [
+  2.449,
+  -0.297
+ ],
+ "goal_fwd_left_m": [
+  3.0,
+  0.0
+ ],
+ "result": "operator stop: key b'\\x1b' pressed in the terminal",
+ "steps": 194,
+ "seconds": 19.4,
+ "path_m": 0.014,
+ "final_dist_m": 3.0,
+ "interventions": 195,
+ "intervention_rate": 1.005,
+ "safety": true,
+ "sim_env": null,
+ "sim_episode": null
+}

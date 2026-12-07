@@ -27,13 +27,13 @@ import numpy as np  # noqa: E402
 
 from common.video import put_text, write_gif, write_mp4  # noqa: E402
 
-COUNTED = {"G1": ["G1_try1", "G1_try2", "G1_try3"],
-           "G2": ["G2_try5", "G2_try6", "G2_try7"],
-           "G3": ["G3_try1", "G3_try2", "G3_try3", "G3_try4"],
+COUNTED = {"G1": ["G1_try1", "G1_try2", "G1_try3", "G1_try5"],
+           "G2": ["G2_try5", "G2_try6", "G2_try7", "G2_try8"],
+           "G3": ["G3_try1", "G3_try2", "G3_try3", "G3_try4", "G3_try5"],
            "G4": ["G4_try6", "G4_try7", "G4_try8"]}
 OBST = {"G1": "no obstacles", "G2": "one box on the line at 1.5 m", "G3": "two boxes, ~1 m gap",
         "G4": "a chair and a bin"}
-COLORS = [(230, 120, 30), (40, 170, 40), (200, 60, 200), (30, 160, 230)]  # BGR
+COLORS = [(230, 120, 30), (40, 170, 40), (200, 60, 200), (30, 160, 230), (60, 60, 60)]  # BGR
 SIZE, SCALE, ORIGIN = 520, 120.0, (80, 260)  # px per metre; S at (80, 260) px: x forward = right, y left = up
 GOAL = np.array([3.0, 0.0])
 
@@ -88,7 +88,7 @@ def draw(img, run, k, color, label):
 def main():
     sheet = {r["run"]: r for r in csv.DictReader(open(Q1 / "real" / "lab_sheet_s1.csv"))}
     media = Q1 / "media"
-    out, still = {}, background("Real Go2, DreamerV3 + safety layer: all 13 counted runs")
+    out, still = {}, background("Real Go2, DreamerV3 + safety layer: all 16 counted runs")
     for gi, (g, names) in enumerate(COUNTED.items()):
         runs = [load(n) for n in names]
         t_end = max(r["t"][-1] for r in runs)
@@ -121,6 +121,16 @@ def main():
     for gi, g in enumerate(COUNTED):
         cv2.circle(still, (SIZE - 20, 16 + 22 * gi), 6, COLORS[gi], -1)
     cv2.imwrite(str(media / "q1_real_runs.png"), still)
+    import imageio.v2 as imageio
+    import shutil
+    for g, names in COUNTED.items():                   # the dog's own front camera, where it was recorded
+        for n in names:
+            src = Q1 / "results" / "deploy" / n / "front.mp4"
+            if src.exists():
+                shutil.copy(src, media / f"q1_real_dogcam_{n}.mp4")
+                frames = [f for f in imageio.get_reader(str(src))]
+                write_gif(frames, media / f"q1_real_dogcam_{n}.gif", fps=10, every=3, width=360)
+                print("dog camera", n, len(frames), "frames")
     write_json(media / "q1_real_runs.json", out)
 
 

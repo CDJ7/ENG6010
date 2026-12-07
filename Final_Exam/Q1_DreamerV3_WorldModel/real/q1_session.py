@@ -137,13 +137,16 @@ def main():
                 print("\n  The run did not start (no summary.json): nothing to measure, no sheet row. See the error above.")
                 continue
             res = json.loads(summ.read_text())["result"]
-            print(f"\n  Result printed: {res}\n  Measure with the tape (Enter = blank):")
+            cam = DEPLOY / run / "front.mp4"
+            print(f"\n  Result printed: {res}" + (f"\n  Dog camera saved: results/deploy/{run}/front.mp4" if cam.exists() else
+                                                   "\n  (no dog camera video for this run)"))
+            print("  Measure with the tape (Enter = blank):")
             row = {"date": time.strftime("%Y-%m-%d"), "run": run, "goal": g, "fwd_m": f, "left_m": l,
                    "obstacles": obs, "result_printed": res,
                    "tape_dist_to_goal_m": ask("Distance dog centre -> goal mark (m); success = within 0.35"),
                    "contact(y/n)": yn("Any contact (even light)?"),
                    "takeover(y/n)": yn("Did you stop it / take over?"),
-                   "video_file": ask("Video file name", run + ".mp4"), "notes": ask("Notes")}
+                   "video_file": ask("Video file name(s)", (f"front.mp4 (dog) + {run}.mp4 (phone)" if cam.exists() else run + ".mp4")), "notes": ask("Notes")}
             new = not SHEET.exists() or SHEET.stat().st_size == 0
             with open(SHEET, "a", newline="") as fh:
                 w = csv.DictWriter(fh, COLS)

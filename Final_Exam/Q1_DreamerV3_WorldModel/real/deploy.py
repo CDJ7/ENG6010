@@ -12,7 +12,8 @@ vy +-0.15, wz +-0.5 rad/s) -> SafetyLayer(real_safety_config()) (stops forward m
 slows from 0.90 m, blocks turns that would sweep into something) -> RealGo2Session.cmd_vel.
 Stops: arrival within 0.35 m, --max-seconds, any key in the terminal (TerminalKeys), the Unitree remote taking
 over, stale odometry / LiDAR. Every step is logged to results/deploy/<run>/log.jsonl (observation summary, actor
-action, command, command after the safety layer, intervention flag, pose) and summary.json at the end.
+action, command, command after the safety layer, intervention flag, pose) and summary.json at the end; the front
+camera goes to front.mp4 with the step's numbers on each frame (--no-video to skip).
 """
 from __future__ import annotations
 
@@ -61,6 +62,20 @@ class MirrorPolicy:
         return act
 
 
+def annotate(rgb, t, obs, sent, iv, width=480):
+    """Front-camera frame scaled to `width`, with time, goal distance/bearing, the sent command and SAFETY on it."""
+    import cv2
+    h, w = rgb.shape[:2]
+    img = cv2.resize(rgb, (width, int(h * width / w)))
+    lines = [f"t {t:4.1f} s  goal {obs['goal'][0]:.2f} m  {np.degrees(obs['goal'][1]):+4.0f} deg",
+             f"vx {sent[0]:+.2f}  vy {sent[1]:+.2f}  wz {sent[2]:+.2f}" + ("  SAFETY" if iv else "")]
+    for i, txt in enumerate(lines):
+        y = 20 + 20 * i
+        cv2.putText(img, txt, (6, y), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 3, cv2.LINE_AA)
+        cv2.putText(img, txt, (6, y), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 80, 80) if iv and i else (255, 255, 255), 1, cv2.LINE_AA)
+    return img
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--link", choices=["go2", "wifi", "sim"], required=True)
@@ -77,6 +92,7 @@ def main():
     ap.add_argument("--sim-episode", type=int, default=0)
     ap.add_argument("--body-height", type=float, default=0.31)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--no-video", action="store_true", help="do not save the front camera (results/deploy/<run>/front.mp4)")
     ap.add_argument("--no-symmetric", action="store_true",
                     help="use the raw policy (default: average it with its left-right mirror image, see MirrorPolicy)")
     a = ap.parse_args()
@@ -122,6 +138,7 @@ def main():
     prev = np.zeros(3, np.float32)
     flog = open(out / "log.jsonl", "w")
     n, inter, reason, path = 0, 0, "time limit", 0.0
+    frames = []                     # the dog's front camera, one frame per step, with the step's numbers on it
     t0 = sess.time
     obs, pose, scan = ob.observe(prev)
     try:
@@ -137,6 +154,10 @@ def main():
                 sent = np.array(safety.filter(sess.state(), *cmd), float)
             iv = bool(np.abs(sent - cmd).max() > 1e-6)
             inter += iv
+            if not a.no_video:
+                cam = sess.camera()
+                if cam is not None:
+                    frames.append(annotate(cam.rgb, sess.time - t0, obs, sent, iv))
             sess.cmd_vel(*sent)
             sess.step(0.1)
             flog.write(json.dumps({"t": round(sess.time - t0, 2), "pose": np.round(pose, 3).tolist(),
@@ -174,7 +195,11 @@ def main():
             if scene is not None:
                 scene.close()
             else:
-                sess.close()
+                sess.close()            # release the dog link first (an open WebRTC link stalls ffmpeg's start)
+            if frames:
+                from common.video import write_mp4
+                write_mp4(frames, out / "front.mp4", fps=10)
+                print(f"front camera: {out / 'front.mp4'} ({len(frames)} frames)")
 
 
 if __name__ == "__main__":

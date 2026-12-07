@@ -82,6 +82,9 @@ def main():
         raise SystemExit(f"checkpoint not found: {a.ckpt}")
     if subprocess.run(["pgrep", "-f", "lerobot.*train|train_smolvla"], stdout=subprocess.DEVNULL).returncode == 0:
         print("WARNING: a SmolVLA training run is using the GPU; the model will be slow. Better wait for it to finish.")
+    elif subprocess.run(["pgrep", "-f", "scripts/evaluate.py|real/deploy.py --link sim"], stdout=subprocess.DEVNULL).returncode == 0:
+        print("NOTE: the simulator evaluation is sharing the GPU; the dog's model may react a little slower (it stands\n"
+              "still while it thinks, so this is safe). The run's latency is in its summary.json.")
     objects = a.objects
     if not objects:
         metas = sorted((Q2 / "training_data/raw_real/real_test").glob("*/meta.json"))
@@ -137,7 +140,7 @@ def main():
                 w.writeheader()
             w.writerow(row)
         print(f"  -> row added to {SHEET.name}\n")
-    print("Done. Results: results/deploy/<run>/ (log.jsonl, summary.json, front.mp4) and real/lab_sheet_s1.csv.")
+    print("Done. Results: results/deploy/<run>/ (log.jsonl, summary.json, front.mp4 = the dog's camera) and real/lab_sheet_s1.csv.")
 
 
 if __name__ == "__main__":

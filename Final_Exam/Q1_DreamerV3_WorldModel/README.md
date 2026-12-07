@@ -15,7 +15,7 @@ buildings, against random actions and the Phase 2 planner. Three ablation studie
 (1) categorical + deterministic latent vs a single Gaussian vs no GRU state, (2) symlog / two-hot vs plain MSE,
 also with rewards ×100, (3) imagination horizon H ∈ {5, 15, 50, 200}. All of it ran on a 4-core CPU.
 On the **real Go2** (section 10), the sim-trained actor with the Phase 2 safety layer reached the taped goal in
-11 of 13 runs (four courses, no contacts, no take-overs), and the world model predicted real LiDAR about as well
+14 of 16 runs (four courses, no contacts, no take-overs), and the world model predicted real LiDAR about as well
 as MuJoCo LiDAR.
 
 ## 1. The task
@@ -490,33 +490,43 @@ Runs that count (aimed at the taped mark; G2–G4 with every fix of 10.3 in plac
 
 | Goal | Runs | Arrived (deploy, odometry) | **Within 0.35 m (tape)** | Tape distance (m) | Time to arrive (s) | Contact | Take-over |
 |---|---|---|---|---|---|---|---|
-| G1, no obstacles | try1–3 | 3/3 | **2/3** | 0.00, 0.37, 0.18 | 11–12 | 0 | 0 |
-| G2, box on the line | try5–7 | 3/3 | **3/3** | 0.25, 0.07, 0.30 | 15–43 | 0 | 0 |
-| G3, ~1 m gap | try1–4 | 3/4 | **3/4** | 1.0, 0.20, 0.07, 0.17 | 12–13 | 0 | 0 |
+| G1, no obstacles | try1–3, 5 | 4/4 | **3/4** | 0.00, 0.37, 0.18, 0.05 | 11–12 | 0 | 0 |
+| G2, box on the line | try5–8 | 4/4 | **4/4** | 0.25, 0.07, 0.30, 0.05 | 15–43 | 0 | 0 |
+| G3, ~1 m gap | try1–5 | 4/5 | **4/5** | 1.0, 0.20, 0.07, 0.17, 0.00 | 12–14 | 0 | 0 |
 | G4, chair + bin | try6–8 | 3/3 | **3/3** | 0.20, 0.34, 0.08 | 13–18 | 0 | 0 |
-| **Total** | 13 | **12/13** | **11/13** | | | **0** | **0** |
+| **Total** | 16 | **15/16** | **14/16** | | | **0** | **0** |
 
 * G1 try1–3 ran before fixes 2 and 3 (raw actor, floor not filtered); with no obstacles neither mattered. All other
   counted runs used the mirror-symmetric actor.
   G1_try2 arrived by odometry but the tape put it 0.37 m from the mark: odometry drift of a few centimetres.
 * G3_try1 failed: the gap was laid ~0.2 m right of the S–goal line and an object stood in its middle. The safety
   layer stopped the dog 0.6 m short of it, and the actor never backs up (its forward command range is 0–0.30 m/s),
-  so it turned in place until the 60 s limit. With the gap re-centred, 3/3.
-* The safety layer changed the command on 42–78 % of steps in G2 and G4, 5–25 % in the arrived G3 runs and 10–14 %
+  so it turned in place until the 60 s limit. With the gap re-centred, 4/4.
+* The safety layer changed the command on 41–78 % of steps in G2 and G4, 5–31 % in the arrived G3 runs and 0–14 %
   in G1: it shaped the paths around the obstacles, so these are results of **actor + safety layer**, as in the simulator's "with safety layer" rows.
 
-Excluded runs (kept in `results/deploy/` and the sheet, listed in `results/deploy/NOTES.md`): G4_try1–2 (stand-up
+Excluded runs (kept in `results/deploy/` and the sheet, listed in `results/deploy/NOTES.md`): G1_try4 (a person stood
+in front of the dog, the safety layer held it still, the operator stopped it; it never moved), G4_try1–2 (stand-up
 bug, the dog never walked), G2_try1–4 and G4_try3–5 (sent to the checklist's default goal offsets, not the taped mark,
 and/or before the floor fix).
 
 ![real runs](media/q1_real_runs.png)
 
-*Paths of the 13 counted runs in the start frame (S at the origin, x forward, y left; grid 0.5 m), from the dog's
+*Paths of the 16 counted runs in the start frame (S at the origin, x forward, y left; grid 0.5 m), from the dog's
 odometry. Circle: the 0.35 m success radius around the taped mark. Red dots: steps where the safety layer changed
 the command. Obstacles are not drawn (their positions were not measured); in G2 and G4 the paths bend left round
 them, in G1 and G3 they stay on the line. G3_try1 is the path that stops at 1.95 m. Replays in real time, one video
 per goal: `media/q1_real_G1.mp4` … `media/q1_real_G4.mp4` (with `.gif` previews; made by
 `scripts/real_run_videos.py`, results in `media/q1_real_runs.json`). Phone videos of the same runs: `media/YOUTUBE.md`.*
+
+**The dog's own camera.** From G1_try5, G2_try8 and G3_try5 on, `real/deploy.py` also saves the Go2's front camera
+with the step's numbers on each frame (time, goal distance and bearing, the command sent, **SAFETY** when the safety
+layer changed it): `media/q1_real_dogcam_G1_try5.mp4`, `q1_real_dogcam_G2_try8.mp4`, `q1_real_dogcam_G3_try5.mp4`
+(copies of `results/deploy/<run>/front.mp4`, with `.gif` previews).
+
+![dog camera, G2 box](media/q1_real_dogcam_G2_try8.gif)
+
+*G2_try8 from the dog's camera: the box on the line, the dog steps left round it and walks on to the mark (tape 0.05 m).*
 
 ### 10.3 What had to be fixed on the real dog
 
@@ -541,14 +551,14 @@ Each found from the logs during the session and fixed before the counted runs:
   within 0.40 m), the dog can only turn in place. A goal or gap close to an obstacle can trap it.
 * **Low objects are invisible.** Below 10 cm the Wi-Fi map is floor noise, so neither the actor nor the safety
   layer sees them; one excluded run touched a low object. Low clutter must be removed from the course.
-* **Small sample, one room, one session**: 13 counted runs to one goal distance (3 m). The numbers show the
+* **Small sample, one room, one session**: 16 counted runs to one goal distance (3 m). The numbers show the
   sim-trained policy transfers; they do not measure its success rate precisely.
 
 ## 11. Discussion and limitations
 
 **What the results support.**
 
-* The policy transfers to the real dog without any real-world training: 11/13 tape-measured arrivals on four
+* The policy transfers to the real dog without any real-world training: 14/16 tape-measured arrivals on four
   courses with the safety layer, once a mirror-symmetric actor removed a one-sided bias learned in the twin
   (section 10). The real runs also showed two gaps the simulator did not: the actor cannot reverse out of a
   blocked position, and the Wi-Fi LiDAR cannot see objects under 10 cm.

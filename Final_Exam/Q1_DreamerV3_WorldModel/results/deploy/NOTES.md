@@ -11,6 +11,9 @@ Found from the logs: `sent` vx = 0 for 45 s with `lidar_front` 1.5-2.6 m; a sens
 voxels up to 8 cm high and a single 0.68 m point in the safety corridor; with the 0.10-0.60 m cut the SafetyLayer
 passes vx 0.3 at the same spot (front clearance 2.90 m).
 
+**Dog camera (23:05 on):** G1_try4 not counted: a person stood in front of the dog, the safety layer kept it still and the
+operator stopped it (it never moved). G1_try5, G2_try8, G3_try5 counted; they have front.mp4.
+
 **Goal positions (found 21:40, 6 Dec):** the taped goal was 3.0 m straight ahead of S for every goal. Until then the
 helper sent G2 = (3.0, 1.0 left), G3 = (2.5, 1.5 right), G4 = (4.0, 0.5 left), the checklist defaults, so
 G2_try1-3 and G4_try3-5 drove to a point that was not the tape mark (G1 runs were correct). From then on all
