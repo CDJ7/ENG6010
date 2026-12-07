@@ -517,7 +517,7 @@ odometry. Circle: the 0.35 m success radius around the taped mark. Red dots: ste
 the command. Obstacles are not drawn (their positions were not measured); in G2 and G4 the paths bend left round
 them, in G1 and G3 they stay on the line. G3_try1 is the path that stops at 1.95 m. Replays in real time, one video
 per goal: `media/q1_real_G1.mp4` … `media/q1_real_G4.mp4` (with `.gif` previews; made by
-`scripts/real_run_videos.py`, results in `media/q1_real_runs.json`). Phone videos of the same runs: `media/YOUTUBE.md`.*
+`scripts/real_run_videos.py`, results in `media/q1_real_runs.json`).*
 
 **The dog's own camera.** From G1_try5, G2_try8 and G3_try5 on, `real/deploy.py` also saves the Go2's front camera
 with the step's numbers on each frame (time, goal distance and bearing, the command sent, **SAFETY** when the safety

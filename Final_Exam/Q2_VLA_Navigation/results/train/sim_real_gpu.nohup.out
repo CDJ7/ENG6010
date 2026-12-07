@@ -1,0 +1,7 @@
+sim_real_gpu step 50 loss 2.2370 (1.07 s/step)
+sim_real_gpu step 100 loss 0.7330 (0.99 s/step)
+sim_real_gpu step 150 loss 0.5590 (0.99 s/step)
+sim_real_gpu step 200 loss 0.4730 (1.00 s/step)
+sim_real_gpu step 250 loss 0.4990 (1.00 s/step)
+sim_real_gpu step 300 loss 0.4240 (1.00 s/step)
+sim_real_gpu step 350 loss 0.4790 (1.00 s/step)
