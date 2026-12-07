@@ -170,6 +170,7 @@ def main():
     rep.figure(P / "q1_dream_vs_real_sim_frames.png", "Real (left), imagined (middle) and overlaid (right) LiDAR at open-loop steps 1, 10 and the last step (`scripts/dream_video.py`).", width_in=5.5)
     rep.p(text(D, "openloop"))
 
+    rep.page_break()
     rep.h1("8. Real Go2")
     RR = load(Q1 / "media" / "q1_real_runs.json")
     if RR:
@@ -188,7 +189,7 @@ def main():
                           "bin. No contact, no take-over (`media/q1_real_runs.json`, `real/lab_sheet_s1.csv`, `results/deploy/`).")
         rep.figure(Q1 / "media" / "q1_real_runs.png", "Paths of the counted runs from the dog's odometry (S at the origin, "
                    "grid 0.5 m; circle = 0.35 m success radius; red dots = the safety layer changed the command). Obstacles "
-                   "are not drawn (not measured). Replay videos: `media/q1_real_G1.mp4`–`G4.mp4`.", width_in=4.0)
+                   "are not drawn (not measured). Replay videos: `media/q1_real_G1.mp4`–`G4.mp4`.", width_in=3.2)
     OR = load(R / "openloop" / "main_s0_real_h50_h50.json")
     if OR:
         idx = [0, 9, 24, 49]
