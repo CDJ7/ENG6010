@@ -1,5 +1,12 @@
 # Q1 lab checklist: Room 101 (DreamerV3 goal-reaching on the real Go2)
 
+> **Connection (6 Dec 2026): the dog is reached over the lab router at `192.168.0.10` (WebRTC, `--link wifi`,
+> the same connection as the dog repo's `scripts/real_mission.py --ip 192.168.0.10`), not the Ethernet/DDS link.**
+> Check: `ping -c 2 192.168.0.10`. `--ip <addr>` if the dog's address changes. Python: `~/go2venv/bin/python`
+> for recording and Q1; `~/venv_vla/bin/python` for the SmolVLA deploy (Q2). Over this link the LiDAR is the
+> dog's voxel map and a take-over with the remote is not detected by the script: **press any key in the terminal
+> to stop a run** (the remote still controls the dog). `--link go2` (Ethernet, 192.168.123.161) still works.
+
 Two parts. **Part A never makes the dog move by itself** (you drive with the Unitree remote; the laptop only
 records). **Part B is the only part where the dog walks on its own** (the DreamerV3 actor drives it, Phase 2's
 safety layer has the last word). Claude never runs Part B: you do, with the remote in your hand.
@@ -45,8 +52,8 @@ data README). For each goal, 2–3 episodes, driven smoothly with the remote at 
 
 ```bash
 cd ~/ENG6010/Final_Exam/Q1_DreamerV3_WorldModel
-python real/record_teleop.py --session s1 --episode 0 --goal 3.0 0.0 --notes "G1, no obstacles" 2>&1 | tee -a logs_s1.txt
-python real/record_teleop.py --session s1 --episode 1 --goal 3.0 1.0 --notes "G2, box at 1.5 m" 2>&1 | tee -a logs_s1.txt
+~/go2venv/bin/python real/record_teleop.py --link wifi --session s1 --episode 0 --goal 3.0 0.0 --notes "G1, no obstacles" 2>&1 | tee -a logs_s1.txt
+~/go2venv/bin/python real/record_teleop.py --link wifi --session s1 --episode 1 --goal 3.0 1.0 --notes "G2, box at 1.5 m" 2>&1 | tee -a logs_s1.txt
 # ... one line per episode, --episode counting up
 ```
 
@@ -65,10 +72,10 @@ anything unexpected (any key in the terminal stops it too).
 
 Per goal, 3 tries (`--run` names the log folder; the goal numbers are the measured ones):
 ```bash
-python real/deploy.py --link go2 --ckpt results/runs/main_s0/final.pt --goal 3.0 0.0 --run G1_try1 2>&1 | tee -a logs_s1.txt
-python real/deploy.py --link go2 --ckpt results/runs/main_s0/final.pt --goal 3.0 1.0 --run G2_try1 2>&1 | tee -a logs_s1.txt
-python real/deploy.py --link go2 --ckpt results/runs/main_s0/final.pt --goal 2.5 -1.5 --run G3_try1 2>&1 | tee -a logs_s1.txt
-python real/deploy.py --link go2 --ckpt results/runs/main_s0/final.pt --goal 4.0 0.5 --run G4_try1 2>&1 | tee -a logs_s1.txt
+~/go2venv/bin/python real/deploy.py --link wifi --ckpt results/runs/main_s0/final.pt --goal 3.0 0.0 --run G1_try1 2>&1 | tee -a logs_s1.txt
+~/go2venv/bin/python real/deploy.py --link wifi --ckpt results/runs/main_s0/final.pt --goal 3.0 1.0 --run G2_try1 2>&1 | tee -a logs_s1.txt
+~/go2venv/bin/python real/deploy.py --link wifi --ckpt results/runs/main_s0/final.pt --goal 2.5 -1.5 --run G3_try1 2>&1 | tee -a logs_s1.txt
+~/go2venv/bin/python real/deploy.py --link wifi --ckpt results/runs/main_s0/final.pt --goal 4.0 0.5 --run G4_try1 2>&1 | tee -a logs_s1.txt
 ```
 - [ ] Film every run with the phone (whole room in view). Name the clip like the `--run`.
 - [ ] After each run, **measure the distance from the dog's centre to the goal mark** with the tape and

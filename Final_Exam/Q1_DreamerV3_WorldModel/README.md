@@ -1,7 +1,7 @@
 # Q1: A DreamerV3 world model for goal-reaching navigation on the Unitree Go2
 
-> **Status:** complete in simulation (all runs finished on 6 Dec 2026); the real-dog part waits for a lab session
-> (`real/LAB_CHECKLIST.md`). Every number in this README is copied from a file that a
+> **Status:** complete. Simulation runs finished on 6 Dec 2026; the real-dog session (s1) also ran on 6 Dec 2026
+> (section 10). Every number in this README is copied from a file that a
 > script wrote; the file is named next to the number.
 
 ## 0. Summary
@@ -14,6 +14,9 @@ is evaluated, never trained, in the full MuJoCo Go2 simulator (the real dog's co
 buildings, against random actions and the Phase 2 planner. Three ablation studies answer the theory questions:
 (1) categorical + deterministic latent vs a single Gaussian vs no GRU state, (2) symlog / two-hot vs plain MSE,
 also with rewards ×100, (3) imagination horizon H ∈ {5, 15, 50, 200}. All of it ran on a 4-core CPU.
+On the **real Go2** (section 10), the sim-trained actor with the Phase 2 safety layer reached the taped goal in
+11 of 13 runs (four courses, no contacts, no take-overs), and the world model predicted real LiDAR about as well
+as MuJoCo LiDAR.
 
 ## 1. The task
 
@@ -439,20 +442,106 @@ What this shows, honestly:
 
 ## 10. The real Go2
 
-* `real/record_teleop.py`: sensors only (`Go2Link(control=False)`, no SportClient): logs LiDAR, odometry and the
-  dog's own velocity at 10 Hz while a person drives with the Unitree remote. `real/convert_to_replay.py` turns the
-  logs into the same replay format (`training_data/real_teleop/`), used to test the world model on real data
-  (open-loop prediction) and listed in the data README.
-* `real/deploy.py`: the trained actor drives; Phase 2's `SafetyLayer(real_safety_config())` filters every command
-  (forward motion stops at a 0.40 m nose gap, slows from 0.90 m, turns that would sweep into an obstacle are
-  blocked); any key in the terminal, the Unitree remote, or stale sensor data stops the run. Every step is logged.
-  Tested only in simulation (`--link sim`); the real-dog commands are in `real/LAB_CHECKLIST.md`, for the
-  operator to run.
-* **Real-dog results: none yet** (they need a lab session; the checklist lists what to measure and send back).
+One lab session (s1, 6 Dec 2026), one operator, a single room. The dog was reached over the lab router
+(WebRTC at 192.168.0.10, `common/wifi_link.py`), not over Ethernet/DDS. The operator drove with the laptop keyboard;
+during autonomous runs the remote was in hand and any key in the terminal stopped the dog.
+
+**Tools.**
+
+* `real/record_teleop.py --link wifi --drive keyboard`: logs LiDAR, odometry and velocity at 10 Hz while a person
+  drives. `real/convert_to_replay.py` turns the logs into the replay format (`training_data/real_teleop/`).
+* `real/deploy.py --link wifi`: the trained actor (`main_s0`) drives; Phase 2's `SafetyLayer(real_safety_config())`
+  filters every command (forward stops at a 0.40 m nose gap, slows from 0.90 m, blocks turns that would sweep into
+  an obstacle). Every step goes to `results/deploy/<run>/log.jsonl`, the outcome to `summary.json`.
+* `real/q1_session.py`: the guided menu used in the lab (record, run, reposition with the keyboard, sheet rows).
+
+**Course.** Start cross S; one tape goal mark **3.0 m straight ahead of S** for every goal; the goals differ by the
+obstacles: G1 none, G2 one box on the line at 1.5 m, G3 two boxes forming a ~1 m gap, G4 a chair and a bin.
+Success = the dog stops with its centre within **0.35 m of the mark, measured with a tape** (odometry drifts).
+
+### 10.1 Part A: teleop data and the world model on real data
+
+24 recordings, 4,309 steps (7.2 min): 3 drives to the goal for each of G1–G4 and 12 wander drives around the
+obstacles (`training_data/real_teleop/summary.json`). 9 of the 12 goal drives ended within 0.35 m of the goal by
+odometry; no contacts.
+
+Open-loop prediction on these real episodes, same model and settings as section 9 (`main_s0`, 10 steps of
+context, then the prior only, fed the real actions; `results/openloop/main_s0_real_h50_h50.json`, 173 sequences at
+step 1, 129 at step 50):
+
+| LiDAR mean abs error (m) at imagined step | 1 | 10 | 25 | 50 |
+|---|---|---|---|---|
+| main_s0 on **real** episodes | 0.316 | 0.576 | 0.811 | 1.040 |
+| main_s0 on MuJoCo episodes (section 9) | 0.257 | 0.460 | 0.721 | 1.049 |
+| real: hold the last real scan | 0.054 | 0.348 | 0.565 | 0.766 |
+| real: mean scan | 0.632 | 0.633 | 0.638 | 0.657 |
+| real: reconstruction floor | 0.361 | | | |
+
+The model trained only in the 2-D twin predicts real LiDAR about 25 % worse than MuJoCo LiDAR at short range and
+the same at 50 steps. Its reconstruction floor is much higher on real data (0.36 m vs 0.23 m): the real Wi-Fi
+LiDAR (an accumulated voxel map, floor removed below 10 cm) looks different from the twin's ray cast even when the
+decoder sees every real scan. Holding the last scan beats the model by more than in simulation, because the real
+dog moves slowly (≤0.30 m/s) and the voxel map changes little between steps.
+
+### 10.2 Part B: DreamerV3 drives the real dog
+
+Runs that count (aimed at the taped mark; G2–G4 with every fix of 10.3 in place; `real/lab_sheet_s1.csv`, `results/deploy/`):
+
+| Goal | Runs | Arrived (deploy, odometry) | **Within 0.35 m (tape)** | Tape distance (m) | Time to arrive (s) | Contact | Take-over |
+|---|---|---|---|---|---|---|---|
+| G1, no obstacles | try1–3 | 3/3 | **2/3** | 0.00, 0.37, 0.18 | 11–12 | 0 | 0 |
+| G2, box on the line | try5–7 | 3/3 | **3/3** | 0.25, 0.07, 0.30 | 15–43 | 0 | 0 |
+| G3, ~1 m gap | try1–4 | 3/4 | **3/4** | 1.0, 0.20, 0.07, 0.17 | 12–13 | 0 | 0 |
+| G4, chair + bin | try6–8 | 3/3 | **3/3** | 0.20, 0.34, 0.08 | 13–18 | 0 | 0 |
+| **Total** | 13 | **12/13** | **11/13** | | | **0** | **0** |
+
+* G1 try1–3 ran before fixes 2 and 3 (raw actor, floor not filtered); with no obstacles neither mattered. All other
+  counted runs used the mirror-symmetric actor.
+  G1_try2 arrived by odometry but the tape put it 0.37 m from the mark: odometry drift of a few centimetres.
+* G3_try1 failed: the gap was laid ~0.2 m right of the S–goal line and an object stood in its middle. The safety
+  layer stopped the dog 0.6 m short of it, and the actor never backs up (its forward command range is 0–0.30 m/s),
+  so it turned in place until the 60 s limit. With the gap re-centred, 3/3.
+* The safety layer changed the command on 42–78 % of steps in G2 and G4, 5–25 % in the arrived G3 runs and 10–14 %
+  in G1: it shaped the paths around the obstacles, so these are results of **actor + safety layer**, as in the simulator's "with safety layer" rows.
+
+Excluded runs (kept in `results/deploy/` and the sheet, listed in `results/deploy/NOTES.md`): G4_try1–2 (stand-up
+bug, the dog never walked), G2_try1–4 and G4_try3–5 (sent to the checklist's default goal offsets, not the taped mark,
+and/or before the floor fix).
+
+### 10.3 What had to be fixed on the real dog
+
+Each found from the logs during the session and fixed before the counted runs:
+
+1. **Stand-up.** The teleop library allows only a few "safe" actions, so the stand request failed and the dog
+   stayed locked; now `StopMove → StandUp → BalanceStand` with waits.
+2. **One-sided avoidance.** The raw actor always strafed right round obstacles (a bias it learned in the twin).
+   `deploy.py` now averages the actor with its left-right mirror (`MirrorPolicy`: mirrored LiDAR sectors, goal
+   bearing, velocity and previous action, output flipped back). In the MuJoCo check it still reached 10/10 goals
+   with left/right choices balanced. `--no-symmetric` gives the raw actor.
+3. **Floor in the LiDAR map.** The Wi-Fi voxel map includes the floor (up to ~8 cm) and points above the dog; the
+   safety layer read them as obstacles and blocked forward motion. `WifiLink` keeps only points 0.10–0.60 m above
+   the floor.
+4. **Goal positions.** The session helper first used the checklist's default goal offsets (e.g. G2 1 m left), not
+   the single taped mark; the dog "leaned" towards a point that was not the tape. All goals are now (3.0, 0.0), and
+   the Part A meta files were corrected the same way (the old value kept as `goal_fwd_left_m_helper_default`).
+
+### 10.4 Limits seen on the real dog
+
+* **No reverse.** The actor's forward command is 0–0.30 m/s; when the safety layer blocks forward (a wall or object
+  within 0.40 m), the dog can only turn in place. A goal or gap close to an obstacle can trap it.
+* **Low objects are invisible.** Below 10 cm the Wi-Fi map is floor noise, so neither the actor nor the safety
+  layer sees them; one excluded run touched a low object. Low clutter must be removed from the course.
+* **Small sample, one room, one session**: 13 counted runs to one goal distance (3 m). The numbers show the
+  sim-trained policy transfers; they do not measure its success rate precisely.
 
 ## 11. Discussion and limitations
 
 **What the results support.**
+
+* The policy transfers to the real dog without any real-world training: 11/13 tape-measured arrivals on four
+  courses with the safety layer, once a mirror-symmetric actor removed a one-sided bias learned in the twin
+  (section 10). The real runs also showed two gaps the simulator did not: the actor cannot reverse out of a
+  blocked position, and the Wi-Fi LiDAR cannot see objects under 10 cm.
 
 * A DreamerV3 agent trained only in a cheap 2-D twin of the Go2 (60k env steps, 7.6 h per seed on one CPU core)
   drives the legged MuJoCo Go2 to goals in three buildings it never saw: 95–100 % success on the standard set and

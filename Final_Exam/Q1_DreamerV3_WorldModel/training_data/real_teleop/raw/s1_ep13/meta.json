@@ -1,0 +1,22 @@
+{
+ "session": "s1",
+ "episode": 13,
+ "goal_fwd_left_m": [
+  3.0,
+  0.0
+ ],
+ "notes": "G4, obstacles: a chair + a bin, path must go round them",
+ "drive": "laptop keyboard",
+ "link": "wifi",
+ "steps": 159,
+ "seconds": 15.8,
+ "recorded": "2026-12-06 20:28:16",
+ "rate_hz": 10,
+ "lidar_topic": "WebRTC LiDAR voxel map (odom frame)",
+ "action_source": "SportModeState velocity (body frame)",
+ "goal_fwd_left_m_helper_default": [
+  4.0,
+  0.5
+ ],
+ "goal_note": "corrected 6 Dec: the taped goal was 3.0 m straight ahead of S for every goal (the helper had the checklist's default offsets); confirmed by where each drive ended"
+}

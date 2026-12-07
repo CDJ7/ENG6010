@@ -31,13 +31,45 @@ import numpy as np  # noqa: E402
 from envs.go2_nav_2d import action_to_cmd  # noqa: E402
 
 
+FLIP = np.array([1.0, -1.0, -1.0], np.float32)          # action / velocity: vx kept, vy and wz change sign
+MIRROR_IDX = (-np.arange(36)) % 36                       # LiDAR sector k (angle 10k deg) <-> sector -k
+
+
+def mirror_obs(o):
+    return {"lidar": np.asarray(o["lidar"])[MIRROR_IDX], "goal": np.array([o["goal"][0], -o["goal"][1]], np.float32),
+            "vel": (np.asarray(o["vel"]) * FLIP).astype(np.float32),
+            "prev_action": (np.asarray(o["prev_action"]) * FLIP).astype(np.float32)}
+
+
+class MirrorPolicy:
+    """The trained actor made exactly left-right symmetric: one copy sees the world, a second (own recurrent state)
+    sees its mirror image (LiDAR sectors swapped, goal angle, vy, wz and previous action negated); the second
+    action is mirrored back and the two are averaged. Found on the real dog (6 Dec): the raw actor leans right
+    (vy < 0 on 65-97 % of steps, also on mirrored real inputs offline), so it only ever side-stepped right and
+    got stuck when the right was blocked. Averaging with the mirror cancels any built-in side preference; the
+    side it chooses then comes from the scene. Both copies are fed the executed (averaged) action."""
+
+    def __init__(self, agent):
+        from scripts.rollout import AgentPolicy
+        self.a, self.b = AgentPolicy(agent, explore=False), AgentPolicy(agent, explore=False)
+
+    def __call__(self, obs, first):
+        a1 = self.a(obs, first)
+        a2 = self.b(mirror_obs(obs), first) * FLIP
+        act = ((a1 + a2) / 2).astype(np.float32)
+        self.a.prev, self.b.prev = act[None].copy(), (act * FLIP)[None].astype(np.float32)
+        return act
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--link", choices=["go2", "sim"], required=True)
+    ap.add_argument("--link", choices=["go2", "wifi", "sim"], required=True)
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--goal", nargs=2, type=float, metavar=("FWD", "LEFT"), help="goal from the start pose (m)")
     ap.add_argument("--run", default=None, help="name of this run (log folder)")
-    ap.add_argument("--iface")
+    ap.add_argument("--iface", help="--link go2: Ethernet interface on 192.168.123.x")
+    from common.wifi_link import WifiLink, add_wifi_args
+    add_wifi_args(ap)
     ap.add_argument("--max-seconds", type=float, default=60.0)
     ap.add_argument("--arrive", type=float, default=0.35)
     ap.add_argument("--no-safety", action="store_true", help="simulator only: refuse with --link go2")
@@ -45,10 +77,12 @@ def main():
     ap.add_argument("--sim-episode", type=int, default=0)
     ap.add_argument("--body-height", type=float, default=0.31)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--no-symmetric", action="store_true",
+                    help="use the raw policy (default: average it with its left-right mirror image, see MirrorPolicy)")
     a = ap.parse_args()
-    if a.link == "go2" and a.no_safety:
+    if a.link != "sim" and a.no_safety:
         raise SystemExit("--no-safety is for the simulator only")
-    if a.link == "go2" and a.goal is None:
+    if a.link != "sim" and a.goal is None:
         raise SystemExit("--goal FWD LEFT is required on the real dog")
     import torch
     torch.manual_seed(a.seed)
@@ -60,7 +94,7 @@ def main():
     agent = Agent(AgentConfig(**ck["cfg"]))
     agent.load_state_dict(ck["state"])
     agent.eval()
-    pol = AgentPolicy(agent, explore=False)
+    pol = AgentPolicy(agent, explore=False) if a.no_symmetric else MirrorPolicy(agent)
 
     scene = None
     if a.link == "sim":
@@ -71,7 +105,8 @@ def main():
     else:
         print("REAL ROBOT: the dog will walk on its own. Clear the area, keep the remote in hand.\n"
               "Press any key in this terminal (or use the remote) to stop it.", flush=True)
-        sess = RealGo2Session(Go2Link(iface=a.iface, max_speed=0.30, stand=True), body_height=a.body_height)
+        sess = RealGo2Session((WifiLink(ip=a.ip, aes_key=a.aes_key, max_speed=0.30, stand=True) if a.link == "wifi"
+                               else Go2Link(iface=a.iface, max_speed=0.30, stand=True)), body_height=a.body_height)
     st = sess.state()
     p0 = np.array([st.position[0], st.position[1], st.yaw])
     if a.goal is not None:
@@ -127,7 +162,7 @@ def main():
             sess.stop()
         finally:
             flog.close()
-            summary = {"run": run, "link": a.link, "ckpt": a.ckpt, "goal_odom": np.round(goal, 3).tolist(),
+            summary = {"run": run, "link": a.link, "ckpt": a.ckpt, "policy": "raw" if a.no_symmetric else "mirror-symmetric", "goal_odom": np.round(goal, 3).tolist(),
                        "goal_fwd_left_m": a.goal, "result": reason, "steps": n,
                        "seconds": round(sess.time - t0, 1), "path_m": round(path, 3),
                        "final_dist_m": round(float(obs["goal"][0]), 3), "interventions": inter,

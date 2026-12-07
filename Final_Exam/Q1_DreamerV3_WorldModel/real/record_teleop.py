@@ -48,8 +48,12 @@ def sport_velocity(link, yaw):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--link", choices=["go2", "sim"], default="go2")
-    ap.add_argument("--iface")
+    ap.add_argument("--link", choices=["go2", "wifi", "sim"], default="go2")
+    ap.add_argument("--iface", help="--link go2: Ethernet interface on 192.168.123.x")
+    from common.wifi_link import WifiLink, add_wifi_args
+    add_wifi_args(ap)
+    ap.add_argument("--drive", choices=["remote", "keyboard"], default="remote",
+                    help="--link wifi: keyboard = drive from this laptop (W/A/S/D/Q/E, ESC ends the recording)")
     ap.add_argument("--session", required=True, help="lab session id, e.g. s1 (data are split by session)")
     ap.add_argument("--episode", type=int, default=0)
     ap.add_argument("--goal", nargs=2, type=float, metavar=("FWD", "LEFT"),
@@ -67,18 +71,30 @@ def main():
         scene = MujocoNavScene("csi_office", w.prims, start, yaw, goal, link=False)
         link = SimLink(scene.sim)
     else:
-        link = Go2Link(iface=a.iface, control=False)          # sensors only: nothing here can move the dog
-    s = RealGo2Session(link, keys=True, body_height=a.body_height)
+        link = (WifiLink(ip=a.ip, aes_key=a.aes_key, control=a.drive == "keyboard", stand=False,
+                          keyboard=a.drive == "keyboard") if a.link == "wifi"
+                else Go2Link(iface=a.iface, control=False))          # sensors only: nothing here can move the dog
+    s = RealGo2Session(link, keys=a.drive != "keyboard", body_height=a.body_height)
     out = RAW / f"{a.session}_ep{a.episode:02d}"
     out.mkdir(parents=True, exist_ok=True)
     ob = Go2Observer(s, goal_xy=(0.0, 0.0))
     log = {k: [] for k in ("t", "pose", "sport_vel_body", "vel_fd", "lidar36", "scan360")}
-    print(f"Recording {out.name}. Drive with the Unitree controller; press any key here to stop.", flush=True)
+    kb = a.link == "wifi" and a.drive == "keyboard"
+    if kb:
+        from common.wifi_link import KEY_HELP, QuietTTY
+        print(KEY_HELP, flush=True)
+        print(f"Recording {out.name}" + (f": '{a.instruction}'" if hasattr(a, "instruction") else "")
+              + ". Drive with the keys; ESC stops the recording.", flush=True)
+        tty = QuietTTY().__enter__()
+    else:
+        tty = None
+        print(f"Recording {out.name}. Drive with the Unitree controller; press any key here to stop.", flush=True)
     t0 = s.time
     t_next = time.monotonic()
     sim_drive = np.array([0.25, 0.0, 0.15])                   # --link sim only: the simulator walks a slow arc
     try:
-        while not (s.keys and s.keys.pressed.is_set()):
+        while not (s.keys and s.keys.pressed.is_set()) \
+                and not (kb and link.tele.quit_event.is_set()):
             if a.seconds and s.time - t0 > a.seconds:
                 break
             obs, pose, scan = ob.observe(np.zeros(3))
@@ -104,12 +120,14 @@ def main():
     except KeyboardInterrupt:
         pass
     finally:
+        if tty is not None:
+            tty.__exit__(None, None, None)
         arr = {k: np.asarray(v, np.float32) for k, v in log.items()}
         np.savez_compressed(out / "log.npz", **arr)
-        meta = {"session": a.session, "episode": a.episode, "goal_fwd_left_m": a.goal, "notes": a.notes,
+        meta = {"session": a.session, "episode": a.episode, "goal_fwd_left_m": a.goal, "notes": a.notes, "drive": "laptop keyboard" if kb else "Unitree remote",
                 "link": a.link, "steps": len(log["t"]), "seconds": round(float(log["t"][-1]) if log["t"] else 0, 1),
                 "recorded": time.strftime("%Y-%m-%d %H:%M:%S"), "rate_hz": 10,
-                "lidar_topic": "rt/utlidar/cloud_deskewed", "action_source": "SportModeState velocity (body frame)"}
+                "lidar_topic": "WebRTC LiDAR voxel map (odom frame)" if a.link == "wifi" else "rt/utlidar/cloud_deskewed", "action_source": "SportModeState velocity (body frame)"}
         (out / "meta.json").write_text(json.dumps(meta, indent=1))
         s.close()
         print(f"{meta['steps']} steps -> {out}")

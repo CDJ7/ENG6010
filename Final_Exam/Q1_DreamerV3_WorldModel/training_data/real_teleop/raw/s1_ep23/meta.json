@@ -1,0 +1,14 @@
+{
+ "session": "s1",
+ "episode": 23,
+ "goal_fwd_left_m": null,
+ "notes": "wander, no goal",
+ "drive": "laptop keyboard",
+ "link": "wifi",
+ "steps": 194,
+ "seconds": 19.3,
+ "recorded": "2026-12-06 21:03:32",
+ "rate_hz": 10,
+ "lidar_topic": "WebRTC LiDAR voxel map (odom frame)",
+ "action_source": "SportModeState velocity (body frame)"
+}

@@ -1,0 +1,24 @@
+{
+ "run": "G4_try8",
+ "link": "wifi",
+ "ckpt": "results/runs/main_s0/final.pt",
+ "policy": "mirror-symmetric",
+ "goal_odom": [
+  17.241,
+  -18.89
+ ],
+ "goal_fwd_left_m": [
+  3.0,
+  0.0
+ ],
+ "result": "arrived",
+ "steps": 151,
+ "seconds": 15.1,
+ "path_m": 2.892,
+ "final_dist_m": 0.347,
+ "interventions": 72,
+ "intervention_rate": 0.477,
+ "safety": true,
+ "sim_env": null,
+ "sim_episode": null
+}

@@ -1,0 +1,23 @@
+{
+ "run": "G4_try1",
+ "link": "wifi",
+ "ckpt": "results/runs/main_s0/final.pt",
+ "goal_odom": [
+  15.782,
+  -0.43
+ ],
+ "goal_fwd_left_m": [
+  4.0,
+  0.5
+ ],
+ "result": "operator stop: key b'w' pressed in the terminal",
+ "steps": 196,
+ "seconds": 19.6,
+ "path_m": 0.012,
+ "final_dist_m": 4.032,
+ "interventions": 0,
+ "intervention_rate": 0.0,
+ "safety": true,
+ "sim_env": null,
+ "sim_episode": null
+}

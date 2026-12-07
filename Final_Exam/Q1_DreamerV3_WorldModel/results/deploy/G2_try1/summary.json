@@ -1,0 +1,23 @@
+{
+ "run": "G2_try1",
+ "link": "wifi",
+ "ckpt": "results/runs/main_s0/final.pt",
+ "goal_odom": [
+  19.98,
+  -2.789
+ ],
+ "goal_fwd_left_m": [
+  3.0,
+  1.0
+ ],
+ "result": "time limit",
+ "steps": 600,
+ "seconds": 60.0,
+ "path_m": 2.829,
+ "final_dist_m": 0.693,
+ "interventions": 554,
+ "intervention_rate": 0.923,
+ "safety": true,
+ "sim_env": null,
+ "sim_episode": null
+}

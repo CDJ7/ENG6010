@@ -1,0 +1,21 @@
+date,run,goal,fwd_m,left_m,obstacles,result_printed,tape_dist_to_goal_m,contact(y/n),takeover(y/n),video_file,notes
+2026-12-06,G4_try3,G4,4.0,0.5,"a chair + a bin, path must go round them",time limit,.47,n,n,G4_try3.mp4,Took a second to realize it was at the marked point even though it was .47 meters away
+2026-12-06,G4_try4,G4,4.0,0.5,"a chair + a bin, path must go round them",time limit,-.7,n,n,G4_try4.mp4,"It overshot the line by .35 meters, and was .7m away from the main red line"
+2026-12-06,G4_try5,G4,4.0,0.5,"a chair + a bin, path must go round them",time limit,.1,n,n,G4_try5.mp4,It went to the same wall as all other runs
+2026-12-06,G1_try1,G1,3.0,0.0,none (straight line),arrived,0,n,n,G1_try1.mp4,Followed the straight line but was slightly crooked
+2026-12-06,G1_try2,G1,3.0,0.0,none (straight line),arrived,.37,n,n,G1_try2.mp4,It slightly undershot the marked line
+2026-12-06,G1_try3,G1,3.0,0.0,none (straight line),arrived,.18,n,n,G1_try3.mp4,It went at a angle as it tried to go straight
+2026-12-06,G2_try1,G2,3.0,1.0,one box on the straight line at 1.5 m forward,time limit,1.0,n,n,G2_try1.mp4,
+2026-12-06,G2_try2,G2,3.0,1.0,one box on the straight line at 1.5 m forward,time limit,1.5,n,n,G2_try2.mp4,
+2026-12-06,G2_try3,G2,3.0,1.0,one box on the straight line at 1.5 m forward,time limit,0.7,y,n,G2_try3.mp4,It stilld didnt make it to the right spot
+2026-12-06,G2_try4,G2,3.0,1.0,one box on the straight line at 1.5 m forward,arrived,0,n,n,G2_try4.mp4,
+2026-12-06,G2_try5,G2,3.0,0.0,one box on the straight line at 1.5 m forward,arrived,0.25,n,n,G2_try5.mp4,
+2026-12-06,G3_try1,G3,3.0,0.0,two boxes forming a gap ~1.0 m wide,time limit,1.0,n,n,G3_try1.mp4,
+2026-12-06,G3_try2,G3,3.0,0.0,two boxes forming a gap ~1.0 m wide,arrived,0.20,n,n,G3_try2.mp4,
+2026-12-06,G3_try3,G3,3.0,0.0,two boxes forming a gap ~1.0 m wide,arrived,0.07,n,n,G3_try3.mp4,
+2026-12-06,G3_try4,G3,3.0,0.0,two boxes forming a gap ~1.0 m wide,arrived,0.17,n,n,G3_try4.mp4,
+2026-12-06,G2_try6,G2,3.0,0.0,one box on the straight line at 1.5 m forward,arrived,.07,n,n,G2_try6.mp4,
+2026-12-06,G2_try7,G2,3.0,0.0,one box on the straight line at 1.5 m forward,arrived,0.30,n,n,G2_try7.mp4,
+2026-12-06,G4_try6,G4,3.0,0.0,"a chair + a bin, path must go round them",arrived,0.20,n,n,G4_try6.mp4,
+2026-12-06,G4_try7,G4,3.0,0.0,"a chair + a bin, path must go round them",arrived,0.34,n,n,G4_try7.mp4,
+2026-12-06,G4_try8,G4,3.0,0.0,"a chair + a bin, path must go round them",arrived,0.08,n,n,G4_try8.mp4,

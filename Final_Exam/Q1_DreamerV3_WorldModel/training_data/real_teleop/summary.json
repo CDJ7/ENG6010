@@ -1,0 +1,202 @@
+{
+ "episodes": 24,
+ "steps": 4309,
+ "minutes": 7.18,
+ "sessions": [
+  "s1"
+ ],
+ "rows": [
+  {
+   "file": "s1_ep00.npz",
+   "session": "s1",
+   "steps": 115,
+   "return": 12.090953826904297,
+   "arrived": true,
+   "collision": false
+  },
+  {
+   "file": "s1_ep01.npz",
+   "session": "s1",
+   "steps": 127,
+   "return": 1.7234301567077637,
+   "arrived": false,
+   "collision": false
+  },
+  {
+   "file": "s1_ep02.npz",
+   "session": "s1",
+   "steps": 114,
+   "return": 12.093708038330078,
+   "arrived": true,
+   "collision": false
+  },
+  {
+   "file": "s1_ep03.npz",
+   "session": "s1",
+   "steps": 324,
+   "return": 1.023751974105835,
+   "arrived": false,
+   "collision": false
+  },
+  {
+   "file": "s1_ep04.npz",
+   "session": "s1",
+   "steps": 313,
+   "return": 11.090749740600586,
+   "arrived": true,
+   "collision": false
+  },
+  {
+   "file": "s1_ep05.npz",
+   "session": "s1",
+   "steps": 167,
+   "return": 12.0869779586792,
+   "arrived": true,
+   "collision": false
+  },
+  {
+   "file": "s1_ep06.npz",
+   "session": "s1",
+   "steps": 314,
+   "return": 11.102662086486816,
+   "arrived": true,
+   "collision": false
+  },
+  {
+   "file": "s1_ep07.npz",
+   "session": "s1",
+   "steps": 124,
+   "return": 12.05171012878418,
+   "arrived": true,
+   "collision": false
+  },
+  {
+   "file": "s1_ep08.npz",
+   "session": "s1",
+   "steps": 124,
+   "return": 11.659754753112793,
+   "arrived": true,
+   "collision": false
+  },
+  {
+   "file": "s1_ep09.npz",
+   "session": "s1",
+   "steps": 29,
+   "return": 10.079800605773926,
+   "arrived": true,
+   "collision": false
+  },
+  {
+   "file": "s1_ep10.npz",
+   "session": "s1",
+   "steps": 99,
+   "return": 12.186330795288086,
+   "arrived": true,
+   "collision": false
+  },
+  {
+   "file": "s1_ep11.npz",
+   "session": "s1",
+   "steps": 167,
+   "return": 11.787019729614258,
+   "arrived": true,
+   "collision": false
+  },
+  {
+   "file": "s1_ep12.npz",
+   "session": "s1",
+   "steps": 105,
+   "return": 12.14934253692627,
+   "arrived": true,
+   "collision": false
+  },
+  {
+   "file": "s1_ep13.npz",
+   "session": "s1",
+   "steps": 159,
+   "return": 1.85731840133667,
+   "arrived": false,
+   "collision": false
+  },
+  {
+   "file": "s1_ep14.npz",
+   "session": "s1",
+   "steps": 168,
+   "return": 11.781205177307129,
+   "arrived": true,
+   "collision": false
+  },
+  {
+   "file": "s1_ep15.npz",
+   "session": "s1",
+   "steps": 175,
+   "return": 11.811392784118652,
+   "arrived": true,
+   "collision": false
+  },
+  {
+   "file": "s1_ep16.npz",
+   "session": "s1",
+   "steps": 391,
+   "return": 10.693718910217285,
+   "arrived": true,
+   "collision": false
+  },
+  {
+   "file": "s1_ep17.npz",
+   "session": "s1",
+   "steps": 160,
+   "return": 11.866960525512695,
+   "arrived": true,
+   "collision": false
+  },
+  {
+   "file": "s1_ep18.npz",
+   "session": "s1",
+   "steps": 179,
+   "return": 12.074176788330078,
+   "arrived": true,
+   "collision": false
+  },
+  {
+   "file": "s1_ep19.npz",
+   "session": "s1",
+   "steps": 319,
+   "return": 10.130786895751953,
+   "arrived": true,
+   "collision": false
+  },
+  {
+   "file": "s1_ep20.npz",
+   "session": "s1",
+   "steps": 181,
+   "return": 12.562373161315918,
+   "arrived": true,
+   "collision": false
+  },
+  {
+   "file": "s1_ep21.npz",
+   "session": "s1",
+   "steps": 186,
+   "return": 11.547086715698242,
+   "arrived": true,
+   "collision": false
+  },
+  {
+   "file": "s1_ep22.npz",
+   "session": "s1",
+   "steps": 111,
+   "return": 11.753684997558594,
+   "arrived": true,
+   "collision": false
+  },
+  {
+   "file": "s1_ep23.npz",
+   "session": "s1",
+   "steps": 158,
+   "return": 11.784886360168457,
+   "arrived": true,
+   "collision": false
+  }
+ ]
+}
