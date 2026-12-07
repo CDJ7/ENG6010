@@ -1,0 +1,54 @@
+part_a real_train ep 0 target 'red vacuum' instr 'go to the red vacuum' layout L1, start S exit 0
+part_a real_train ep 1 target 'red vacuum' instr 'go to the red vacuum' layout L1, start S exit 1
+part_a real_train ep 1 target 'red box' instr 'go to the red box' layout L1, start S exit 0
+part_a real_train ep 2 target 'black backpack' instr 'walk to the black backpack' layout L1, start S exit 0
+part_a real_train ep 3 target 'red vacuum' instr 'navigate to the red vacuum' layout L1, start S exit 0
+part_a real_train ep 4 target 'blue bin' instr 'go to the blue bin and stop' layout L1, start S exit 0
+part_a real_train ep 5 target 'red box' instr 'find the red box' layout L1, start S2 exit 0
+part_a real_train ep 6 target 'black backpack' instr 'turn around and go to the black backpack' layout L1, start S2 exit 1
+part_a real_train ep 6 target 'red vacuum' instr 'walk over to the red vacuum and stop in front of it' layout L1, start S2 exit 0
+part_a real_train ep 7 target 'blue bin' instr 'move to the blue bin' layout L1, start S2 exit 0
+part_a real_train ep 8 target 'red box' instr 'go to the red box' layout L1, start S3 exit 1
+part_a real_train ep 8 target 'black backpack' instr 'walk to the black backpack' layout L1, start S3 exit 0
+part_a real_train ep 9 target 'red vacuum' instr 'navigate to the red vacuum' layout L1, start S3 exit 0
+part_a real_train ep 10 target 'blue bin' instr 'turn around and stop at the blue bin' layout L1, start S3 exit 0
+part_a real_train ep 11 target 'red box' instr 'find the red box' layout L1, start S exit 0
+part_a real_train ep 12 target 'black backpack' instr 'head to the backpack that is black' layout L1, start S exit 0
+part_a real_train ep 13 target 'red vacuum' instr 'walk over to the red vacuum and stop in front of it' layout L1, start S exit 0
+part_a real_train ep 14 target 'blue bin' instr 'move to the blue bin' layout L1, start S exit 1
+part_a real_train ep 14 target 'red box' instr 'go to the red box' layout L1, start S2 exit 0
+part_a real_train ep 15 target 'black backpack' instr 'turn around and go to the black backpack' layout L1, start S2 exit 0
+part_a real_train ep 16 target 'red vacuum' instr 'navigate to the red vacuum' layout L1, start S2 exit 0
+part_a real_train ep 17 target 'blue bin' instr 'go to the blue bin and stop' layout L1, start S2 exit 1
+part_a real_train ep 17 target 'red box' instr 'find the red box' layout L1, start S3 exit 0
+part_a real_train ep 18 target 'black backpack' instr 'head to the backpack that is black' layout L1, start S3 exit 1
+part_a real_train ep 18 target 'red vacuum' instr 'walk over to the red vacuum and stop in front of it' layout L1, start S3 exit 0
+part_a real_train ep 19 target 'blue bin' instr 'turn around and stop at the blue bin' layout L1, start S3 exit 0
+part_a real_train ep 20 target 'red box' instr 'go to the red box' layout L1, start S exit 0
+part_a real_train ep 21 target 'black backpack' instr 'walk to the black backpack' layout L1, start S exit 0
+part_a real_train ep 22 target 'red vacuum' instr 'navigate to the red vacuum' layout L1, start S exit 0
+part_a real_train ep 23 target 'blue bin' instr 'go to the blue bin and stop' layout L1, start S exit 0
+part_a real_train ep 24 target 'red box' instr 'find the red box' layout L1, start S2 exit 0
+part_a real_train ep 25 target 'black backpack' instr 'turn around and go to the black backpack' layout L1, start S2 exit 0
+part_a real_train ep 26 target 'red vacuum' instr 'walk over to the red vacuum and stop in front of it' layout L1, start S2 exit 0
+part_a real_train ep 27 target 'blue bin' instr 'move to the blue bin' layout L1, start S2 exit 0
+part_a real_train ep 28 target 'red box' instr 'go to the red box' layout L1, start S3 exit 0
+part_a real_train ep 29 target 'black backpack' instr 'walk to the black backpack' layout L1, start S3 exit 0
+part_a real_train ep 30 target 'red vacuum' instr 'navigate to the red vacuum' layout L1, start S3 exit 0
+part_a real_train ep 31 target 'blue bin' instr 'turn around and stop at the blue bin' layout L1, start S3 exit 0
+part_a real_train ep 32 target 'red box' instr 'find the red box' layout L1, start S exit 0
+part_a real_train ep 33 target 'black backpack' instr 'head to the backpack that is black' layout L1, start S exit 0
+part_a real_train ep 34 target 'red vacuum' instr 'walk over to the red vacuum and stop in front of it' layout L1, start S exit 0
+part_a real_train ep 35 target 'blue bin' instr 'move to the blue bin' layout L1, start S exit 1
+part_a real_train ep 35 target 'red box' instr 'go to the red box' layout L2, start S2 exit 0
+part_a real_train ep 36 target 'black backpack' instr 'turn around and go to the black backpack' layout L2, start S2 exit 0
+part_a real_train ep 37 target 'red vacuum' instr 'navigate to the red vacuum' layout L2, start S2 exit 0
+part_a real_train ep 38 target 'blue bin' instr 'go to the blue bin and stop' layout L2, start S2 exit 1
+part_a real_train ep 38 target 'red box' instr 'find the red box' layout L2, start S3 exit 0
+part_a real_train ep 39 target 'black backpack' instr 'head to the backpack that is black' layout L2, start S3 exit 0
+part_a real_train ep 40 target 'red vacuum' instr 'walk over to the red vacuum and stop in front of it' layout L2, start S3 exit 0
+part_a real_train ep 41 target 'blue bin' instr 'turn around and stop at the blue bin' layout L2, start S3 exit 0
+part_a real_train ep 42 target 'red box' instr 'go to the red box' layout L2, start S exit 0
+part_a real_train ep 43 target 'black backpack' instr 'walk to the black backpack' layout L2, start S exit 0
+part_a real_train ep 44 target 'red vacuum' instr 'navigate to the red vacuum' layout L2, start S exit 0
+part_a real_train ep 45 target 'blue bin' instr 'go to the blue bin and stop' layout L2, start S exit 0

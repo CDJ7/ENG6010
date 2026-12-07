@@ -1,0 +1,28 @@
+{
+ "session": "s1",
+ "episode": 0,
+ "split": "real_train",
+ "instruction": "go to the red vacuum",
+ "target_name": "red vacuum",
+ "objects_named": [
+  "red vacuum",
+  "blue bin",
+  "black backpack",
+  "red box"
+ ],
+ "notes": "layout L1, start S",
+ "link": "wifi",
+ "frames": 57,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "expert": {
+  "success": false,
+  "collision": false,
+  "source": "operator verdict"
+ },
+ "action_source": "SportModeState velocity (body frame)",
+ "recorded": "2026-12-06 18:05:00"
+}

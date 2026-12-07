@@ -1,0 +1,29 @@
+{
+ "session": "s1",
+ "episode": 26,
+ "split": "real_train",
+ "instruction": "walk over to the red vacuum and stop in front of it",
+ "target_name": "red vacuum",
+ "objects_named": [
+  "red box",
+  "black backpack",
+  "red vacuum",
+  "blue bin"
+ ],
+ "notes": "layout L1, start S2",
+ "link": "wifi",
+ "drive": "laptop keyboard",
+ "frames": 359,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "expert": {
+  "success": true,
+  "collision": false,
+  "source": "operator verdict"
+ },
+ "action_source": "SportModeState velocity (body frame)",
+ "recorded": "2026-12-06 18:57:23"
+}

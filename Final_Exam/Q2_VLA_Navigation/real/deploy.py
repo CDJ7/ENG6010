@@ -34,8 +34,10 @@ import numpy as np  # noqa: E402
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--link", choices=["go2", "sim"], required=True)
-    ap.add_argument("--iface")
+    ap.add_argument("--link", choices=["go2", "wifi", "sim"], required=True)
+    ap.add_argument("--iface", help="--link go2: Ethernet interface on 192.168.123.x")
+    from common.wifi_link import WifiLink, add_wifi_args
+    add_wifi_args(ap)
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--instruction", required=True)
     ap.add_argument("--device", default="cpu")
@@ -48,7 +50,7 @@ def main():
     ap.add_argument("--run")
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
-    if a.link == "go2" and a.no_safety:
+    if a.link != "sim" and a.no_safety:
         raise SystemExit("--no-safety is for the simulator only")
     import torch
     torch.manual_seed(a.seed)
@@ -66,7 +68,8 @@ def main():
     else:
         print("REAL ROBOT: the dog will walk on its own. Clear the area, keep the remote in hand.\n"
               "Press any key in this terminal (or use the remote) to stop it.", flush=True)
-        sess = RealGo2Session(Go2Link(iface=a.iface, max_speed=0.30, stand=True))
+        sess = RealGo2Session((WifiLink(ip=a.ip, aes_key=a.aes_key, max_speed=0.30, stand=True) if a.link == "wifi"
+                               else Go2Link(iface=a.iface, max_speed=0.30, stand=True)))
     run = a.run or f"{a.link}_{time.strftime('%Y%m%d_%H%M%S')}"
     out = Q2 / "results" / "deploy" / run
     out.mkdir(parents=True, exist_ok=True)
@@ -123,13 +126,13 @@ def main():
                 summary.update(sim_split=a.sim_split, sim_episode=a.sim_episode, outcome=scene.outcome())
             (out / "summary.json").write_text(json.dumps(summary, indent=1, default=float))
             print(json.dumps(summary, indent=1, default=float))
+            if scene is None:
+                sess.close()                # release the dog link first (an open WebRTC link stalls ffmpeg's start)
             if frames:
                 from common.video import write_mp4
                 write_mp4(frames, out / "front.mp4", fps=10)
             if scene is not None:
                 scene.close()
-            else:
-                sess.close()
 
 
 if __name__ == "__main__":

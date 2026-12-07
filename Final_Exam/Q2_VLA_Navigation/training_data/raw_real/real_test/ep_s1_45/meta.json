@@ -1,0 +1,29 @@
+{
+ "session": "s1",
+ "episode": 45,
+ "split": "real_test",
+ "instruction": "go to the blue bin and stop",
+ "target_name": "blue bin",
+ "objects_named": [
+  "red box",
+  "black backpack",
+  "red vacuum",
+  "blue bin"
+ ],
+ "notes": "layout L2, start S (moved from real_train: recorded as the held-out L2 set)",
+ "link": "wifi",
+ "drive": "laptop keyboard",
+ "frames": 169,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "expert": {
+  "success": true,
+  "collision": false,
+  "source": "operator verdict"
+ },
+ "action_source": "SportModeState velocity (body frame)",
+ "recorded": "2026-12-06 19:17:33"
+}

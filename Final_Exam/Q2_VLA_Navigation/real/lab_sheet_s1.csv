@@ -1,0 +1,1 @@
+date,run,checkpoint,layout,start,instruction,target,phrasing(train/test),result_printed,nose_to_target_m,nearest_other_object,nose_to_nearest_other_m,success(y/n),wrong_object(y/n),contact(y/n),takeover(y/n),video_file,notes

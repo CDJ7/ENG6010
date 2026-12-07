@@ -1,5 +1,12 @@
 # Q2 lab checklist: Room 101 (SmolVLA language-instructed navigation on the real Go2)
 
+> **Connection (6 Dec 2026): the dog is reached over the lab router at `192.168.0.10` (WebRTC, `--link wifi`,
+> the same connection as the dog repo's `scripts/real_mission.py --ip 192.168.0.10`), not the Ethernet/DDS link.**
+> Check: `ping -c 2 192.168.0.10`. `--ip <addr>` if the dog's address changes. Python: `~/go2venv/bin/python`
+> for recording and Q1; `~/venv_vla/bin/python` for the SmolVLA deploy (Q2). Over this link the LiDAR is the
+> dog's voxel map and a take-over with the remote is not detected by the script: **press any key in the terminal
+> to stop a run** (the remote still controls the dog). `--link go2` (Ethernet, 192.168.123.161) still works.
+
 **Part A never makes the dog move by itself** (you drive with the Unitree remote; the laptop only records).
 **Part B is the only part where the dog walks on its own** (SmolVLA drives, Phase 2's safety layer has the
 last word). Claude never runs Part B.
@@ -41,9 +48,9 @@ then answer the y/n question (did it end within 0.75 m of the target, closest to
 
 ```bash
 cd ~/ENG6010/Final_Exam/Q2_VLA_Navigation
-python real/record_demos.py --session s1 --episode 0 --split real_train --instruction "go to the red box" \
+~/go2venv/bin/python real/record_demos.py --link wifi --session s1 --episode 0 --split real_train --instruction "go to the red box" \
     --target "red box" --objects "red box" "blue box" "red chair" "orange cone" 2>&1 | tee -a logs_s1.txt
-python real/record_demos.py --session s1 --episode 1 --split real_train --instruction "walk to the blue box" \
+~/go2venv/bin/python real/record_demos.py --link wifi --session s1 --episode 1 --split real_train --instruction "walk to the blue box" \
     --target "blue box" --objects "red box" "blue box" "red chair" "orange cone" 2>&1 | tee -a logs_s1.txt
 # ... --episode counting up
 ```
@@ -59,8 +66,8 @@ Layout L2. Rules: one person holds the remote the whole time; nobody within 1 m 
 the first sign of anything unexpected (any key in the terminal, or the remote).
 
 ```bash
-python real/deploy.py --link go2 --ckpt <ckpt> --instruction "go to the red box" --run L2_redbox_1 2>&1 | tee -a logs_s1.txt
-python real/deploy.py --link go2 --ckpt <ckpt> --instruction "please approach the blue box" --run L2_bluebox_1 2>&1 | tee -a logs_s1.txt
+~/venv_vla/bin/python real/deploy.py --link wifi --ckpt <ckpt> --instruction "go to the red box" --run L2_redbox_1 2>&1 | tee -a logs_s1.txt
+~/venv_vla/bin/python real/deploy.py --link wifi --ckpt <ckpt> --instruction "please approach the blue box" --run L2_bluebox_1 2>&1 | tee -a logs_s1.txt
 ```
 - [ ] 10 runs with training phrasings + 5 with held-out phrasings ("please approach the …", "make your way to
   the …", "stop next to the …"), targets spread over the objects.

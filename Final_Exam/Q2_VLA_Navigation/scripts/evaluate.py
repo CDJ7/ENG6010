@@ -138,6 +138,7 @@ def main():
     ap.add_argument("--first", type=int, default=0)
     ap.add_argument("--instruction", choices=["normal", "blank", "shuffled"], default="normal")
     ap.add_argument("--n-action-steps", type=int, default=10)
+    ap.add_argument("--device", default="cpu", help="cpu or cuda for the SmolVLA forward pass")
     ap.add_argument("--no-safety", action="store_true")
     ap.add_argument("--max-steps", type=int, default=600)
     ap.add_argument("--video", type=int, default=0, help="save front-camera videos of the first N episodes")
@@ -159,7 +160,7 @@ def main():
         torch.set_num_threads(a.threads)
         from collect_sim_demos import spec_for
         from vla.policy import SmolVLAController
-        ctl = SmolVLAController(a.ckpt, a.n_action_steps)
+        ctl = SmolVLAController(a.ckpt, a.n_action_steps, device=a.device)
         rng = np.random.default_rng(a.seed)
         specs = [spec_for(a.split, i) for i in range(a.first, a.first + a.episodes)]
         part = OUT / f"{tag}_{a.split}.partial.jsonl"

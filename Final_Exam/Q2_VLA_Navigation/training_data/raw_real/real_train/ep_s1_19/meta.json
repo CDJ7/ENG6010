@@ -1,0 +1,29 @@
+{
+ "session": "s1",
+ "episode": 19,
+ "split": "real_train",
+ "instruction": "turn around and stop at the blue bin",
+ "target_name": "blue bin",
+ "objects_named": [
+  "red box",
+  "black backpack",
+  "red vacuum",
+  "blue bin"
+ ],
+ "notes": "layout L1, start S3",
+ "link": "wifi",
+ "drive": "laptop keyboard",
+ "frames": 166,
+ "fps": 10,
+ "image_size": [
+  320,
+  240
+ ],
+ "expert": {
+  "success": true,
+  "collision": false,
+  "source": "operator verdict"
+ },
+ "action_source": "SportModeState velocity (body frame)",
+ "recorded": "2026-12-06 18:48:54"
+}

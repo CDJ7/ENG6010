@@ -50,8 +50,12 @@ def sport_velocity(link, yaw):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--link", choices=["go2", "sim"], default="go2")
-    ap.add_argument("--iface")
+    ap.add_argument("--link", choices=["go2", "wifi", "sim"], default="go2")
+    ap.add_argument("--iface", help="--link go2: Ethernet interface on 192.168.123.x")
+    from common.wifi_link import WifiLink, add_wifi_args
+    add_wifi_args(ap)
+    ap.add_argument("--drive", choices=["remote", "keyboard"], default="remote",
+                    help="--link wifi: keyboard = drive from this laptop (W/A/S/D/Q/E, ESC ends the recording)")
     ap.add_argument("--session", required=True)
     ap.add_argument("--episode", type=int, default=0)
     ap.add_argument("--split", default="real_train", help="real_train / real_test")
@@ -72,18 +76,30 @@ def main():
         sim, s = scene.sim, scene.session
         link = s.link
     else:
-        link = Go2Link(iface=a.iface, control=False)              # sensors only: nothing here can move the dog
-        s = RealGo2Session(link, keys=True)
+        link = (WifiLink(ip=a.ip, aes_key=a.aes_key, control=a.drive == "keyboard", stand=False,
+                          keyboard=a.drive == "keyboard") if a.link == "wifi"
+                else Go2Link(iface=a.iface, control=False))              # sensors only: nothing here can move the dog
+        s = RealGo2Session(link, keys=a.drive != "keyboard")
     out = RAW / a.split / f"ep_{a.session}_{a.episode:02d}"
     if (out / "meta.json").exists():
         raise SystemExit(f"{out} exists: use another --episode")
     out.mkdir(parents=True, exist_ok=True)
     rec = Recorder(s)
     acts, frames, states, poses, ts = [], [], [], [], []
-    print(f"Recording {out.name}: '{a.instruction}'. Drive with the Unitree controller; any key here stops.", flush=True)
+    kb = a.link == "wifi" and a.drive == "keyboard"
+    if kb:
+        from common.wifi_link import KEY_HELP, QuietTTY
+        print(KEY_HELP, flush=True)
+        print(f"Recording {out.name}" + (f": '{a.instruction}'" if hasattr(a, "instruction") else "")
+              + ". Drive with the keys; ESC stops the recording.", flush=True)
+        tty = QuietTTY().__enter__()
+    else:
+        tty = None
+        print(f"Recording {out.name}: '{a.instruction}'. Drive with the Unitree controller; any key here stops.", flush=True)
     t0, t_next = s.time, time.monotonic()
     try:
-        while not (getattr(s, "keys", None) and s.keys.pressed.is_set()):
+        while not (getattr(s, "keys", None) and s.keys.pressed.is_set()) \
+                and not (kb and link.tele.quit_event.is_set()):
             if a.seconds and s.time - t0 > a.seconds:
                 break
             img, state, pose = rec.observe()
@@ -105,6 +121,10 @@ def main():
     except KeyboardInterrupt:
         pass
     finally:
+        if tty is not None:
+            tty.__exit__(None, None, None)
+        if sim is None:
+            s.close()                       # release the dog link first (an open WebRTC link stalls ffmpeg's start)
         ok = a.success == "yes"
         if a.success == "ask":
             try:
@@ -115,7 +135,7 @@ def main():
         np.savez_compressed(out / "data.npz", state=np.asarray(states, np.float32), action=np.asarray(acts, np.float32),
                             pose=np.asarray(poses, np.float32), t=np.asarray(ts, np.float32))
         meta = {"session": a.session, "episode": a.episode, "split": a.split, "instruction": a.instruction,
-                "target_name": a.target, "objects_named": a.objects, "notes": a.notes, "link": a.link,
+                "target_name": a.target, "objects_named": a.objects, "notes": a.notes, "link": a.link, "drive": "laptop keyboard" if kb else "Unitree remote",
                 "frames": len(ts), "fps": 10, "image_size": [320, 240],
                 "expert": {"success": bool(ok), "collision": False, "source": "operator verdict"},
                 "action_source": "SportModeState velocity (body frame)",
@@ -123,8 +143,6 @@ def main():
         (out / "meta.json").write_text(json.dumps(meta, indent=1))
         if sim is not None:
             scene.close()
-        else:
-            s.close()
         print(f"{len(ts)} steps -> {out} (kept for training: {ok})")
 
 
