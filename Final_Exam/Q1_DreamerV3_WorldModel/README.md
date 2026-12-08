@@ -473,12 +473,12 @@ step 1, 129 at step 50):
 | LiDAR mean abs error (m) at imagined step | 1 | 10 | 25 | 50 |
 |---|---|---|---|---|
 | main_s0 on **real** episodes | 0.308 | 0.558 | 0.794 | 1.001 |
-| main_s0 on MuJoCo episodes (section 9) | 0.257 | 0.460 | 0.721 | 1.049 |
+| main_s0 on held-out 2-D twin episodes (section 9) | 0.257 | 0.460 | 0.721 | 1.049 |
 | real: hold the last real scan | 0.054 | 0.348 | 0.565 | 0.766 |
 | real: mean scan | 0.632 | 0.633 | 0.638 | 0.657 |
 | real: reconstruction floor | 0.346 | | | |
 
-The model trained only in the 2-D twin predicts real LiDAR about 20 % worse than MuJoCo LiDAR at short range and
+The model trained only in the 2-D twin predicts real LiDAR about 20 % worse than the twin's own LiDAR at short range and
 slightly better at 50 steps. Its reconstruction floor is much higher on real data (0.35 m vs 0.23 m): the real Wi-Fi
 LiDAR (an accumulated voxel map, floor removed below 10 cm) looks different from the twin's ray cast even when the
 decoder sees every real scan. Holding the last scan beats the model by more than in simulation, because the real
