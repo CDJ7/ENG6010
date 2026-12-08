@@ -1,0 +1,29 @@
+{
+ "run": "rehearsal_sim_real_v2",
+ "link": "sim",
+ "ckpt": "results/train/sim_real_v2_gpu/checkpoints/last/pretrained_model",
+ "instruction": "go to the red box",
+ "result": "time limit",
+ "steps": 600,
+ "seconds": 60.0,
+ "interventions": 388,
+ "intervention_rate": 0.647,
+ "safety": true,
+ "calls": 600,
+ "chunk_calls": 60,
+ "chunk_ms_mean": 162.8,
+ "chunk_ms_p95": 158.0,
+ "step_ms_mean": 18.6,
+ "sim_split": "test_scene",
+ "sim_episode": 0,
+ "outcome": {
+  "success": false,
+  "wrong_object": false,
+  "success_nearest": false,
+  "target_edge_m": 2.802,
+  "target_bearing_deg": 4.5,
+  "facing_object": "green trash can",
+  "nearest_object": "green trash can",
+  "nearest_edge_m": 2.802
+ }
+}

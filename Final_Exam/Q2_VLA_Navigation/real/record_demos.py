@@ -43,6 +43,11 @@ def sport_velocity(link, yaw):
     s, _, _ = st.sport.get()
     if s is None:
         return None
+    if getattr(link, "name", "") == "wifi":
+        # Over WebRTC the dog's sportmodestate velocity is already in the body frame (checked 7 Dec 2026 against the
+        # odometry finite difference on all 46 Q2 demos: 0-2 deg apart); rotating it by the yaw, as below for the DDS
+        # link, turned it by the dog's heading. real/fix_wifi_action_frame.py corrected the logs recorded before this.
+        return np.array([float(s.velocity[0]), float(s.velocity[1]), float(s.yaw_speed)])
     vw = np.array(s.velocity[:2], float)
     c, si = np.cos(yaw), np.sin(yaw)
     return np.array([c * vw[0] + si * vw[1], -si * vw[0] + c * vw[1], float(s.yaw_speed)])

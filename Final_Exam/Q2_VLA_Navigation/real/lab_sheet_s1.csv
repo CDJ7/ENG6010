@@ -1,1 +1,10 @@
 date,run,checkpoint,layout,start,instruction,target,phrasing(train/test),result_printed,nose_to_target_m,nearest_other_object,nose_to_nearest_other_m,success(y/n),wrong_object(y/n),contact(y/n),takeover(y/n),video_file,notes
+2026-12-07,L2_sim_real_v2_00,sim_real_v2,L2,S,go to the red box,red box,train,time limit,.9,black backpack,4.5,n,n,n,n,L2_sim_real_v2_00.mp4,Overshot the object by .9 meters
+2026-12-07,L2_sim_real_v2_det_00,sim_real_v2_det,L2,S,go to the red box,red box,train,time limit,1.2,black backpack,5,n,n,n,n,L2_sim_real_v2_det_00.mp4,
+2026-12-07,L2_sim_real_v2_det_01,sim_real_v2_det,L2,S2,walk to the black backpack,black backpack,train,time limit,.8,red box,4,n,n,n,n,L2_sim_real_v2_det_01.mp4,
+2026-12-07,L2_sim_real_v3_det_00,sim_real_v3_det,L2,S,go to the red box,red box,train,time limit,1.5,black backpack,5,n,n,n,n,L2_sim_real_v3_det_00.mp4,
+2026-12-07,L2_sim_real_v3_det_01,sim_real_v3_det,L2,S2,walk to the black backpack,black backpack,train,time limit,.75,red box,4.5,y,n,n,n,L2_sim_real_v3_det_01.mp4,
+2026-12-07,L2_sim_real_v3_det_03,sim_real_v3_det,L2,S,go to the blue bin and stop,blue bin,train,time limit,.7,black vacuum,2,y,n,n,n,L2_sim_real_v3_det_03.mp4,
+2026-12-08,L2_sim_real_v3_det_10,sim_real_v3_det,L2,S2,please approach the black backpack,black backpack,test,arrived (detector + LiDAR: nose 0.69 m from the black backpack),.7,red box,6,y,n,n,n,L2_sim_real_v3_det_10.mp4,
+2026-12-08,L2_sim_real_v3_det_12,sim_real_v3_det,L2,S,stop next to the blue bin,blue bin,test,"arrived (safety stop 0.66 m in front of the blue bin, target centred in view)",.7,black backpack,5,y,n,n,n,L2_sim_real_v3_det_12.mp4,
+2026-12-08,L2_sim_real_v3_det_13,sim_real_v3_det,L2,S2,please approach the red box,red box,test,arrived (detector + LiDAR: nose 0.12 m from the red box),,,,n,n,n,n,L2_sim_real_v3_det_13.mp4,

@@ -11,6 +11,9 @@ command (which is part of the state input: a policy could score well offline by 
 --baselines-only recomputes the baselines into an existing result file without loading any model.
 Metrics: mean absolute error per axis [vx, vy, wz], and for frames where the expert turns (|wz| > 0.1 rad/s) the
 fraction where the model turns the same way. Commands are clamped like the controller's.
+With --real the frames come from the real-dog demos (training_data/raw_real/<split>, e.g. real_test = the held-out L2
+room); it also reports, for frames where the operator was walking (|v_xy| > 0.1 m/s), the fraction where the
+predicted walking direction is within 45 deg of the operator's, and the mean predicted forward speed there.
 Writes results/eval/offline_actions_<split>.json.
 """
 from __future__ import annotations
@@ -39,15 +42,15 @@ def frames_of(path):
         r.close()
 
 
-def samples(split, episodes, every):
+def samples(split, episodes, every, raw=RAW):
     out = []
-    for d in sorted((RAW / split).glob("ep_*"))[:episodes]:
+    for d in sorted((raw / split).glob("ep_*"))[:episodes]:
         m = json.loads((d / "meta.json").read_text())
         z = np.load(d / "data.npz")
         fr = frames_of(d / "frames.mp4")
         T = min(len(fr), len(z["action"]))
         for t in range(0, T, every):
-            out.append({"episode": m["index"], "t": t, "img": fr[t], "state": z["state"][t].astype(np.float32),
+            out.append({"episode": m.get("index", m.get("episode")), "t": t, "img": fr[t], "state": z["state"][t].astype(np.float32),
                         "action": clamp_cmd(z["action"][t]), "task": m["instruction"]})
     return out
 
@@ -60,7 +63,20 @@ def metrics(pred, true):
             "mae_wz": round(float(np.abs(pred[:, 2] - true[:, 2]).mean()), 4),
             "turn_frames": int(turn.sum()),
             "turn_direction_agree": round(float((np.sign(pred[turn, 2]) == np.sign(true[turn, 2])).mean()), 4)
-            if turn.any() else None}
+            if turn.any() else None,
+            **walk_metrics(pred, true)}
+
+
+def walk_metrics(pred, true):
+    walk = np.linalg.norm(true[:, :2], axis=1) > 0.1
+    if not walk.any():
+        return {}
+    p, t = pred[walk, :2], true[walk, :2]
+    ang = np.abs(np.angle((p[:, 0] + 1j * p[:, 1]) * np.conj(t[:, 0] + 1j * t[:, 1])))
+    moving = np.linalg.norm(p, axis=1) > 0.03
+    return {"walk_frames": int(walk.sum()),
+            "walk_direction_within_45deg": round(float((moving & (ang < np.pi / 4)).mean()), 4),
+            "walk_pred_vx_mean": round(float(p[:, 0].mean()), 4), "walk_true_vx_mean": round(float(t[:, 0].mean()), 4)}
 
 
 def main():
@@ -72,12 +88,14 @@ def main():
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--baselines-only", action="store_true")
+    ap.add_argument("--real", action="store_true", help="frames from training_data/raw_real/<split>")
+    ap.add_argument("--device", default="cpu")
     a = ap.parse_args()
     import torch
     torch.manual_seed(a.seed)
     torch.set_num_threads(a.threads)
     from vla.policy import SmolVLAController
-    S = samples(a.split, a.episodes, a.every)
+    S = samples(a.split, a.episodes, a.every, Q2 / "training_data" / "raw_real" if a.real else RAW)
     true = np.array([s["action"] for s in S])
     st = json.loads((Q2 / "training_data" / "stats.json").read_text())["raw_sim"]["train"]
     mean = clamp_cmd(st["action_mean"])
@@ -94,7 +112,7 @@ def main():
     res = {"config": {**vars(a), "frames": len(S), "started": time.strftime("%Y-%m-%d %H:%M:%S")},
            "baselines": base, "checkpoints": {}}
     for ck in a.ckpt:
-        ctl = SmolVLAController(ck, n_action_steps=1)
+        ctl = SmolVLAController(ck, n_action_steps=1, device=a.device)
         pred, t0 = [], time.time()
         for s in S:
             ctl.reset()

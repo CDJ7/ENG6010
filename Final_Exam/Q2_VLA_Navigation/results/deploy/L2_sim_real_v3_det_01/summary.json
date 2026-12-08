@@ -1,0 +1,31 @@
+{
+ "run": "L2_sim_real_v3_det_01",
+ "link": "wifi",
+ "ckpt": "results/train/sim_real_v3_gpu/checkpoints/last/pretrained_model",
+ "instruction": "walk to the black backpack",
+ "result": "time limit",
+ "vx_floor": 0.2,
+ "ceiling": 0.5,
+ "steps": 538,
+ "seconds": 60.0,
+ "interventions": 361,
+ "intervention_rate": 0.671,
+ "safety": true,
+ "detector": "guide",
+ "target": "black backpack",
+ "objects": [
+  "red box",
+  "black backpack",
+  "black vacuum",
+  "blue bin"
+ ],
+ "detector_steps": 538,
+ "search_steps": 0,
+ "builtin_avoidance_off": true,
+ "dry_run": false,
+ "calls": 538,
+ "chunk_calls": 54,
+ "chunk_ms_mean": 173.3,
+ "chunk_ms_p95": 176.9,
+ "step_ms_mean": 22.5
+}

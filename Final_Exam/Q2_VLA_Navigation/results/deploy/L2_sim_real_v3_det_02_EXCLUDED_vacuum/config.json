@@ -1,0 +1,33 @@
+{
+ "link": "wifi",
+ "iface": null,
+ "ip": "192.168.0.10",
+ "aes_key": null,
+ "ckpt": "results/train/sim_real_v3_gpu/checkpoints/last/pretrained_model",
+ "instruction": "navigate to the black vacuum",
+ "device": "cuda",
+ "n_action_steps": 10,
+ "max_seconds": 60.0,
+ "no_stop_think": true,
+ "no_safety": false,
+ "vx_floor": null,
+ "vx_stop": 0.04,
+ "ceiling": 0.5,
+ "detector": "guide",
+ "target": "black vacuum",
+ "objects": [
+  "red box",
+  "black backpack",
+  "black vacuum",
+  "blue bin"
+ ],
+ "arrive_m": 0.45,
+ "search_after": 4.0,
+ "gui": "auto",
+ "keep_avoidance": false,
+ "dry_run": false,
+ "sim_split": "test_scene",
+ "sim_episode": 0,
+ "run": "L2_sim_real_v3_det_02",
+ "seed": 0
+}

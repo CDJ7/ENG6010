@@ -1,0 +1,30 @@
+{
+ "run": "L2_sim_real_v3_det_13",
+ "link": "wifi",
+ "ckpt": "results/train/sim_real_v3_gpu/checkpoints/last/pretrained_model",
+ "instruction": "please approach the red box",
+ "result": "arrived (detector + LiDAR: nose 0.12 m from the red box)",
+ "vx_floor": 0.2,
+ "ceiling": 0.5,
+ "steps": 1,
+ "seconds": 0.6,
+ "interventions": 0,
+ "intervention_rate": 0.0,
+ "safety": true,
+ "detector": "guide",
+ "target": "red box",
+ "objects": [
+  "red box",
+  "black backpack",
+  "blue bin"
+ ],
+ "detector_steps": 1,
+ "search_steps": 0,
+ "builtin_avoidance_off": true,
+ "dry_run": false,
+ "calls": 1,
+ "chunk_calls": 1,
+ "chunk_ms_mean": 415.2,
+ "chunk_ms_p95": 415.2,
+ "step_ms_mean": 415.2
+}

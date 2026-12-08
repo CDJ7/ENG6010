@@ -1,7 +1,10 @@
 """Q2 Part B, guided: SmolVLA drives the real Go2 to a named object (THE DOG WALKS ON ITS OWN).
 Claude never runs this; you do, with the remote in hand and the area clear.
 
-    ~/venv_vla/bin/python real/part_b.py --ckpt results/train/sim_real_gpu/checkpoints/last/pretrained_model --tag sim_real
+    # detector-guided VLA (YOLO-World from the dog repo steers while it sees the target; the default):
+    ~/venv_vla/bin/python real/part_b.py --ckpt results/train/sim_real_v2_gpu/checkpoints/last/pretrained_model --tag sim_real_v2_det
+    # the VLA alone (for the comparison):
+    ~/venv_vla/bin/python real/part_b.py --ckpt results/train/sim_real_v2_gpu/checkpoints/last/pretrained_model --tag sim_real_v2 --detector off
     ~/venv_vla/bin/python real/part_b.py --ckpt results/train/sim_only_gpu/checkpoints/last/pretrained_model --tag sim_only
 
 The run plan (real/LAB_CHECKLIST.md, Part B), built from the objects in the room:
@@ -77,6 +80,11 @@ def main():
     ap.add_argument("--layout", default="L2")
     ap.add_argument("--ip", default="192.168.0.10")
     ap.add_argument("--max-seconds", type=float, default=60.0)
+    ap.add_argument("--quick", action="store_true",
+                    help="condensed plan (8 Dec): per object one training phrasing (runs 00/01/03) and one held-out phrasing "
+                         "(runs 10/12/13) of the full plan, same run numbers; give the objects without the vacuum")
+    ap.add_argument("--detector", choices=["guide", "show", "off"], default="guide",
+                    help="guide: YOLO-World steers while it sees the target (VLA otherwise); show: boxes in the window only; off")
     a = ap.parse_args()
     if not (Q2 / a.ckpt).exists() and not Path(a.ckpt).exists():
         raise SystemExit(f"checkpoint not found: {a.ckpt}")
@@ -92,12 +100,17 @@ def main():
     if not objects:
         raise SystemExit("give --objects")
     runs = plan(objects)
+    if a.quick:
+        full = plan(["red box", "black backpack", "black vacuum", "blue bin"])   # run numbers of the full L2 plan
+        runs = {i: full[i] for i in (0, 1, 3, 10, 12, 13)}
+    else:
+        runs = dict(enumerate(runs))
     done = set()
     if SHEET.exists():
         done = {r["run"] for r in csv.DictReader(open(SHEET)) if r.get("checkpoint") == a.tag}
     print(__doc__.split("\n\n")[0])
     print(f"\nCheckpoint {a.tag}: {a.ckpt}\nObjects ({a.layout}): {objects}\n{len(runs)} runs, {len(done)} already in the sheet.\n")
-    for i, (kind, target, instr) in enumerate(runs):
+    for i, (kind, target, instr) in runs.items():
         run = f"{a.layout}_{a.tag}_{i:02d}"
         if run in done:
             continue
@@ -105,7 +118,8 @@ def main():
         print("=" * 72)
         print(f"Run {i + 1}/{len(runs)}  {run}   ({kind} phrasing)")
         print(f"  start mark : {start}\n  target     : {target}\n  instruction: \"{instr}\"")
-        print("  Clear the area (nobody within 1 m of the path), remote in hand, start filming.")
+        print("  Face the dog so the target is in view (unless the instruction says \"turn around\"). Clear the area\n"
+              "  (nobody within 1 m of the path), remote in hand. The dog's camera is saved to front.mp4.")
         c = input("Enter = GO (dog walks)   e = edit   s = skip   q = quit > ").strip().lower()
         if c == "q":
             break
@@ -115,8 +129,11 @@ def main():
             target, instr, start = ask("Target", target), ask("Instruction", instr), ask("Start mark", start)
         cmd = [sys.executable, str(HERE / "deploy.py"), "--link", "wifi", "--ip", a.ip, "--ckpt", a.ckpt,
                "--instruction", instr, "--device", "cuda", "--no-stop-think", "--max-seconds", str(a.max_seconds),
-               "--run", run]
-        print("\nStarting. ANY KEY in this terminal stops the dog.\n")
+               "--run", run, "--detector", a.detector, "--target", target, "--objects", *objects]
+        print("\nStarting. A window opens with the dog's camera, what it detects, the VLA's plan and every command sent.\n"
+              "SPACE/ESC in that window stops the dog (W/S/A/D/Q/E there = you take over). With this terminal focused,\n"
+              "ANY KEY stops it. The remote always works. The dog's built-in obstacle avoidance is off during the run\n"
+              "(our safety layer stops it 0.40 m from obstacles) and is switched back on at the end.\n")
         subprocess.run(cmd, cwd=Q2)
         summ = Q2 / "results/deploy" / run / "summary.json"
         result = json.loads(summ.read_text())["result"] if summ.exists() else "no summary (crashed?)"

@@ -1,2 +1,122 @@
 2026-12-06 23:14:38 sim_only_gpu done
 2026-12-06 23:14:38 sim+real fine-tune start
+2026-12-07 00:21:27 sim+real fine-tune exit 0  (READY FOR THE DOG: results/train/sim_real_gpu/checkpoints/last/pretrained_model)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 6322.02it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+libEGL warning: pci id for fd 35: 10de:27ba, driver (null)
+
+pci id for fd 36: 10de:27ba, driver (null)
+pci id for fd 37: 10de:27ba, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 35: 10de:27ba, driver (null)
+
+pci id for fd 36: 10de:27ba, driver (null)
+pci id for fd 37: 10de:27ba, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 35: 10de:27ba, driver (null)
+
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+{
+ "run": "rehearsal_sim_real",
+ "link": "sim",
+ "ckpt": "results/train/sim_real_gpu/checkpoints/last/pretrained_model",
+ "instruction": "go to the red box",
+ "result": "time limit",
+ "steps": 600,
+ "seconds": 60.0,
+ "interventions": 461,
+ "intervention_rate": 0.768,
+ "safety": true,
+ "calls": 600,
+ "chunk_calls": 60,
+ "chunk_ms_mean": 159.3,
+ "chunk_ms_p95": 156.4,
+ "step_ms_mean": 18.3,
+ "sim_split": "test_scene",
+ "sim_episode": 0,
+ "outcome": {
+  "success": false,
+  "wrong_object": false,
+  "success_nearest": false,
+  "target_edge_m": 0.966,
+  "target_bearing_deg": 0.7,
+  "facing_object": "green trash can",
+  "nearest_object": "green trash can",
+  "nearest_edge_m": 0.966
+ }
+}
+2026-12-07 00:22:15 rehearsal sim_real exit 0
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 6682.44it/s]
+libEGL warning: pci id for fd 35: 10de:27ba, driver (null)
+
+pci id for fd 36: 10de:27ba, driver (null)
+pci id for fd 37: 10de:27ba, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 35: 10de:27ba, driver (null)
+
+pci id for fd 36: 10de:27ba, driver (null)
+pci id for fd 37: 10de:27ba, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 35: 10de:27ba, driver (null)
+
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+{
+ "run": "rehearsal_sim_only",
+ "link": "sim",
+ "ckpt": "results/train/sim_only_gpu/checkpoints/last/pretrained_model",
+ "instruction": "go to the red box",
+ "result": "time limit",
+ "steps": 600,
+ "seconds": 60.0,
+ "interventions": 175,
+ "intervention_rate": 0.292,
+ "safety": true,
+ "calls": 600,
+ "chunk_calls": 60,
+ "chunk_ms_mean": 164.0,
+ "chunk_ms_p95": 173.8,
+ "step_ms_mean": 19.0,
+ "sim_split": "test_scene",
+ "sim_episode": 0,
+ "outcome": {
+  "success": false,
+  "wrong_object": false,
+  "success_nearest": false,
+  "target_edge_m": 3.597,
+  "target_bearing_deg": 122.6,
+  "facing_object": null,
+  "nearest_object": "green trash can",
+  "nearest_edge_m": 3.597
+ }
+}
+2026-12-07 00:23:02 rehearsal sim_only exit 0
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 5976.67it/s]
+libEGL warning: pci id for fd 34: 10de:27ba, driver (null)
+
+pci id for fd 35: 10de:27ba, driver (null)
+pci id for fd 36: 10de:27ba, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 34: 10de:27ba, driver (null)
+
+pci id for fd 35: 10de:27ba, driver (null)
+pci id for fd 36: 10de:27ba, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 34: 10de:27ba, driver (null)
+
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+[sim_real_gpu/test_scene] 0 'walk to the green trash can' -> success=False wrong=False coll=False edge=3.432 steps=400 (30.2 s)
+[sim_real_gpu/test_scene] 1 'navigate to the brown chair' -> success=False wrong=False coll=False edge=3.003 steps=400 (34.6 s)
+[sim_real_gpu/test_scene] 2 'find the orange cone' -> success=False wrong=False coll=False edge=4.189 steps=400 (26.7 s)
+[sim_real_gpu/test_scene] 3 'turn around and stop at the orange cone' -> success=False wrong=False coll=False edge=4.488 steps=400 (35.5 s)
+[sim_real_gpu/test_scene] 4 'turn around and go to the green trash can' -> success=False wrong=False coll=False edge=3.278 steps=250 (17.1 s)
+[sim_real_gpu/test_scene] 5 'turn around and stop at the grey trash can' -> success=False wrong=False coll=False edge=3.77 steps=400 (48.6 s)

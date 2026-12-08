@@ -54,7 +54,12 @@ def _import_wifi_modules():
     import teleop
     added = [p for p in sys.path if p not in before]
     sys.path[:] = [p for p in sys.path if p not in added] + added
+    global _MAIN_WIFI
+    _MAIN_WIFI = main_wifi
     return WebRTCLink, WifiLidar, teleop, main_wifi.Guard
+
+
+_MAIN_WIFI = None
 
 
 class _SportState:
@@ -82,7 +87,8 @@ class WifiLink:
     name = "wifi"
 
     def __init__(self, ip="192.168.0.10", max_speed=0.30, stand=True, control=True, aes_key=None,
-                 map_max_age_s=1.0, repeat_s=0.25, keyboard=False):
+                 map_max_age_s=1.0, repeat_s=0.25, keyboard=False, ceiling=CEILING,
+                 avoidance_off=False):
         """keyboard=True: drive from the laptop with Test 1's keys (W/S fwd/back, A/D strafe, Q/E turn, SPACE stop,
         R stand, F down, ESC end), as in go2_stream/main_wifi.py: KEY_SPEED (0.40 m/s), the 10 cm LiDAR
         proximity guard on every command, pynput listener (X11; keys are global while it runs)."""
@@ -99,10 +105,12 @@ class WifiLink:
         if self.rtc.frames.get()[0] is None:
             log.warning("No camera frame from the dog after 15 s (LiDAR / odometry may still work)")
         self.map_max_age_s, self.repeat_s = float(map_max_age_s), float(repeat_s)
+        self.ceiling = float(ceiling)   # m above the floor; Q2 deploy uses 0.50 (ghost points at 0.53-0.58 m, 7 Dec)
         self._seq, self._last_out = -1, 0.0
         self.state = SimpleNamespace(sport=_SportState(self.rtc))
         self.manual = threading.Event()
         self.tele = None
+        self._restore_avoidance = False
         if not control:
             return
         c = cfg["control"]
@@ -128,6 +136,18 @@ class WifiLink:
             time.sleep(2.5)
             sc.BalanceStand()
             time.sleep(2.0)
+        if avoidance_off:
+            # The Go2's built-in obstacle avoidance stops far from objects and cannot be tuned; the dog repo's
+            # main_wifi.py switches it off while it drives (Phase 2's safety layer is the obstacle stop instead) and
+            # restores it on exit. Same here: off for this link, back on in close().
+            was_on = _MAIN_WIFI.builtin_avoidance(self.rtc)
+            if was_on and _MAIN_WIFI.builtin_avoidance(self.rtc, False):
+                self._restore_avoidance = True
+                log.info("Built-in obstacle avoidance OFF while this link is open (restored on close)")
+            elif was_on:
+                log.warning("Could not switch the built-in obstacle avoidance off: it may stop the dog early")
+            else:
+                log.info("Built-in obstacle avoidance was already off (state read: %s)", was_on)
 
     def now(self):
         return time.monotonic()
@@ -149,7 +169,7 @@ class WifiLink:
         if p is None:
             return pts
         h = pts[:, 2] - (p[2] - BODY_HEIGHT)
-        return pts[(h >= FLOOR_CLEAR) & (h <= CEILING)]
+        return pts[(h >= FLOOR_CLEAR) & (h <= self.ceiling)]
 
     def cloud(self):
         """(points (N, 3) odometry frame, stamp): a new map, or the current one again every repeat_s while fresh."""
@@ -191,6 +211,9 @@ class WifiLink:
         if self.tele is not None:
             self.tele.clear_autonomy()
             self.tele.shutdown()                        # always ends with StopMove
+        if self._restore_avoidance:
+            ok = _MAIN_WIFI.builtin_avoidance(self.rtc, True)
+            log.info("Built-in obstacle avoidance restored: %s", ok)
         try:
             self.rtc.close()
         except Exception as e:                          # noqa: BLE001

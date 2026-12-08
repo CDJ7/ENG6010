@@ -10,5 +10,11 @@
  "recorded": "2026-12-06 20:34:02",
  "rate_hz": 10,
  "lidar_topic": "WebRTC LiDAR voxel map (odom frame)",
- "action_source": "SportModeState velocity (body frame)"
+ "action_source": "SportModeState velocity (body frame)",
+ "action_frame_fix": {
+  "date": "2026-12-07",
+  "what": "sport_vel_body[:, :2] rotated by +pose yaw (body frame over WebRTC; the recorder had rotated it by -yaw)",
+  "offset_before_deg": -17.761934280395508,
+  "offset_after_deg": 0.32763636112213135
+ }
 }

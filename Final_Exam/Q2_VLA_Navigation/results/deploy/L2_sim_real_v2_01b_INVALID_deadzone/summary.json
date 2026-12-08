@@ -1,0 +1,17 @@
+{
+ "run": "L2_sim_real_v2_01",
+ "link": "wifi",
+ "ckpt": "results/train/sim_real_v2_gpu/checkpoints/last/pretrained_model",
+ "instruction": "walk to the black backpack",
+ "result": "time limit",
+ "steps": 551,
+ "seconds": 60.2,
+ "interventions": 0,
+ "intervention_rate": 0.0,
+ "safety": true,
+ "calls": 551,
+ "chunk_calls": 56,
+ "chunk_ms_mean": 177.3,
+ "chunk_ms_p95": 184.0,
+ "step_ms_mean": 24.0
+}

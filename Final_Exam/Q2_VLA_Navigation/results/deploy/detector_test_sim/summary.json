@@ -1,0 +1,41 @@
+{
+ "run": "detector_test_sim",
+ "link": "sim",
+ "ckpt": "results/train/sim_real_v2_gpu/checkpoints/last/pretrained_model",
+ "instruction": "walk to the green trash can",
+ "result": "time limit",
+ "vx_floor": 0.0,
+ "ceiling": 0.5,
+ "steps": 400,
+ "seconds": 40.0,
+ "interventions": 10,
+ "intervention_rate": 0.025,
+ "safety": true,
+ "detector": "guide",
+ "target": "green trash can",
+ "objects": [
+  "brown chair",
+  "black trash can",
+  "green trash can"
+ ],
+ "detector_steps": 0,
+ "search_steps": 359,
+ "builtin_avoidance_off": false,
+ "calls": 400,
+ "chunk_calls": 40,
+ "chunk_ms_mean": 164.2,
+ "chunk_ms_p95": 159.8,
+ "step_ms_mean": 18.9,
+ "sim_split": "test_scene",
+ "sim_episode": 0,
+ "outcome": {
+  "success": false,
+  "wrong_object": false,
+  "success_nearest": false,
+  "target_edge_m": 3.276,
+  "target_bearing_deg": 161.1,
+  "facing_object": null,
+  "nearest_object": "green trash can",
+  "nearest_edge_m": 3.276
+ }
+}

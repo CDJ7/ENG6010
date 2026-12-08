@@ -1,0 +1,31 @@
+{
+ "run": "dryrun_live_01",
+ "link": "wifi",
+ "ckpt": "results/train/sim_real_v2_gpu/checkpoints/last/pretrained_model",
+ "instruction": "go to the blue bin",
+ "result": "time limit",
+ "vx_floor": 0.2,
+ "ceiling": 0.5,
+ "steps": 218,
+ "seconds": 25.1,
+ "interventions": 0,
+ "intervention_rate": 0.0,
+ "safety": true,
+ "detector": "guide",
+ "target": "blue bin",
+ "objects": [
+  "red box",
+  "black backpack",
+  "red vacuum",
+  "blue bin"
+ ],
+ "detector_steps": 12,
+ "search_steps": 4,
+ "builtin_avoidance_off": false,
+ "dry_run": true,
+ "calls": 218,
+ "chunk_calls": 22,
+ "chunk_ms_mean": 177.0,
+ "chunk_ms_p95": 173.9,
+ "step_ms_mean": 21.8
+}

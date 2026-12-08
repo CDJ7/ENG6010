@@ -472,17 +472,23 @@ step 1, 129 at step 50):
 
 | LiDAR mean abs error (m) at imagined step | 1 | 10 | 25 | 50 |
 |---|---|---|---|---|
-| main_s0 on **real** episodes | 0.316 | 0.576 | 0.811 | 1.040 |
+| main_s0 on **real** episodes | 0.308 | 0.558 | 0.794 | 1.001 |
 | main_s0 on MuJoCo episodes (section 9) | 0.257 | 0.460 | 0.721 | 1.049 |
 | real: hold the last real scan | 0.054 | 0.348 | 0.565 | 0.766 |
 | real: mean scan | 0.632 | 0.633 | 0.638 | 0.657 |
-| real: reconstruction floor | 0.361 | | | |
+| real: reconstruction floor | 0.346 | | | |
 
-The model trained only in the 2-D twin predicts real LiDAR about 25 % worse than MuJoCo LiDAR at short range and
-the same at 50 steps. Its reconstruction floor is much higher on real data (0.36 m vs 0.23 m): the real Wi-Fi
+The model trained only in the 2-D twin predicts real LiDAR about 20 % worse than MuJoCo LiDAR at short range and
+slightly better at 50 steps. Its reconstruction floor is much higher on real data (0.35 m vs 0.23 m): the real Wi-Fi
 LiDAR (an accumulated voxel map, floor removed below 10 cm) looks different from the twin's ray cast even when the
 decoder sees every real scan. Holding the last scan beats the model by more than in simulation, because the real
 dog moves slowly (≤0.30 m/s) and the voxel map changes little between steps.
+
+*Action frame (fixed 7 Dec 2026).* Over Wi-Fi the dog reports its velocity already in the body frame, but
+`record_teleop.py` rotated it by the odometry heading, so the logged actions were turned by up to 38° (two wander
+drives by ~170°). `real/fix_wifi_action_frame.py` undid the rotation (now within 3° of the odometry velocity in all 24
+logs), the episodes were re-converted and the test above re-run; before the fix the errors were 0.316 / 0.576 / 0.811 /
+1.040 m. The recorder is fixed. Part B is unaffected: deploy does not use these actions.
 
 ### 10.2 Part B: DreamerV3 drives the real dog
 

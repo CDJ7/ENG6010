@@ -18,5 +18,11 @@
   4.0,
   0.5
  ],
- "goal_note": "corrected 6 Dec: the taped goal was 3.0 m straight ahead of S for every goal (the helper had the checklist's default offsets); confirmed by where each drive ended"
+ "goal_note": "corrected 6 Dec: the taped goal was 3.0 m straight ahead of S for every goal (the helper had the checklist's default offsets); confirmed by where each drive ended",
+ "action_frame_fix": {
+  "date": "2026-12-07",
+  "what": "sport_vel_body[:, :2] rotated by +pose yaw (body frame over WebRTC; the recorder had rotated it by -yaw)",
+  "offset_before_deg": -22.59678077697754,
+  "offset_after_deg": -1.4095252752304077
+ }
 }

@@ -1,0 +1,31 @@
+{
+ "run": "L2_sim_real_v3_det_03",
+ "link": "wifi",
+ "ckpt": "results/train/sim_real_v3_gpu/checkpoints/last/pretrained_model",
+ "instruction": "go to the blue bin and stop",
+ "result": "time limit",
+ "vx_floor": 0.2,
+ "ceiling": 0.5,
+ "steps": 536,
+ "seconds": 60.1,
+ "interventions": 435,
+ "intervention_rate": 0.812,
+ "safety": true,
+ "detector": "guide",
+ "target": "blue bin",
+ "objects": [
+  "red box",
+  "black backpack",
+  "black vacuum",
+  "blue bin"
+ ],
+ "detector_steps": 536,
+ "search_steps": 0,
+ "builtin_avoidance_off": true,
+ "dry_run": false,
+ "calls": 536,
+ "chunk_calls": 54,
+ "chunk_ms_mean": 176.3,
+ "chunk_ms_p95": 178.5,
+ "step_ms_mean": 22.9
+}

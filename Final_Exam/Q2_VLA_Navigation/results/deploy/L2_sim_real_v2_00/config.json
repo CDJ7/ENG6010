@@ -1,0 +1,17 @@
+{
+ "link": "wifi",
+ "iface": null,
+ "ip": "192.168.0.10",
+ "aes_key": null,
+ "ckpt": "results/train/sim_real_v2_gpu/checkpoints/last/pretrained_model",
+ "instruction": "go to the red box",
+ "device": "cuda",
+ "n_action_steps": 10,
+ "max_seconds": 60.0,
+ "no_stop_think": true,
+ "no_safety": false,
+ "sim_split": "test_scene",
+ "sim_episode": 0,
+ "run": "L2_sim_real_v2_00",
+ "seed": 0
+}

@@ -50,9 +50,30 @@ class SmolVLAController:
                                                        preprocessor_overrides={"device_processor": {"device": device}})
         self.device, self.image_key = device, image_key
         self.calls, self.chunk_times, self.step_times = 0, [], []
+        # Keep the whole predicted chunk (chunk_size steps, normalised) for display: the policy executes only the
+        # first n_action_steps of it, but the rest is what it "plans" to do next. Read-only: same tensor returned.
+        self._chunk, self.chunk_age = None, 0
+        orig = self.policy._get_action_chunk
+
+        def _keep(batch, **kw):
+            c = orig(batch, **kw)
+            self._chunk = c.detach()
+            return c
+        self.policy._get_action_chunk = _keep
 
     def reset(self):
         self.policy.reset()
+        self._chunk, self.chunk_age = None, 0
+
+    def plan(self):
+        """The rest of the latest predicted chunk, (k, 3) in m/s, m/s, rad/s (clamped), starting with the command
+        executed next; None before the first chunk."""
+        if self._chunk is None:
+            return None
+        with self.torch.no_grad():
+            c = self.post(self._chunk.clone())
+        c = c.squeeze(0).cpu().numpy()[:, :3]
+        return clamp_cmd(c[self.chunk_age:])
 
     def act(self, rgb, state, task):
         from lerobot.policies.utils import prepare_observation_for_inference
@@ -69,6 +90,8 @@ class SmolVLAController:
         self.step_times.append(dt)
         if n_before == 0:
             self.chunk_times.append(dt)
+            self.chunk_age = 0
+        self.chunk_age += 1
         self.calls += 1
         return clamp_cmd(a[:3])
 

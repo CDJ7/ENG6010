@@ -7,7 +7,7 @@
  "objects_named": [
   "red box",
   "black backpack",
-  "red vacuum",
+  "black vacuum",
   "blue bin"
  ],
  "notes": "layout L1, start S3",
@@ -25,5 +25,25 @@
   "source": "operator verdict"
  },
  "action_source": "SportModeState velocity (body frame)",
- "recorded": "2026-12-06 18:41:02"
+ "recorded": "2026-12-06 18:41:02",
+ "action_frame_fix": {
+  "date": "2026-12-07",
+  "what": "action[:, :2] rotated by +pose yaw (sportmodestate velocity over WebRTC is body frame; the recorder had rotated it by -yaw); state[:, 3:6] rebuilt",
+  "offset_before_deg": -123.92733001708984,
+  "offset_after_deg": -0.11686799675226212
+ },
+ "relabel": {
+  "date": "2026-12-07",
+  "what": "'red vacuum' -> 'black vacuum' (mostly black, red lid only; operator's call)",
+  "before": {
+   "instruction": "find the red box",
+   "target_name": "red box",
+   "objects_named": [
+    "red box",
+    "black backpack",
+    "red vacuum",
+    "blue bin"
+   ]
+  }
+ }
 }

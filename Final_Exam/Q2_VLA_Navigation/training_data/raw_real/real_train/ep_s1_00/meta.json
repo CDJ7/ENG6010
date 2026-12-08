@@ -2,10 +2,10 @@
  "session": "s1",
  "episode": 0,
  "split": "real_train",
- "instruction": "go to the red vacuum",
- "target_name": "red vacuum",
+ "instruction": "go to the black vacuum",
+ "target_name": "black vacuum",
  "objects_named": [
-  "red vacuum",
+  "black vacuum",
   "blue bin",
   "black backpack",
   "red box"
@@ -24,5 +24,25 @@
   "source": "operator verdict"
  },
  "action_source": "SportModeState velocity (body frame)",
- "recorded": "2026-12-06 18:05:00"
+ "recorded": "2026-12-06 18:05:00",
+ "action_frame_fix": {
+  "date": "2026-12-07",
+  "what": "action[:, :2] rotated by +pose yaw (sportmodestate velocity over WebRTC is body frame; the recorder had rotated it by -yaw); state[:, 3:6] rebuilt",
+  "offset_before_deg": null,
+  "offset_after_deg": null
+ },
+ "relabel": {
+  "date": "2026-12-07",
+  "what": "'red vacuum' -> 'black vacuum' (mostly black, red lid only; operator's call)",
+  "before": {
+   "instruction": "go to the red vacuum",
+   "target_name": "red vacuum",
+   "objects_named": [
+    "red vacuum",
+    "blue bin",
+    "black backpack",
+    "red box"
+   ]
+  }
+ }
 }

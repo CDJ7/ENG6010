@@ -2,12 +2,12 @@
  "session": "s1",
  "episode": 26,
  "split": "real_train",
- "instruction": "walk over to the red vacuum and stop in front of it",
- "target_name": "red vacuum",
+ "instruction": "walk over to the black vacuum and stop in front of it",
+ "target_name": "black vacuum",
  "objects_named": [
   "red box",
   "black backpack",
-  "red vacuum",
+  "black vacuum",
   "blue bin"
  ],
  "notes": "layout L1, start S2",
@@ -25,5 +25,25 @@
   "source": "operator verdict"
  },
  "action_source": "SportModeState velocity (body frame)",
- "recorded": "2026-12-06 18:57:23"
+ "recorded": "2026-12-06 18:57:23",
+ "action_frame_fix": {
+  "date": "2026-12-07",
+  "what": "action[:, :2] rotated by +pose yaw (sportmodestate velocity over WebRTC is body frame; the recorder had rotated it by -yaw); state[:, 3:6] rebuilt",
+  "offset_before_deg": 39.28030014038086,
+  "offset_after_deg": 0.7746444940567017
+ },
+ "relabel": {
+  "date": "2026-12-07",
+  "what": "'red vacuum' -> 'black vacuum' (mostly black, red lid only; operator's call)",
+  "before": {
+   "instruction": "walk over to the red vacuum and stop in front of it",
+   "target_name": "red vacuum",
+   "objects_named": [
+    "red box",
+    "black backpack",
+    "red vacuum",
+    "blue bin"
+   ]
+  }
+ }
 }
