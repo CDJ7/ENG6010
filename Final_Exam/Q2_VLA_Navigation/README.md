@@ -1,8 +1,9 @@
 # Q2: Language-instructed navigation to objects with a VLA (SmolVLA) on the Unitree Go2
 
-> **Status:** simulation work complete (CPU only). Result: the pipeline works end to end, but the CPU fine-tune (1,500
-> steps) is far too short: 2 / 70 closed-loop successes (section 7). Real-dog runs need a lab session; a useful model
-> needs a GPU run. Every number comes from a file a script wrote, named next to it.
+> **Status:** simulation pipeline complete (sections 3-8, CPU fine-tunes); GPU fine-tunes and real-dog runs done
+> 6-8 Dec 2026 (section 9). On the real Go2 the VLA alone did not reach its targets; **with YOLO-World detection
+> guiding it (from the dog repo's Phase 2), 4 / 6 runs succeeded by tape** (black backpack 2/2, blue bin 2/2,
+> red box 0/2). Every number comes from a file a script wrote, named next to it.
 
 ## 0. Summary
 
@@ -128,10 +129,13 @@ Baselines and controls:
 Q2_VLA_Navigation/
 ├── envs/          objects.py (objects, colours, instruction templates, splits), vla_scene.py (scenes, expert, recorder, outcome)
 ├── scripts/       collect_sim_demos.py, to_lerobot.py, train_smolvla.py, evaluate.py, make_data_readme.py
-├── vla/           policy.py (SmolVLA as a 10 Hz controller: chunking, image prep, clamping, latency)
-├── real/          record_demos.py (sensors only), deploy.py (VLA + safety layer), LAB_CHECKLIST.md
+├── vla/           policy.py (SmolVLA as a 10 Hz controller: chunking, image prep, clamping, latency, planned chunk),
+│                  target_detector.py (YOLO-World target + bearing, LiDAR range)
+├── real/          record_demos.py (sensors only), deploy.py (VLA + detector + safety layer), deploy_gui.py,
+│                  part_b.py (guided lab runs), fix_wifi_action_frame.py, lab_sheet_s1.csv, LAB_CHECKLIST.md
 ├── training_data/ raw_sim/<split>/, raw_real/, lerobot/, README.md, plots/
-├── results/       train/<run>/, eval/<tag>_<split>.json, videos/
+├── results/       train/<run>/, eval/<tag>_<split>.json, videos/, deploy/<run>/ (real runs: log, front.mp4, gui.mp4;
+│                  NOTES.md), deploy/partb_sim_real_v3_det.mp4
 ├── media/         YOUTUBE.md
 ├── report/        build_docx.py -> Q2_report.docx
 └── tests/         pytest (instructions / splits, action clamping, observation building, dataset conversion)
@@ -281,12 +285,121 @@ instructions and add real demos.
 
 ## 9. The real Go2
 
-* `real/record_demos.py` records demonstrations while the operator drives with the remote (no motion commands are
-  sent). Real frames are centre-cropped from 16:9 to 4:3 and resized to the sim's 320 × 240.
-* `real/deploy.py` runs the fine-tuned model on the dog with the safety layer and the operator stops (any key, the
-  remote). With a CPU it uses **stop-and-think**: the dog stands still while a new chunk is computed (several seconds on a CPU,
-  see section 7); with a GPU, `--device cuda --no-stop-think`. Tested only in simulation (`--link sim`).
-* **Real-dog results: none yet** (`real/LAB_CHECKLIST.md` lists the session).
+### 9.1 Setup
+
+* Link: Wi-Fi (WebRTC) to the Go2 at 192.168.0.10 (`../common/wifi_link.py`, importing the dog repo; the dog repo
+  is never edited). Front camera 1280 x 720, odometry, LiDAR voxel map, `Move` commands at 10 Hz with a deadman.
+* Room layout L2 with four objects: **red box** (a red drawer unit on a wooden cabinet), **black backpack**,
+  **blue bin**, and a vacuum (black with a red lid, first called "red vacuum", later relabelled "black vacuum").
+* Real demonstrations: 46 driven with the laptop keyboard (`real/record_demos.py`): 35 for training
+  (`raw_real/real_train`), 11 held out (`raw_real/real_test`).
+* Safety on every command: Phase 2's safety layer (stops forward motion at a 0.40 m nose gap, slows from 0.90 m);
+  the remote, any key in the terminal and SPACE/ESC in the operator window stop the dog.
+
+### 9.2 Models
+
+| model | data | steps (batch 32, RTX 4000 Ada) | final loss | file |
+|---|---|---|---|---|
+| `sim_only_gpu` | simulator demos | 20,000 from `smolvla_base` (5.6 h) | 0.085 | `results/train/sim_only_gpu/done.json` |
+| `sim_real_v2_gpu` | sim + real_train x3 (action frame fixed) | 4,000 from `sim_only_gpu` (67 min) | 0.547 | `results/train/sim_real_v2_gpu/done.json` |
+| `sim_real_v3_gpu` | real_train, vacuum relabelled "black vacuum" | 1,000 from `sim_real_v2_gpu` (17 min) | 0.728 | `results/train/sim_real_v3_gpu/done.json` |
+
+The first sim+real model (`sim_real_gpu`) was trained on real demos with a wrong action frame: over WebRTC the dog's
+velocity is already in the body frame, but the recorder rotated it by the heading again, so every real action
+pointed the wrong way (on the dog it commanded reverse-left). `real/fix_wifi_action_frame.py` corrected all 46 demos
+(they now agree with the odometry within 0-2 deg) and `sim_real_v2` was retrained. The GPU models were **not**
+evaluated closed-loop in the simulator (no time left; `~/q2_overnight_eval.sh` is ready), so section 7's
+simulator numbers are for the CPU fine-tunes only.
+
+### 9.3 Offline check on the 11 held-out real demos
+
+Every 10th frame, the model's predicted command against the operator's (`scripts/offline_actions.py --real`;
+`results/eval/offline_actions_real_test_old_models.json`, `..._sim_real_v3.json`):
+
+| model | mae vx (m/s) | mae wz (rad/s) | turn direction right | walk direction within 45 deg |
+|---|---|---|---|---|
+| sim_only_gpu | 0.108 | 0.189 | 47 % | 87 % |
+| sim_real_gpu (wrong action frame) | 0.122 | 0.363 | 67 % | 74 % |
+| sim_real_v2_gpu | 0.060 | 0.295 | 69 % | 90 % |
+| sim_real_v3_gpu | 0.067 | 0.298 | 72 % | 91 % |
+| baseline: repeat the previous command | 0.031 | 0.082 | 78 % | 92 % |
+| baseline: stand still | 0.174 | 0.125 | 0 % | 0 % |
+
+Real demos improve the forward speed and turn direction over the sim-only model, but every model is beaten by
+"repeat the previous command" (the previous command is part of the state: the copycat problem of section 8) and the
+turn rate error is larger than standing still: the model over-turns.
+
+### 9.4 The VLA alone on the dog
+
+Runs with the VLA alone (`--detector off`) did not reach their targets. `L2_sim_real_v2_00` "go to the red box" walked
+under a table to a suitcase and overshot by 0.9 m; `L2_sim_real_v2_01` "walk to the black backpack" (backpack to
+the dog's right) walked 6.7 m mostly straight ahead and then right, nowhere near it. Four further runs were invalid
+and are documented, not counted (`results/deploy/NOTES.md`): the wrong action frame, LiDAR "ghost" points at
+0.53-0.58 m that blocked the safety layer (ceiling lowered to 0.50 m), the Go2's gait dead zone (commands of
+0.10-0.16 m/s hardly move it; forward commands are now mapped onto 0.20-0.30 m/s), and that speed compensation not
+reaching the dog (fixed). The dog's built-in obstacle avoidance had also been on in all of them (now switched off
+for each run and restored after).
+
+### 9.5 Detector-guided VLA
+
+`vla/target_detector.py` uses **YOLO-World** (`yolov8s-worldv2`, from the dog repo's Phase 2 POI detector) with the
+room's object names as text classes on the full-resolution camera image (9-11 ms per frame). In `real/deploy.py
+--detector guide`:
+
+* target seen (or seen < 3 s ago): its bearing steers (wz = 1.2 x bearing; turn on the spot first if > 25 deg), the
+  forward speed is the VLA's, at least 0.26 m/s;
+* **arrived** when the LiDAR return along the bearing is within 0.70 m of the nose, or when the safety layer holds
+  the dog with the target centred and the image agrees it is close; **blocked** when the LiDAR is close but the
+  target's foot in the image is far (something else in the way);
+* target not seen: the VLA drives; after 4 s the dog turns in place to look, one full turn at most, then
+  "target not found".
+
+How well the detector finds each object (last 40 % of the real demos, confidence 0.2): blue bin 87 %, black backpack
+50-66 %, red box 0 % as "red box" but 30 % as **"red storage box"** (the alias used), the vacuum 0-2 % under every
+name tried, so the vacuum was **removed from the real runs** (it stays in the simulator and the training data).
+Checked in the simulator with a ground-truth stand-in for the detector (YOLO-World does not fire on the simulator's
+flat-coloured shapes): the run's "arrived"/"blocked" verdict agreed with the simulator's success in 8 / 8 episodes.
+
+### 9.6 Part B results (model `sim_real_v3_gpu` + detector, 8 Dec 2026)
+
+Success = the dog stopped with its nose within 0.75 m of the instructed object, measured with a tape
+(`real/lab_sheet_s1.csv`):
+
+| run | instruction | phrasing | printed result | nose to target | success |
+|---|---|---|---|---|---|
+| L2_sim_real_v3_det_00 | go to the red box | training | time limit | 1.5 m | no |
+| L2_sim_real_v3_det_01 | walk to the black backpack | training | time limit | 0.75 m | **yes** |
+| L2_sim_real_v3_det_03 | go to the blue bin and stop | training | time limit | 0.70 m | **yes** |
+| L2_sim_real_v3_det_10 | please approach the black backpack | held out | arrived | 0.70 m | **yes** |
+| L2_sim_real_v3_det_12 | stop next to the blue bin | held out | arrived (safety stop, target centred) | 0.70 m | **yes** |
+| L2_sim_real_v3_det_13 | please approach the red box | held out | arrived after 0.6 s (false) | - | no |
+
+**4 / 6 successes**: black backpack 2/2, blue bin 2/2, red box 0/2; 2/3 with training phrasings, 2/3 with held-out
+phrasings. No contact, no wrong object, no take-over. Runs 00-03 reached their final positions but did not end
+themselves: the safety layer slowed the dog below the Go2's gait dead zone about 0.7 m from the target, where it
+stood until the time limit; from run 10 the arrival distance (0.45 -> 0.70 m), the minimum forward speed
+(0.20 -> 0.26 m/s) and a stall check were changed, and runs 10 and 12 ended "arrived" on their own.
+
+Failures: in run 00 the red box was detected but the dog did not walk at the 0.20 m/s then sent (stopped 1.5 m
+away). Run 13 is a false "arrived": 0.6 s after the start the LiDAR return along the red box's bearing was 0.12 m
+from the nose (something beside the dog, not the box 2+ m away); the image cross-check cannot veto it because the
+red box sits on a cabinet above the camera's horizon. Not fixed (no lab time left): ignore arrivals in the first
+seconds, or require the box to be large in the image.
+
+What this shows: the language part (which object) comes from the instruction through the detector's text classes
+and the VLA; the reliable reaching on the real dog came from the detector + LiDAR, not from the VLA's own
+commands. Six runs are too few for a success rate with a useful confidence interval.
+
+### 9.7 Operator window and video
+
+`real/deploy_gui.py` shows, live and recorded to each run's `gui.mp4`: the camera with the detector's boxes and the
+target bearing; a top-down LiDAR view with the safety lines, the **VLA's planned path** (the rest of its 50-step
+action chunk, integrated), the controller's command, the command actually sent and the target; and the mission,
+mode, every command stage, the VLA's state input, safety distances and latencies. Keys: SPACE/ESC stop, W/S/A/D/Q/E
+take over. `--dry-run` runs everything on the dog with a view-only link (no motion command can be sent).
+
+**Video of the six Part B runs** (title card per run with the instruction, result and tape measurement, then the
+operator window at 2x): `results/deploy/partb_sim_real_v3_det.mp4` (`scripts/make_partb_video.py`).
 
 ## 10. Limitations known in advance
 
@@ -294,6 +407,9 @@ instructions and add real demos.
   Colour jitter and random lights help only partly; real demos (sim + real fine-tune) are the planned fix.
 * A short CPU fine-tune is far from the paper's training budget.
 * The expert stops at a fixed distance and faces the object; the VLA can only be as precise as its demonstrations.
+* Found on the real dog (section 9): the VLA copies its previous command more than it reads the image; the
+  detector finds only three of the four objects; the red box (above the camera's horizon) has no image distance
+  check; six real runs are a small sample; the GPU models have no closed-loop simulator evaluation yet.
 
 ## 11. Reproduce
 
@@ -319,6 +435,14 @@ python scripts/evaluate.py --policy vla --ckpt $CK --tag sim_only --split test_s
 python scripts/offline_actions.py --ckpt $CK --split val --episodes 6 --every 15
 python scripts/make_videos.py eval --tag sim_only --split test_scene --name vla_test_scene
 python report/build_docx.py --render
+# real dog (operator with the remote; Claude never runs these):
+python real/fix_wifi_action_frame.py --check
+python real/deploy.py --link wifi --dry-run --ckpt <ckpt> --device cuda --no-stop-think \
+    --instruction "go to the blue bin" --target "blue bin" --objects "red box" "black backpack" "blue bin"
+python real/part_b.py --ckpt results/train/sim_real_v3_gpu/checkpoints/last/pretrained_model --tag sim_real_v3_det \
+    --quick --objects "red box" "black backpack" "blue bin"
+python scripts/offline_actions.py --real --split real_test --episodes 11 --every 10 --device cuda --ckpt <ckpt>
+python scripts/make_partb_video.py --tag sim_real_v3_det
 ```
 
 Checkpoints (~1.3 GB each) are not in git (`.gitignore`); to share them, upload `results/train/<run>/checkpoints/last/pretrained_model`
