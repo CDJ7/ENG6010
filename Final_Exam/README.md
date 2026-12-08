@@ -1,5 +1,12 @@
 # ENG 6010 Final Exam: learning-based navigation on the Unitree Go2
 
+## YouTube videos (real Go2 runs)
+
+* **Q1 (DreamerV3 world model):** https://youtu.be/GXwyqaWj-8w
+* **Q2 (VLA navigation, SmolVLA):** https://youtu.be/aSE-5tgRA6g
+
+Each video shows every valid real-Go2 run of that question (made by `media_youtube/make_real_run_videos.py`).
+
 | Question | Folder | What | Report |
 |---|---|---|---|
 | **Q1** | [`Q1_DreamerV3_WorldModel/`](Q1_DreamerV3_WorldModel/) | A DreamerV3 world model (RSSM, symlog / two-hot, KL balancing, imagination actor-critic) that learns goal-reaching with obstacle avoidance; trained in a 2-D Go2 twin, tested in MuJoCo on held-out buildings and on the real Go2 (14/16 runs reached the goal; videos, including the dog's own camera, in `media/`); three ablation studies | `Q1_DreamerV3_WorldModel/report/Q1_report.docx` |
