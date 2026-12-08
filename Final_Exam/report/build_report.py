@@ -627,7 +627,8 @@ def main():
                ["Detailed README", "README.md (13 numbered sections)"],
                ["Word report", "this document; also report/Q1_report.docx"],
                ["Videos", "media/: missions in the three held-out buildings, the planner failing, training progress, dream vs "
-                "reality, the four real courses and three runs from the dog's own camera; links in media/YOUTUBE.md"],
+                "reality, the four real courses and three runs from the dog's own camera (media/YOUTUBE.md). "
+                "**All real Go2 runs on YouTube: https://youtu.be/GXwyqaWj-8w**"],
                ["Tests", "tests/ (21 pytest tests)"]],
               caption="Question 1 deliveries.", widths=[1.6, 4.9])
 
@@ -898,7 +899,7 @@ def main():
                ["Detailed README", "README.md (12 numbered sections; section 9: the real Go2)"],
                ["Word report", "this document; also report/Q2_report.docx"],
                ["Videos", "media/ (expert demos, the VLA in simulation); results/deploy/partb_sim_real_v3_det.mp4 (all six "
-                "real runs with the operator window); links in media/YOUTUBE.md"],
+                "real runs with the operator window). **All real Go2 runs on YouTube: https://youtu.be/aSE-5tgRA6g**"],
                ["Tests", "tests/ (pytest)"]],
               caption="Question 2 deliveries.", widths=[1.6, 4.9])
 
