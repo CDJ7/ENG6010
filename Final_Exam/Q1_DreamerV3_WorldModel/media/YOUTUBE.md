@@ -1,5 +1,7 @@
 # Q1 videos
 
+**YouTube (Q1, all valid real-Go2 runs in one video):** https://youtu.be/GXwyqaWj-8w
+
 Local files are in this folder (made by `scripts/make_videos.py` and `scripts/dream_video.py`; each `.json` next to a
 video holds the episode result, which matches the evaluation CSV in `results/eval_mujoco/`). Upload them and
 replace each `YOUTUBE_LINK_TODO` with the link (unlisted is fine). Every `.mp4` has a short `.gif` preview.

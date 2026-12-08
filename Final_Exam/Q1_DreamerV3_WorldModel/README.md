@@ -4,6 +4,8 @@
 > (section 10). Every number in this README is copied from a file that a
 > script wrote; the file is named next to the number.
 
+> **YouTube video (Q1, real Go2 runs):** https://youtu.be/GXwyqaWj-8w
+
 ## 0. Summary
 
 A from-scratch PyTorch implementation of DreamerV3 (RSSM world model with a GRU and 32×32 categorical latent,

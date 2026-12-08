@@ -5,6 +5,8 @@
 > guiding it (from the dog repo's Phase 2), 4 / 6 runs succeeded by tape** (black backpack 2/2, blue bin 2/2,
 > red box 0/2). Every number comes from a file a script wrote, named next to it.
 
+> **YouTube video (Q2, real Go2 runs):** https://youtu.be/aSE-5tgRA6g
+
 ## 0. Summary
 
 The Go2 gets an instruction such as *"go to the red box"* and must walk to that object and stop in front of it,
